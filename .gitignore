@@ -284,9 +284,10 @@ temp_projects/
 local_config/
 user_settings/
 bin/presets
-.remember
 docs/superpowers
+.remember
 .superpowers/
+.womm/**
 
 # Docs audit working artifacts
 .docs-audit/
