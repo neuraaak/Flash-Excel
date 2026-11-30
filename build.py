@@ -30,11 +30,12 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
-import argparse
 import sys
 from pathlib import Path
+from typing import Annotated
 
 # Third-party imports
+import typer
 from ezcompiler import EzCompiler
 from ezcompiler.services import ConfigService, UpdaterService
 from ezplog import Ezpl
@@ -63,32 +64,32 @@ def _force_utf8_stdout() -> None:
 # ///////////////////////////////////////////////////////////////
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build flash-excel.")
-    parser.add_argument(
-        "--skip-release",
-        action="store_true",
-        help="Skip the TUF release stage (useful to rebuild an already "
-        "published version without an 'already released' error).",
-    )
-    parser.add_argument(
-        "--skip-installer",
-        action="store_true",
-        help="Skip the Inno Setup installer stage.",
-    )
-    parser.add_argument(
-        "--skip-build",
-        action="store_true",
-        help="Skip version generation and compilation, reusing the existing "
-        "build in output_folder (useful to iterate on the installer or the "
-        "release without recompiling). Fails when no build is present.",
-    )
-    return parser.parse_args()
+app = typer.Typer(
+    context_settings={"help_option_names": ["-h", "--help"]},
+    add_completion=False,
+    pretty_exceptions_enable=False,
+)
 
 
-def main() -> int:
-    args = parse_args()
-
+@app.command()
+def main(
+    skip_release: Annotated[
+        bool,
+        typer.Option(
+            help="Skip the TUF release stage when rebuilding a published version."
+        ),
+    ] = False,
+    skip_installer: Annotated[
+        bool, typer.Option(help="Skip the Inno Setup installer stage.")
+    ] = False,
+    skip_build: Annotated[
+        bool,
+        typer.Option(
+            help="Reuse the existing build, skipping version generation and compilation."
+        ),
+    ] = False,
+) -> int:
+    """Build flash-excel locally, without publishing."""
     _force_utf8_stdout()
     Ezpl()  # enables the ezplog output (printer/logger stay silent otherwise)
 
@@ -110,13 +111,13 @@ def main() -> int:
     # version -> compile -> zip -> installer -> signed TUF release
     compiler.run_pipeline(
         console=config.console,
-        skip_installer=args.skip_installer,
-        skip_release=args.skip_release,
-        skip_build=args.skip_build,
+        skip_installer=skip_installer,
+        skip_release=skip_release,
+        skip_build=skip_build,
     )
 
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    app()
