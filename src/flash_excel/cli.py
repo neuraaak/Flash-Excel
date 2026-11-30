@@ -11,23 +11,27 @@ left to the scheduler — it survives a reboot, runs without a session, and
 reports failures, none of which a desktop application does well.
 
 Exit codes: ``0`` every file succeeded, ``1`` at least one failed, ``2``
-the arguments were unusable (argparse).
+the arguments were unusable.
 """
 
 from __future__ import annotations
+
+import sys
 
 # ///////////////////////////////////////////////////////////////
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
-import argparse
-import sys
+import webbrowser
 from pathlib import Path
+from typing import Annotated, Literal
 
 # Third-party imports
 import polars as pl
+import typer
 
 # Local imports
+from flash_excel import __version__
 from flash_excel.config import load_app_config, resolve_csv_output
 from flash_excel.core.models import Preset
 from flash_excel.core.pipeline import run_pipeline
@@ -40,7 +44,14 @@ from flash_excel.presets import load_preset
 # CONSTANTS
 # ///////////////////////////////////////////////////////////////
 
-_FORMATS = ("keep", "xlsx", "csv", "parquet")
+DOCS_URL = "https://neuraaak.github.io/Flash-Excel/latest/"
+
+app = typer.Typer(
+    invoke_without_command=True,
+    context_settings={"help_option_names": ["-h", "--help"]},
+    add_completion=False,
+    pretty_exceptions_enable=False,
+)
 _EXCEL_SUFFIXES = frozenset({".xlsx", ".xls", ".xlsm"})
 
 # ///////////////////////////////////////////////////////////////
@@ -83,56 +94,84 @@ def _read_source(source: Path, preset: Preset) -> pl.DataFrame:
     )
 
 
-def build_parser() -> argparse.ArgumentParser:
-    """Return the headless-run argument parser."""
-    parser = argparse.ArgumentParser(
-        prog="flash-excel",
-        description="Apply a preset to one or more files, without the window.",
-    )
-    parser.add_argument(
-        "--preset", required=True, type=Path, help="Path to the .toml preset."
-    )
-    parser.add_argument(
-        "--input",
-        required=True,
-        nargs="+",
-        type=Path,
-        help="One or more source files. Each is processed independently.",
-    )
-    parser.add_argument("--output", type=Path, default=None, help="Destination folder.")
-    parser.add_argument(
-        "--format", choices=_FORMATS, default="keep", help="Output format."
-    )
-    parser.add_argument(
-        "--pattern",
-        default="{name}_clean",
-        help="Output stem, where {name} is the source stem.",
-    )
-    parser.add_argument("--debug", action="store_true", help="Verbose logging.")
-    return parser
+def _version_callback(value: bool) -> None:
+    if value:
+        typer.echo(f"Flash-Excel {__version__}")
+        raise typer.Exit()
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Run the preset over every input file and return a process exit code."""
-    _attach_console()
-    args = build_parser().parse_args(argv)
-    setup_logging(debug=args.debug)
+@app.command("docs")
+def docs_command() -> None:
+    """Open the online documentation in the default browser."""
+    try:
+        opened = webbrowser.open(DOCS_URL, new=2)
+    except (OSError, RuntimeError, webbrowser.Error) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(f"Opened documentation: {DOCS_URL}" if opened else DOCS_URL)
 
-    preset = load_preset(args.preset)
+
+@app.callback()
+def _run(
+    ctx: typer.Context,
+    preset: Annotated[
+        Path | None, typer.Option(help="Path to the .toml preset.")
+    ] = None,
+    inputs: Annotated[
+        list[Path] | None,
+        typer.Option("--input", help="Source files; repeat for each file."),
+    ] = None,
+    output: Annotated[Path | None, typer.Option(help="Destination folder.")] = None,
+    format: Annotated[
+        Literal["keep", "xlsx", "csv", "parquet"], typer.Option(help="Output format.")
+    ] = "keep",
+    pattern: Annotated[
+        str, typer.Option(help="Output stem, where {name} is the source stem.")
+    ] = "{name}_clean",
+    debug: Annotated[bool, typer.Option(help="Verbose logging.")] = False,
+    _version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            "-v",
+            callback=_version_callback,
+            is_eager=True,
+            help="Show the version and exit.",
+        ),
+    ] = False,
+) -> None:
+    """Apply a preset to one or more files, without the window."""
+    if ctx.invoked_subcommand is not None:
+        return
+    if preset is None:
+        raise typer.BadParameter("Missing option '--preset'.")
+    if not inputs:
+        raise typer.BadParameter("Missing option '--input'.")
+    setup_logging(debug=debug)
+    raise typer.Exit(_run_batch(preset, inputs, output, format, pattern))
+
+
+def _run_batch(
+    preset_path: Path,
+    inputs: list[Path],
+    output: Path | None,
+    format: str,
+    pattern: str,
+) -> int:
+    """Process each source independently, preserving the batch exit codes."""
+    preset = load_preset(preset_path)
     app_config = load_app_config()
     separator, decimal_comma = resolve_csv_output(app_config.get("csv"))
     locale = app_config.get("locale", "en")
 
     failures = 0
-    for source in args.input:
+    for source in inputs:
         # One bad file must not cancel the rest of the batch: a scheduled run
         # over a folder would otherwise stop at the first file still open in
         # Excel.
         try:
             df = run_pipeline(_read_source(source, preset), preset)
-            out_path, fmt = resolve_output_path(
-                source, args.format, args.output, args.pattern
-            )
+            out_path, fmt = resolve_output_path(source, format, output, pattern)
             write_dataframe(df, out_path, fmt, locale, separator, decimal_comma)
             message = f"{source.name} -> {out_path} ({len(df)} rows)"
             log("INFO", message)
@@ -146,8 +185,40 @@ def main(argv: list[str] | None = None) -> int:
     return 1 if failures else 0
 
 
+def _normalize_inputs(argv: list[str]) -> list[str]:
+    """Keep the existing variadic --input syntax for scheduled commands."""
+    normalized: list[str] = []
+    in_inputs = False
+    for arg in argv:
+        if arg.startswith("-"):
+            in_inputs = arg == "--input" or arg.startswith("--input=")
+            normalized.append(arg)
+        elif in_inputs:
+            if normalized[-1] != "--input":
+                normalized.append("--input")
+            normalized.append(arg)
+        else:
+            normalized.append(arg)
+    return normalized
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Invoke the CLI while returning batch exit codes to the entry point."""
+    _attach_console()
+    try:
+        app(
+            args=_normalize_inputs(sys.argv[1:] if argv is None else argv),
+            prog_name="flash-excel",
+        )
+    except SystemExit as exc:
+        if exc.code in (0, 1):
+            return int(exc.code)
+        raise
+    return 0
+
+
 # ///////////////////////////////////////////////////////////////
 # PUBLIC API
 # ///////////////////////////////////////////////////////////////
 
-__all__ = ["build_parser", "main"]
+__all__ = ["app", "main"]

@@ -10,7 +10,7 @@ Flash-Excel.exe --preset <preset.toml> --input <fichier> [<fichier> …] [--outp
 
 `Flash-Excel.exe` est le programme du dossier d'installation de Flash-Excel. Le chemin exact sur votre PC est affiché dans la fenêtre **Planifier ou créer un lanceur**, après *Utilise l'application installée :*. Utilisez le chemin complet, entre guillemets, quand vous l'appelez depuis un autre dossier.
 
-Il n'y a qu'un seul programme : avec `--preset`, il s'exécute sans fenêtre ; sans `--preset`, il ouvre la fenêtre comme d'habitude.
+Il n'y a qu'un seul programme : sans argument (ou avec seulement `--debug`), il ouvre la fenêtre. Avec `--preset`, il traite les fichiers sans fenêtre. `--help`, `--version` et `docs` fonctionnent aussi sans fenêtre.
 
 ## Options {#options}
 
@@ -22,9 +22,14 @@ Il n'y a qu'un seul programme : avec `--preset`, il s'exécute sans fenêtre ; s
 | `--format <format>`  |     Non     | `keep`                         | Format de sortie : `keep` (même que le fichier source), `xlsx`, `csv` ou `parquet`.                                                                                     |
 | `--pattern <texte>`  |     Non     | `{name}_clean`                 | Nom de chaque fichier de sortie, sans extension. `{name}` est remplacé par le nom du fichier source sans son extension.                                                 |
 | `--debug`            |     Non     | désactivé                      | Écrit des messages détaillés dans le fichier journal.                                                                                                                   |
-| `-h`, `--help`       |     Non     | —                              | Affiche la liste des options (en anglais). Doit être combiné avec `--preset` pour atteindre le mode ligne de commande, par exemple `Flash-Excel.exe --preset x --help`. |
+| `-h`, `--help` | Non | — | Affiche les options et commandes (en anglais), sans ouvrir la fenêtre. |
+| `-v`, `--version` | Non | — | Affiche la version de l'application puis quitte. |
 
-Les chemins qui contiennent des espaces doivent être entre guillemets doubles.
+Les chemins qui contiennent des espaces doivent être entre guillemets doubles. Vous pouvez aussi répéter `--input` pour chaque fichier source.
+
+### Documentation {#documentation}
+
+Lancez `Flash-Excel.exe docs` pour ouvrir la documentation utilisateur en ligne dans votre navigateur par défaut. Si aucun navigateur ne peut être ouvert, l'URL de la documentation est affichée.
 
 ### Noms des fichiers de sortie {#output-file-names}
 
