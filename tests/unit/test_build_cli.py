@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
+from rich.text import Text
 from typer.testing import CliRunner
 
 import build
@@ -15,7 +16,7 @@ def test_build_help_never_starts_a_build(flag, monkeypatch):
     monkeypatch.setattr(build, "EzCompiler", compiler)
     result = CliRunner().invoke(build.app, [flag])
     assert result.exit_code == 0
-    assert "--skip-build" in result.output
+    assert "--skip-build" in Text.from_ansi(result.output).plain
     compiler.assert_not_called()
 
 

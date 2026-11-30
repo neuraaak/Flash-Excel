@@ -11,6 +11,7 @@ from pathlib import Path
 
 import polars as pl
 import pytest
+from rich.text import Text
 
 from flash_excel.cli import main
 
@@ -90,7 +91,7 @@ def test_version_exits_without_processing(flag, capsys):
 @pytest.mark.parametrize("flag", ["--help", "-h"])
 def test_help_lists_options_and_docs(flag, capsys):
     assert main([flag]) == 0
-    output = capsys.readouterr().out
+    output = Text.from_ansi(capsys.readouterr().out).plain
     assert "docs" in output
     assert "--preset" in output
 
