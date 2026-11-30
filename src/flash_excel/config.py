@@ -88,7 +88,7 @@ def _installer_locale() -> str | None:
         parser = configparser.ConfigParser()
         parser.read(INSTALLER_MARKER, encoding="utf-8-sig")
         language = parser.get("Setup", "Language", fallback="").strip().lower()
-    except (OSError, configparser.Error):
+    except OSError, configparser.Error:
         log("WARNING", f"unreadable installer marker: {INSTALLER_MARKER}")
         return None
 

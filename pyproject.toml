@@ -349,7 +349,7 @@ INI = [
 # /////////////////////////////////////////////////////////////////////
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py314"
 line-length = 88
 
 [tool.ruff.lint]
@@ -396,7 +396,7 @@ line-ending = "auto"
 
 # ty: Type checking with minimal configuration
 [tool.ty.environment]
-python-version = "3.13"
+python-version = "3.14"
 root = ["src", "src/flash_excel"]
 
 [tool.ty.src]
@@ -421,7 +421,7 @@ error-on-warning = false
 
 # Pyright: Comprehensive type checking with detailed reporting
 [tool.pyright]
-pythonVersion = "3.13"
+pythonVersion = "3.14"
 typeCheckingMode = "basic"
 
 # Include/exclude paths

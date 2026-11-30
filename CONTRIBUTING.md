@@ -7,7 +7,7 @@ conventions and architecture rules for code changes are in
 
 ## 🛠️ Development Setup
 
-Requirements: Python 3.13+, [uv](https://github.com/astral-sh/uv), and Git.
+Requirements: Python 3.14+, [uv](https://github.com/astral-sh/uv), and Git.
 Windows is the target platform; the test suite also runs on Linux in CI.
 
 ```bash

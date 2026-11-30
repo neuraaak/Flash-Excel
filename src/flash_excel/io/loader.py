@@ -56,7 +56,7 @@ def detect_separator(path: Path, default: str = ";") -> str:
         with path.open("r", encoding="utf-8", errors="replace", newline="") as handle:
             sample = handle.read(8192)
         return csv.Sniffer().sniff(sample, delimiters=";,	|").delimiter
-    except (OSError, csv.Error):
+    except OSError, csv.Error:
         return default
 
 
