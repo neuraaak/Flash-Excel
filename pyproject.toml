@@ -14,17 +14,17 @@ build-backend = "hatchling.build"
 
 [project]
 name = "Flash-Excel"
-version = "1.5.1"
+version = "1.6.0"
 description = "Desktop utility that transforms Excel/CSV files through declarative presets."
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 authors = [{ name = "Neuraaak" }]
 maintainers = [{ name = "Neuraaak" }]
 keywords = []
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "License :: OSI Approved :: MIT License",
     "Operating System :: Microsoft :: Windows",
     "Development Status :: 4 - Beta",
@@ -44,7 +44,8 @@ classifiers = [
 
 dependencies = [
     "pywebview>=5.0.0",
-    "ezplog>=2.0.0,<3.0.0",
+    "ezplog>=2.4.0,<3.0.0",
+    "typer>=0.29.3",
     "fastexcel>=0.11.0",
     "polars>=1.0.0",
     "pydantic>=2.0.0",
@@ -348,7 +349,7 @@ INI = [
 # /////////////////////////////////////////////////////////////////////
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py314"
 line-length = 88
 
 [tool.ruff.lint]
@@ -395,7 +396,7 @@ line-ending = "auto"
 
 # ty: Type checking with minimal configuration
 [tool.ty.environment]
-python-version = "3.13"
+python-version = "3.14"
 root = ["src", "src/flash_excel"]
 
 [tool.ty.src]
@@ -420,7 +421,7 @@ error-on-warning = false
 
 # Pyright: Comprehensive type checking with detailed reporting
 [tool.pyright]
-pythonVersion = "3.13"
+pythonVersion = "3.14"
 typeCheckingMode = "basic"
 
 # Include/exclude paths

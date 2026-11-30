@@ -22,7 +22,7 @@ __maintainer__ = "Neuraaak"
 __description__ = (
     "flash-excel - Desktop utility to transform Excel/CSV files via TOML presets"
 )
-__python_requires__ = ">=3.13"
+__python_requires__ = ">=3.14"
 __keywords__ = [
     "excel",
     "csv",

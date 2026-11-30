@@ -10,7 +10,7 @@ Flash-Excel.exe --preset <preset.toml> --input <file> [<file> …] [--output <fo
 
 `Flash-Excel.exe` is the program in the Flash-Excel installation folder. The exact path on your PC is shown in the **Schedule or create a launcher** window, after *Uses the installed application:*. Use the full path, in quotes, when you call it from another folder.
 
-There is only one program: given `--preset`, it runs without a window; without `--preset`, it opens the window as usual.
+There is only one program: with no arguments (or only `--debug`), it opens the window. With `--preset`, it processes files without a window. `--help`, `--version` and `docs` also run without the window.
 
 ## Options
 
@@ -22,9 +22,14 @@ There is only one program: given `--preset`, it runs without a window; without `
 | `--format <format>` | No       | `keep`                           | Output format: `keep` (same as the source file), `xlsx`, `csv` or `parquet`.                                                         |
 | `--pattern <text>`  | No       | `{name}_clean`                   | Name of each output file, without extension. `{name}` is replaced by the source file name without its extension.                    |
 | `--debug`           | No       | off                              | Writes detailed messages to the log file.                                                                                           |
-| `-h`, `--help`      | No       | —                                | Shows the list of options. Must be combined with `--preset` to reach the command-line mode, for example `Flash-Excel.exe --preset x --help`. |
+| `-h`, `--help` | No | — | Shows the options and commands without opening the window. |
+| `-v`, `--version` | No | — | Shows the application version and exits. |
 
-Paths containing spaces must be in double quotes.
+Paths containing spaces must be in double quotes. You can also repeat `--input` for each source file.
+
+### Documentation
+
+Run `Flash-Excel.exe docs` to open the online user documentation in your default browser. If no browser can be opened, the documentation URL is printed instead.
 
 ### Output file names
 

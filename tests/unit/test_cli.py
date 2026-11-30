@@ -11,6 +11,7 @@ from pathlib import Path
 
 import polars as pl
 import pytest
+from rich.text import Text
 
 from flash_excel.cli import main
 
@@ -76,4 +77,66 @@ def test_pattern_renames_the_output(workspace):
 def test_missing_preset_is_a_usage_error(workspace):
     with pytest.raises(SystemExit) as excinfo:
         main(["--input", str(workspace / "a.csv")])
+    assert excinfo.value.code == 2
+
+
+@pytest.mark.parametrize("flag", ["--version", "-v"])
+def test_version_exits_without_processing(flag, capsys):
+    from flash_excel import __version__
+
+    assert main([flag]) == 0
+    assert f"Flash-Excel {__version__}" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("flag", ["--help", "-h"])
+def test_help_lists_options_and_docs(flag, capsys):
+    assert main([flag]) == 0
+    output = Text.from_ansi(capsys.readouterr().out).plain
+    assert "docs" in output
+    assert "--preset" in output
+
+
+@pytest.mark.parametrize("opened", [True, False])
+def test_docs_opens_product_documentation(opened, monkeypatch, capsys):
+    from flash_excel.cli import DOCS_URL
+
+    calls = []
+    monkeypatch.setattr(
+        "flash_excel.cli.webbrowser.open",
+        lambda url, new: calls.append((url, new)) or opened,
+    )
+    assert main(["docs"]) == 0
+    assert calls == [(DOCS_URL, 2)]
+    assert DOCS_URL in capsys.readouterr().out
+
+
+def test_docs_browser_error_returns_failure(monkeypatch, capsys):
+    def fail(*_args, **_kwargs):
+        raise OSError("Browser unavailable")
+
+    monkeypatch.setattr("flash_excel.cli.webbrowser.open", fail)
+    assert main(["docs"]) == 1
+    assert "Browser unavailable" in capsys.readouterr().err
+
+
+def test_repeated_input_options_keep_file_order(workspace):
+    assert _run(workspace, "a.csv", extra=["--input", str(workspace / "b.csv")]) == 0
+    assert sorted(p.name for p in (workspace / "out").iterdir()) == [
+        "a_clean.csv",
+        "b_clean.csv",
+    ]
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--unknown"],
+        ["--preset", "x.toml"],
+        ["--preset", "x.toml", "--input"],
+        ["--preset", "x.toml", "--input", "a.csv", "--format", "bad"],
+    ],
+)
+def test_invalid_arguments_are_usage_errors(args):
+    with pytest.raises(SystemExit) as excinfo:
+        main(args)
     assert excinfo.value.code == 2

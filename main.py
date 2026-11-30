@@ -29,7 +29,7 @@ import sys
 
 
 def dispatch(argv: list[str]) -> int:
-    """Open the window, or run headless when a preset is given on the command line.
+    """Open the window by default, or dispatch explicit commands to the CLI.
 
     A single executable serves both modes: the installer ships one .exe and
     the scheduler needs no second artefact to call. Each branch imports its
@@ -41,7 +41,7 @@ def dispatch(argv: list[str]) -> int:
     Returns:
         int: Process exit code.
     """
-    if "--preset" in argv:
+    if argv and argv != ["--debug"]:
         from flash_excel.cli import main
 
         return main(argv)
