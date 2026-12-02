@@ -2,6 +2,15 @@
 
 Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récente à la plus ancienne. Les installateurs de chaque version sont sur la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases). Pour installer la dernière, consultez [Mettre à jour Flash-Excel](tasks/update/update-flash-excel.md).
 
+## 1.6.0 — 2026-11-30 {#160-2026-11-30}
+
+### Nouveautés
+
+- `Flash-Excel.exe --help` et `-h` affichent les options et les commandes sans ouvrir la fenêtre, même sans `--preset`.
+- `Flash-Excel.exe --version` et `-v` affichent la version de l'application.
+- `Flash-Excel.exe docs` ouvre cette documentation dans votre navigateur par défaut, ou affiche son adresse quand aucun navigateur ne peut s'ouvrir.
+- `--input` peut être répété, une fois par fichier source.
+
 ## 1.5.1 {#151}
 
 ### Nouveautés
