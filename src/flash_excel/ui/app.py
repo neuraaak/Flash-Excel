@@ -42,6 +42,10 @@ def run() -> None:
         min_size=(900, 600),
         background_color="#161a20",
     )
+    # create_window only returns None when called off the main thread after
+    # webview.start(), which never happens here.
+    if window is None:
+        raise RuntimeError("pywebview could not create the main window")
 
     # Bound to the body rather than the drop zone: pywebview resolves "body"
     # through document.body on every call, so the handler survives the Vue
@@ -49,16 +53,16 @@ def run() -> None:
     # preventDefault, or the browser navigates to the file instead of
     # emitting a drop.
     def _bind_drop() -> None:
-        # ty: create_window is typed Window | None, and Event.__iadd__ only
-        # declares a plain Callable, not the DOMEventHandler it also accepts.
-        body = window.dom.body  # ty: ignore[unresolved-attribute]
+        # ty: Event.__iadd__ only declares a plain Callable, not the
+        # DOMEventHandler it also accepts.
+        body = window.dom.body
         swallow = DOMEventHandler(lambda _event: None, prevent_default=True)
         body.events.dragover += swallow  # ty: ignore[unsupported-operator]
         body.events.drop += DOMEventHandler(  # ty: ignore[unsupported-operator]
             api.on_file_drop, prevent_default=True
         )
 
-    window.events.loaded += _bind_drop  # ty: ignore[unresolved-attribute]
+    window.events.loaded += _bind_drop
 
     webview.start(
         debug=debug,

@@ -57,7 +57,7 @@ def _get_base_dir() -> Path:
     # Under a PyInstaller build, files are extracted into sys._MEIPASS
     # In development, walk up from src/flash_excel/ to the project root
     if getattr(sys, "frozen", False):
-        return Path(sys._MEIPASS)  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+        return Path(sys._MEIPASS)  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
     return Path(__file__).parent.parent.parent
 
 

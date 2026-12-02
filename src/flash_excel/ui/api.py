@@ -127,7 +127,7 @@ class FlashExcelAPI:
         if not getattr(sys, "frozen", False):
             return _ok({"available": False, "version": None, "error": None})
         try:
-            import update  # ty: ignore[unresolved-import]  # generated at build time, bundled at the archive root
+            import update  # ty: ignore[import-not-found]  # generated at build time, bundled at the archive root
 
             latest = update.get_latest_version()
             log("INFO", f"update check ok: current={__version__} latest={latest!r}")
@@ -163,7 +163,7 @@ class FlashExcelAPI:
             os._exit(0)
 
         try:
-            import update  # ty: ignore[unresolved-import]  # generated at build time, bundled at the archive root
+            import update  # ty: ignore[import-not-found]  # generated at build time, bundled at the archive root
 
             # A normal return means no update was applied (already current).
             # An actual update never comes back here: tufup raises SystemExit
