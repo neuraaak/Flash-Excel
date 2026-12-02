@@ -1981,6 +1981,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output-file-names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2338,6 +2349,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output-file-names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2510,7 +2532,7 @@
 <div class="language-bat highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Flash-Excel.exe --preset <span class="p">&lt;</span>preset.toml<span class="p">&gt;</span> --input <span class="p">&lt;</span>file<span class="p">&gt;</span> [<span class="p">&lt;</span>file<span class="p">&gt;</span> …] [--output <span class="p">&lt;</span>folder<span class="p">&gt;</span>] [--format keep<span class="p">|</span>xlsx<span class="p">|</span>csv<span class="p">|</span>parquet] [--pattern <span class="p">&lt;</span>pattern<span class="p">&gt;</span>] [--debug]
 </span></code></pre></div>
 <p><code>Flash-Excel.exe</code> is the program in the Flash-Excel installation folder. The exact path on your PC is shown in the <strong>Schedule or create a launcher</strong> window, after <em>Uses the installed application:</em>. Use the full path, in quotes, when you call it from another folder.</p>
-<p>There is only one program: given <code>--preset</code>, it runs without a window; without <code>--preset</code>, it opens the window as usual.</p>
+<p>There is only one program: with no arguments (or only <code>--debug</code>), it opens the window. With <code>--preset</code>, it processes files without a window. <code>--help</code>, <code>--version</code> and <code>docs</code> also run without the window.</p>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Anchor link to this section">&para;</a></h2>
 <table>
 <thead>
@@ -2562,11 +2584,19 @@
 <td style="text-align: left;"><code>-h</code>, <code>--help</code></td>
 <td style="text-align: center;">No</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Shows the list of options. Must be combined with <code>--preset</code> to reach the command-line mode, for example <code>Flash-Excel.exe --preset x --help</code>.</td>
+<td style="text-align: left;">Shows the options and commands without opening the window.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-v</code>, <code>--version</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Shows the application version and exits.</td>
 </tr>
 </tbody>
 </table>
-<p>Paths containing spaces must be in double quotes.</p>
+<p>Paths containing spaces must be in double quotes. You can also repeat <code>--input</code> for each source file.</p>
+<h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Anchor link to this section">&para;</a></h3>
+<p>Run <code>Flash-Excel.exe docs</code> to open the online user documentation in your default browser. If no browser can be opened, the documentation URL is printed instead.</p>
 <h3 id="output-file-names">Output file names<a class="headerlink" href="#output-file-names" title="Anchor link to this section">&para;</a></h3>
 <p>With the defaults, <code>C:\Data\sales.xlsx</code> gives <code>Documents\flash-excel\output\sales_clean.xlsx</code>. An existing file with the same name is replaced.</p>
 <p><code>keep</code> reuses the source file's extension. It works for <code>.xlsx</code> and <code>.csv</code> sources. For <code>.xls</code> and <code>.xlsm</code> sources, Flash-Excel cannot write that format and the file fails with <em>Unsupported format: 'xls'</em>: pass <code>--format xlsx</code>. See <a href="../file-formats/">File formats</a>.</p>

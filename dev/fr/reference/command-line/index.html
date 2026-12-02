@@ -1981,6 +1981,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output-file-names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2338,6 +2349,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output-file-names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2510,7 +2532,7 @@
 <div class="language-bat highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Flash-Excel.exe --preset <span class="p">&lt;</span>preset.toml<span class="p">&gt;</span> --input <span class="p">&lt;</span>fichier<span class="p">&gt;</span> [<span class="p">&lt;</span>fichier<span class="p">&gt;</span> …] [--output <span class="p">&lt;</span>dossier<span class="p">&gt;</span>] [--format keep<span class="p">|</span>xlsx<span class="p">|</span>csv<span class="p">|</span>parquet] [--pattern <span class="p">&lt;</span>modèle<span class="p">&gt;</span>] [--debug]
 </span></code></pre></div>
 <p><code>Flash-Excel.exe</code> est le programme du dossier d'installation de Flash-Excel. Le chemin exact sur votre PC est affiché dans la fenêtre <strong>Planifier ou créer un lanceur</strong>, après <em>Utilise l'application installée :</em>. Utilisez le chemin complet, entre guillemets, quand vous l'appelez depuis un autre dossier.</p>
-<p>Il n'y a qu'un seul programme : avec <code>--preset</code>, il s'exécute sans fenêtre ; sans <code>--preset</code>, il ouvre la fenêtre comme d'habitude.</p>
+<p>Il n'y a qu'un seul programme : sans argument (ou avec seulement <code>--debug</code>), il ouvre la fenêtre. Avec <code>--preset</code>, il traite les fichiers sans fenêtre. <code>--help</code>, <code>--version</code> et <code>docs</code> fonctionnent aussi sans fenêtre.</p>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Anchor link to this section">&para;</a></h2>
 <table>
 <thead>
@@ -2562,11 +2584,19 @@
 <td style="text-align: left;"><code>-h</code>, <code>--help</code></td>
 <td style="text-align: center;">Non</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Affiche la liste des options (en anglais). Doit être combiné avec <code>--preset</code> pour atteindre le mode ligne de commande, par exemple <code>Flash-Excel.exe --preset x --help</code>.</td>
+<td style="text-align: left;">Affiche les options et commandes (en anglais), sans ouvrir la fenêtre.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-v</code>, <code>--version</code></td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Affiche la version de l'application puis quitte.</td>
 </tr>
 </tbody>
 </table>
-<p>Les chemins qui contiennent des espaces doivent être entre guillemets doubles.</p>
+<p>Les chemins qui contiennent des espaces doivent être entre guillemets doubles. Vous pouvez aussi répéter <code>--input</code> pour chaque fichier source.</p>
+<h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Anchor link to this section">&para;</a></h3>
+<p>Lancez <code>Flash-Excel.exe docs</code> pour ouvrir la documentation utilisateur en ligne dans votre navigateur par défaut. Si aucun navigateur ne peut être ouvert, l'URL de la documentation est affichée.</p>
 <h3 id="output-file-names">Noms des fichiers de sortie<a class="headerlink" href="#output-file-names" title="Anchor link to this section">&para;</a></h3>
 <p>Avec les valeurs par défaut, <code>C:\Data\ventes.xlsx</code> donne <code>Documents\flash-excel\output\ventes_clean.xlsx</code>. Un fichier existant de même nom est remplacé.</p>
 <p><code>keep</code> reprend l'extension du fichier source. Cela fonctionne pour les sources <code>.xlsx</code> et <code>.csv</code>. Pour les sources <code>.xls</code> et <code>.xlsm</code>, Flash-Excel ne sait pas écrire ce format et le fichier échoue avec <em>Unsupported format: 'xls'</em> : passez <code>--format xlsx</code>. Consultez <a href="../file-formats/">Formats de fichier</a>.</p>
