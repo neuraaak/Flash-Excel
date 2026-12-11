@@ -42,3 +42,29 @@
 - [ ] Migrate the site from Material for MkDocs to Zensical before
   2027-05-05; the bilingual site (mkdocs-static-i18n) is the main risk
   ([#26](https://github.com/neuraaak/Flash-Excel/issues/26)).
+
+## Senior Dev audit
+
+Findings from the review of `2733cbf`. Issues #31 and #34 above already cover the tooling and import-contract findings.
+
+### Blocking
+
+- [ ] Prevent output from overwriting the source spreadsheet · 01-ARCH-001 · [#38](https://github.com/neuraaak/Flash-Excel/issues/38)
+
+### Major
+
+- [ ] Honor desktop cancellation before writing the current file · 01-ARCH-002 · [#37](https://github.com/neuraaak/Flash-Excel/issues/37)
+- [ ] Accept uppercase spreadsheet extensions in keep output mode · 01-ARCH-003 · [#36](https://github.com/neuraaak/Flash-Excel/issues/36)
+- [ ] Extend the CI matrix to Windows and Python 3.15 · 01-CONF-002 · [#47](https://github.com/neuraaak/Flash-Excel/issues/47)
+- [ ] Bound source reads for the 100-row transformation preview · 01-PERF-001 · [#43](https://github.com/neuraaak/Flash-Excel/issues/43)
+- [ ] Read only the first worksheet when loading column metadata · 01-PERF-002 · [#44](https://github.com/neuraaak/Flash-Excel/issues/44)
+- [ ] Honor zero-based worksheet indexes in the Excel loader · 01-QUAL-001 · [#39](https://github.com/neuraaak/Flash-Excel/issues/39)
+- [ ] Reject unknown boolean filter values · 01-QUAL-002 · [#41](https://github.com/neuraaak/Flash-Excel/issues/41)
+- [ ] Isolate application settings from the user's profile during tests · 01-QUAL-003 · [#42](https://github.com/neuraaak/Flash-Excel/issues/42)
+- [ ] Run the processing event tests in the JavaScript quality gate · 01-QUAL-004 · [#40](https://github.com/neuraaak/Flash-Excel/issues/40)
+
+### Minor
+
+- [ ] Align the documented Python floor with the package metadata · 01-CONF-001 · [#45](https://github.com/neuraaak/Flash-Excel/issues/45)
+- [ ] Publish SPDX license metadata in the wheel · 01-CONF-003 · [#48](https://github.com/neuraaak/Flash-Excel/issues/48)
+- [ ] Align the typed classifier with the wheel contents · 01-CONF-004 · [#46](https://github.com/neuraaak/Flash-Excel/issues/46)
