@@ -72,7 +72,12 @@ is deployed by the `04-docs` workflow after a push to `main`; see
   documentation.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
   `type(scope): imperative description`, with a body explaining the *why*.
-- Fork → branch → commit → open a pull request against `main`.
+- Create a branch from the latest `main`. Use a fork if needed.
+- Describe the change, link related issues and report test results in the PR.
+
+All contributors must open a **pull request** targeting `main`, including for
+documentation changes. Only the repository owner may commit or push directly
+to `main`.
 
 ## 🚢 Build & Release
 
