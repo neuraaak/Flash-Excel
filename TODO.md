@@ -45,7 +45,9 @@
 
 ## Senior Dev audit
 
-Findings from the review of `2733cbf`. Issues #31 and #34 above already cover the tooling and import-contract findings.
+Findings from the review of `2733cbf`. Python checks target the runtime pinned
+in `.python-version` (currently 3.14.10) across development, CI and release
+validation. Issues #31 and #34 above already cover tooling and import contracts.
 
 ### Blocking
 
@@ -55,7 +57,7 @@ Findings from the review of `2733cbf`. Issues #31 and #34 above already cover th
 
 - [ ] Honor desktop cancellation before writing the current file · 01-ARCH-002 · [#37](https://github.com/neuraaak/Flash-Excel/issues/37)
 - [ ] Accept uppercase spreadsheet extensions in keep output mode · 01-ARCH-003 · [#36](https://github.com/neuraaak/Flash-Excel/issues/36)
-- [ ] Extend the CI matrix to Windows and Python 3.15 · 01-CONF-002 · [#47](https://github.com/neuraaak/Flash-Excel/issues/47)
+- [ ] Run Flash-Excel CI on Windows with the pinned Python version · 01-CONF-002 · [#47](https://github.com/neuraaak/Flash-Excel/issues/47)
 - [ ] Bound source reads for the 100-row transformation preview · 01-PERF-001 · [#43](https://github.com/neuraaak/Flash-Excel/issues/43)
 - [ ] Read only the first worksheet when loading column metadata · 01-PERF-002 · [#44](https://github.com/neuraaak/Flash-Excel/issues/44)
 - [ ] Honor zero-based worksheet indexes in the Excel loader · 01-QUAL-001 · [#39](https://github.com/neuraaak/Flash-Excel/issues/39)
@@ -65,6 +67,6 @@ Findings from the review of `2733cbf`. Issues #31 and #34 above already cover th
 
 ### Minor
 
-- [ ] Align the documented Python floor with the package metadata · 01-CONF-001 · [#45](https://github.com/neuraaak/Flash-Excel/issues/45)
-- [ ] Publish SPDX license metadata in the wheel · 01-CONF-003 · [#48](https://github.com/neuraaak/Flash-Excel/issues/48)
-- [ ] Align the typed classifier with the wheel contents · 01-CONF-004 · [#46](https://github.com/neuraaak/Flash-Excel/issues/46)
+- [ ] Document Python 3.14 as the Flash-Excel application target · 01-CONF-001 · [#45](https://github.com/neuraaak/Flash-Excel/issues/45)
+- [ ] Emit SPDX license metadata in the build wheel · 01-CONF-003 · [#48](https://github.com/neuraaak/Flash-Excel/issues/48)
+- [ ] Remove the typed-library classifier from the desktop application · 01-CONF-004 · [#46](https://github.com/neuraaak/Flash-Excel/issues/46)
