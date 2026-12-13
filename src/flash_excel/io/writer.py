@@ -148,18 +148,21 @@ def resolve_output_path(
 
     Args:
         source: The source file being processed.
-        fmt: ``'keep'`` (reuse the source extension), ``'xlsx'``, ``'csv'``
-            or ``'parquet'``.
+        fmt: ``'keep'`` (reuse the source extension, including its case),
+            ``'xlsx'``, ``'csv'`` or ``'parquet'``.
         folder: Destination directory. ``None`` means the default output
             folder.
         pattern: Output stem, where ``{name}`` is the source stem.
 
     Returns:
-        tuple[Path, str]: The output path, and the resolved format — never
-            ``'keep'``, which ``write_dataframe`` cannot dispatch.
+        tuple[Path, str]: The output path and the lowercase format for
+            ``write_dataframe``.
     """
     if fmt == "keep":
-        fmt = source.suffix.lstrip(".") or "xlsx"
+        extension = source.suffix.lstrip(".") or "xlsx"
+        fmt = extension.lower()
+    else:
+        extension = fmt
     base_name = pattern.replace("{name}", source.stem)
     # A relative folder would resolve against the working directory, which
     # for the installed app is the installation folder — replaced by every
@@ -167,7 +170,7 @@ def resolve_output_path(
     destination = Path(folder) if folder else DEFAULT_OUTPUT_DIR
     if not destination.is_absolute():
         destination = DEFAULT_OUTPUT_DIR / destination
-    return destination / f"{base_name}.{fmt}", fmt
+    return destination / f"{base_name}.{extension}", fmt
 
 
 def write_dataframe(

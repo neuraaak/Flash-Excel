@@ -52,6 +52,7 @@ Sur la page **Traitement**, **Format** propose quatre choix ; en ligne de comman
 
 - La sortie est écrite dans le **Dossier de destination** (par défaut `Documents\flash-excel\output`). Un dossier relatif est placé dans ce dossier par défaut.
 - Son nom suit le **Modèle de nom** (par défaut `{name}_clean`), où `{name}` est le nom du fichier source sans son extension : `ventes.xlsx` donne `ventes_clean.xlsx`.
+- **Même que la source** conserve la casse de l'extension. Par exemple, avec le modèle par défaut, `ventes.CSV` devient `ventes_clean.CSV`.
 - Un fichier existant de même nom est remplacé sans avertissement. Choisissez un modèle différent de `{name}` si la sortie va dans le dossier source, pour ne pas écraser le fichier source.
 - Le fichier source lui-même n'est jamais modifié par ailleurs.
 
