@@ -15,7 +15,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "Flash-Excel"
-version = "1.6.0"
+version = "1.6.1"
 description = "Desktop utility that transforms Excel/CSV files through declarative presets."
 readme = "README.md"
 license = "MIT"

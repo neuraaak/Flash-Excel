@@ -2,6 +2,13 @@
 
 Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récente à la plus ancienne. Les installateurs de chaque version sont sur la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases). Pour installer la dernière, consultez [Mettre à jour Flash-Excel](tasks/update/update-flash-excel.md).
 
+## 1.6.1 — 2026-12-16 {#161-2026-12-16}
+
+### Corrections {#fixed}
+
+- **Réordonner les colonnes** synchronise désormais sa liste et son compteur avec les colonnes disponibles après les actions précédentes. Les nouvelles colonnes apparaissent à la fin, tandis que l'ordre choisi pour les autres est conservé.
+- Les préréglages dont l'ordre des colonnes est partiel affichent la liste complète à l'ouverture et la conservent au prochain clic sur **Enregistrer**.
+
 ## 1.6.0 — 2026-11-30 {#160-2026-11-30}
 
 ### Nouveautés
