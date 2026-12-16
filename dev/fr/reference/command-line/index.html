@@ -1992,6 +1992,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#manual-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mise à jour manuelle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output-file-names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2360,6 +2371,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#manual-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mise à jour manuelle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output-file-names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2532,7 +2554,7 @@
 <div class="language-bat highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Flash-Excel.exe --preset <span class="p">&lt;</span>preset.toml<span class="p">&gt;</span> --input <span class="p">&lt;</span>fichier<span class="p">&gt;</span> [<span class="p">&lt;</span>fichier<span class="p">&gt;</span> …] [--output <span class="p">&lt;</span>dossier<span class="p">&gt;</span>] [--format keep<span class="p">|</span>xlsx<span class="p">|</span>csv<span class="p">|</span>parquet] [--pattern <span class="p">&lt;</span>modèle<span class="p">&gt;</span>] [--debug]
 </span></code></pre></div>
 <p><code>Flash-Excel.exe</code> est le programme du dossier d'installation de Flash-Excel. Le chemin exact sur votre PC est affiché dans la fenêtre <strong>Planifier ou créer un lanceur</strong>, après <em>Utilise l'application installée :</em>. Utilisez le chemin complet, entre guillemets, quand vous l'appelez depuis un autre dossier.</p>
-<p>Il n'y a qu'un seul programme : sans argument (ou avec seulement <code>--debug</code>), il ouvre la fenêtre. Avec <code>--preset</code>, il traite les fichiers sans fenêtre. <code>--help</code>, <code>--version</code> et <code>docs</code> fonctionnent aussi sans fenêtre.</p>
+<p>Il n'y a qu'un seul programme : sans argument (ou avec seulement <code>--debug</code>), il ouvre la fenêtre. Avec <code>--preset</code>, il traite les fichiers sans fenêtre. <code>--help</code>, <code>--version</code>, <code>docs</code> et <code>update</code> fonctionnent aussi sans la fenêtre principale.</p>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Anchor link to this section">&para;</a></h2>
 <table>
 <thead>
@@ -2597,6 +2619,14 @@
 <p>Les chemins qui contiennent des espaces doivent être entre guillemets doubles. Vous pouvez aussi répéter <code>--input</code> pour chaque fichier source.</p>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Anchor link to this section">&para;</a></h3>
 <p>Lancez <code>Flash-Excel.exe docs</code> pour ouvrir la documentation utilisateur en ligne dans votre navigateur par défaut. Si aucun navigateur ne peut être ouvert, l'URL de la documentation est affichée.</p>
+<h3 id="manual-update">Mise à jour manuelle<a class="headerlink" href="#manual-update" title="Anchor link to this section">&para;</a></h3>
+<p>Lancez l'application installée depuis un terminal :</p>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Flash-Excel.exe update
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Flash-Excel.exe update --debug
+</span></code></pre></div>
+<p>La commande affiche la version courante, le dépôt de mise à jour, la progression du téléchargement et les erreurs. Si une mise à jour est disponible, elle vérifie les fichiers téléchargés puis ouvre la fenêtre native avec le thème système et le vert d'accent de Flash-Excel. L'application quitte lorsque cette fenêtre accepte l'installation ; utilisez ensuite la fenêtre de mise à jour pour la redémarrer. Fermez d'abord les autres fenêtres Flash-Excel ouvertes.</p>
+<p><code>--debug</code> ajoute les diagnostics détaillés de l'updater dans la console. L'absence du lien dans le pied de page peut signaler un échec de vérification : les erreurs de proxy, de certificat, de réseau et de signature sont affichées ici, sans annoncer que l'application est à jour. La commande utilise le même dépôt et la même vérification des signatures que l'interface ; elle ne contourne pas les exigences du proxy ou des certificats.</p>
+<p>La mise à jour exige une version installée. Le code de sortie <code>0</code> indique qu'aucune version plus récente n'a été trouvée ou que l'installateur natif a accepté la mise à jour. Le code <code>1</code> indique un échec de vérification, de téléchargement ou d'installation, ou une annulation. L'absence de l'installateur Rust est une erreur ; cette commande ne bascule pas sur un installateur en console.</p>
 <h3 id="output-file-names">Noms des fichiers de sortie<a class="headerlink" href="#output-file-names" title="Anchor link to this section">&para;</a></h3>
 <p>Avec les valeurs par défaut, <code>C:\Data\ventes.xlsx</code> donne <code>Documents\flash-excel\output\ventes_clean.xlsx</code>. Un fichier existant de même nom est remplacé.</p>
 <p><code>keep</code> reprend l'extension du fichier source. Cela fonctionne pour les sources <code>.xlsx</code> et <code>.csv</code>. Pour les sources <code>.xls</code> et <code>.xlsm</code>, Flash-Excel ne sait pas écrire ce format et le fichier échoue avec <em>Unsupported format: 'xls'</em> : passez <code>--format xlsx</code>. Consultez <a href="../file-formats/">Formats de fichier</a>.</p>
@@ -2615,8 +2645,8 @@
 </ul>
 <h3 id="messages">Messages<a class="headerlink" href="#messages" title="Anchor link to this section">&para;</a></h3>
 <p>Pour chaque fichier, une ligne (en anglais) est affichée et écrite dans le <a href="../data-locations/#logs">fichier journal</a> :</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ventes.xlsx -&gt; C:\Users\moi\Documents\flash-excel\output\ventes_clean.xlsx (1250 rows)
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>mars.csv FAILED: No such file or directory (os error 2): ...
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ventes.xlsx -&gt; C:\Users\moi\Documents\flash-excel\output\ventes_clean.xlsx (1250 rows)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>mars.csv FAILED: No such file or directory (os error 2): ...
 </span></code></pre></div>
 <p>Les fichiers réussis sont signalés sur la sortie standard, les fichiers en échec sur la sortie d'erreur.</p>
 <h3 id="console">Console<a class="headerlink" href="#console" title="Anchor link to this section">&para;</a></h3>
@@ -2636,11 +2666,11 @@
 <tbody>
 <tr>
 <td style="text-align: center;"><code>0</code></td>
-<td style="text-align: left;">Chaque fichier source a été traité et écrit.</td>
+<td style="text-align: left;">Chaque fichier source a été traité et écrit ; pour <code>update</code>, aucune version plus récente n'a été trouvée ou l'installateur natif a accepté l'installation.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><code>1</code></td>
-<td style="text-align: left;">Au moins un fichier source a échoué, ou le préréglage n'a pas pu être chargé (fichier introuvable, préréglage invalide).</td>
+<td style="text-align: left;">Au moins un fichier source a échoué, le préréglage n'a pas pu être chargé, ou la mise à jour manuelle a échoué ou a été annulée.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><code>2</code></td>
@@ -2650,18 +2680,18 @@
 </table>
 <h2 id="examples">Exemples<a class="headerlink" href="#examples" title="Anchor link to this section">&para;</a></h2>
 <p>Appliquer un préréglage à un fichier, avec le dossier et le format de sortie par défaut :</p>
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Flash-Excel.exe --preset <span class="s2">"</span><span class="nv">%USERPROFILE%</span><span class="s2">\Documents\flash-excel\presets\rapport_rh_mensuel.toml"</span> --input <span class="s2">"C:\Exports\rh.xlsx"</span>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Flash-Excel.exe --preset <span class="s2">"</span><span class="nv">%USERPROFILE%</span><span class="s2">\Documents\flash-excel\presets\rapport_rh_mensuel.toml"</span> --input <span class="s2">"C:\Exports\rh.xlsx"</span>
 </span></code></pre></div>
 <p>Traiter trois fichiers en CSV dans un dossier choisi :</p>
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Flash-Excel.exe --preset nettoyage.toml --input jan.xlsx fev.xlsx mars.xlsx --output <span class="s2">"D:\Rapports\T1"</span> --format csv
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Flash-Excel.exe --preset nettoyage.toml --input jan.xlsx fev.xlsx mars.xlsx --output <span class="s2">"D:\Rapports\T1"</span> --format csv
 </span></code></pre></div>
 <p>Nommer les sorties d'après le mois et convertir des sources <code>.xls</code> en <code>.xlsx</code> :</p>
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Flash-Excel.exe --preset nettoyage.toml --input <span class="s2">"C:\Exports\rapport.xls"</span> --format xlsx --pattern <span class="s2">"{name}_2026-10"</span>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Flash-Excel.exe --preset nettoyage.toml --input <span class="s2">"C:\Exports\rapport.xls"</span> --format xlsx --pattern <span class="s2">"{name}_2026-10"</span>
 </span></code></pre></div>
 <p>Utiliser le code de sortie dans un fichier batch :</p>
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">@</span><span class="k">echo</span> off
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="s2">"C:\chemin\vers\Flash-Excel.exe"</span> --preset nettoyage.toml --input a.xlsx b.xlsx
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">if</span> <span class="k">errorlevel</span> <span class="mi">1</span> <span class="k">echo</span> Au moins un fichier a echoue. Consultez le fichier journal.
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">@</span><span class="k">echo</span> off
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="s2">"C:\chemin\vers\Flash-Excel.exe"</span> --preset nettoyage.toml --input a.xlsx b.xlsx
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">if</span> <span class="k">errorlevel</span> <span class="mi">1</span> <span class="k">echo</span> Au moins un fichier a echoue. Consultez le fichier journal.
 </span></code></pre></div>
 <h2 id="related">Voir aussi<a class="headerlink" href="#related" title="Anchor link to this section">&para;</a></h2>
 <ul>

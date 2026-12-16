@@ -2406,8 +2406,9 @@
 <ol>
 <li>Start Flash-Excel. It checks for a new version when it opens.</li>
 <li>When a new version exists, a link <strong>Update to v<version></strong> appears at the bottom right of the window, next to the current version number. Select it.</li>
-<li>The link reads <strong>Updating…</strong> while the new version downloads. Flash-Excel then closes to install it.</li>
-<li>Start Flash-Excel again if it does not reopen by itself.</li>
+<li>The link reads <strong>Updating…</strong> while the new version downloads.</li>
+<li>A separate update window follows your system theme and shows installation progress with Flash-Excel's green accent. Flash-Excel closes while the update is installed.</li>
+<li>When installation finishes, restart Flash-Excel from the update window.</li>
 </ol>
 <h2 id="result">✅ Result<a class="headerlink" href="#result" title="Anchor link to this section">&para;</a></h2>
 <p>The version number at the bottom right of the window shows the new version.</p>
@@ -2416,6 +2417,7 @@
 <p class="admonition-title">No update link</p>
 <p>Without a link, you already have the latest version, or the check could not reach the update server. You can also install a new version by running its installer from the <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Releases page</a>.</p>
 </div>
+<p>To check manually and see errors in a console, close Flash-Excel and run <code>Flash-Excel.exe update --debug</code> from a terminal. The command displays download progress and opens the same native installation window when an update is available. See <a href="../../../reference/command-line/#manual-update">Manual update</a>.</p>
 <h2 id="next-steps">➡️ Next steps<a class="headerlink" href="#next-steps" title="Anchor link to this section">&para;</a></h2>
 <ul>
 <li><a href="../../../concepts/automatic-updates/">Automatic updates</a> — how updates are checked and verified.</li>

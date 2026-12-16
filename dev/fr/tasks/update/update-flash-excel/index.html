@@ -2406,8 +2406,9 @@
 <ol>
 <li>Démarrez Flash-Excel. Il cherche une nouvelle version à l'ouverture.</li>
 <li>Quand une nouvelle version existe, un lien <strong>Mettre à jour vers v<version></strong> apparaît en bas à droite de la fenêtre, à côté du numéro de version actuel. Sélectionnez-le.</li>
-<li>Le lien affiche <strong>Mise à jour…</strong> pendant le téléchargement de la nouvelle version. Flash-Excel se ferme ensuite pour l'installer.</li>
-<li>Redémarrez Flash-Excel s'il ne se rouvre pas de lui-même.</li>
+<li>Le lien affiche <strong>Mise à jour…</strong> pendant le téléchargement de la nouvelle version.</li>
+<li>Une fenêtre de mise à jour distincte suit le thème de votre système et affiche la progression avec le vert d'accent de Flash-Excel. Flash-Excel se ferme pendant l'installation.</li>
+<li>Une fois l'installation terminée, redémarrez Flash-Excel depuis la fenêtre de mise à jour.</li>
 </ol>
 <h2 id="resultat">✅ Résultat<a class="headerlink" href="#resultat" title="Anchor link to this section">&para;</a></h2>
 <p>Le numéro de version en bas à droite de la fenêtre indique la nouvelle version.</p>
@@ -2416,6 +2417,7 @@
 <p class="admonition-title">Pas de lien de mise à jour</p>
 <p>Sans lien, vous avez déjà la dernière version, ou la vérification n'a pas pu joindre le serveur de mise à jour. Vous pouvez aussi installer une nouvelle version en lançant son installateur depuis la <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">page des versions</a>.</p>
 </div>
+<p>Pour vérifier manuellement et voir les erreurs dans une console, fermez Flash-Excel puis lancez <code>Flash-Excel.exe update --debug</code> depuis un terminal. La commande affiche la progression du téléchargement et ouvre la même fenêtre native d'installation lorsqu'une mise à jour est disponible. Consultez <a href="../../../reference/command-line/#manual-update">Mise à jour manuelle</a>.</p>
 <h2 id="etapes-suivantes">➡️ Étapes suivantes<a class="headerlink" href="#etapes-suivantes" title="Anchor link to this section">&para;</a></h2>
 <ul>
 <li><a href="../../../concepts/automatic-updates/">Mises à jour automatiques</a> — comment les mises à jour sont détectées et vérifiées.</li>
