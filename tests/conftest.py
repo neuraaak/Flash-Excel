@@ -14,13 +14,30 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
+import atexit
+import os
+import shutil
 import tempfile
 from collections.abc import Generator
 from pathlib import Path
 
+# ///////////////////////////////////////////////////////////////
+# ISOLATION - USER PROFILE
+# ///////////////////////////////////////////////////////////////
+# flash_excel.paths resolves APP_CONFIG, LOG_DIR and friends from %APPDATA% and
+# %LOCALAPPDATA% once, at import time. This must therefore run before any
+# application module is imported — conftest.py is loaded before the test
+# modules, and the third-party imports below do not pull flash_excel in.
+# Without it, a CLI test seeds the real user config, and the suite fails
+# outright on a machine whose profile is read-only.
+_PROFILE_ROOT = Path(tempfile.mkdtemp(prefix="flash-excel-tests-"))
+os.environ["APPDATA"] = str(_PROFILE_ROOT / "Roaming")
+os.environ["LOCALAPPDATA"] = str(_PROFILE_ROOT / "Local")
+atexit.register(shutil.rmtree, _PROFILE_ROOT, ignore_errors=True)
+
 # Third-party imports
-import polars as pl
-import pytest
+import polars as pl  # noqa: E402
+import pytest  # noqa: E402
 
 # ///////////////////////////////////////////////////////////////
 # FIXTURES - ISOLATION
