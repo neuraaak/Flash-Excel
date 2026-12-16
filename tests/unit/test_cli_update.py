@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
+from rich.text import Text
 
 from flash_excel.cli import main
 
@@ -44,7 +45,7 @@ def test_update_requires_a_packaged_application(monkeypatch, capsys):
 def test_update_help_never_checks_or_installs(updater, capsys):
     generated, _client = updater
     assert main(["update", "--help"]) == 0
-    assert "--debug" in capsys.readouterr().out
+    assert "--debug" in Text.from_ansi(capsys.readouterr().out).plain
     generated._make_client.assert_not_called()
 
 
