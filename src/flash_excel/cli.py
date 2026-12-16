@@ -146,9 +146,8 @@ def update_command(
         logger.propagate = False
 
     try:
-        from eztuf import get_updater_path
-
         import update  # ty: ignore[import-not-found]  # generated at build time
+        from eztuf import get_updater_path
 
         if not update.UPDATER_GUI:
             raise RuntimeError("This build does not enable the native Rust updater.")
