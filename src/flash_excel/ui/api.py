@@ -743,14 +743,19 @@ class FlashExcelAPI:
     def preview_preset(
         self, preset_path: str, file_path: str, limit: int = 100
     ) -> dict:
-        """Transform up to 100 input rows without writing or changing run state."""
+        """Transform up to 100 input rows without writing or changing run state.
+
+        Only ``limit`` rows are read from the source, so the column types come
+        from that sample: a column that turns textual further down previews
+        with its early type, while a full run sees the real one.
+        """
         from flash_excel.core.pipeline import run_pipeline
 
         if type(limit) is not int or not 1 <= limit <= 100:
             return _err("Preview limit must be an integer between 1 and 100")
         try:
             preset = load_preset(Path(preset_path))
-            df = self._read_source(Path(file_path), preset).head(limit)
+            df = self._read_source(Path(file_path), preset, n_rows=limit)
             result = run_pipeline(df, preset)
             return _ok(
                 {"columns": result.columns, "rows": json.loads(result.write_json())}
@@ -802,8 +807,11 @@ class FlashExcelAPI:
         except Exception as exc:
             log("ERROR", f"_push failed: {exc}")
 
-    def _read_source(self, source: Path, preset: Preset):
-        """Load the source file using the input settings saved by its preset."""
+    def _read_source(self, source: Path, preset: Preset, n_rows: int | None = None):
+        """Load the source file using the input settings saved by its preset.
+
+        ``n_rows`` caps the rows read; ``None`` reads the whole file.
+        """
         from flash_excel.io.loader import detect_separator, read_csv, read_excel
 
         if source.suffix.lower() == ".csv":
@@ -813,8 +821,9 @@ class FlashExcelAPI:
                 separator,
                 preset.meta.csv_encoding,
                 preset.meta.csv_decimal_comma,
+                n_rows=n_rows,
             )
-        return read_excel(source)
+        return read_excel(source, n_rows=n_rows)
 
     def _run_steps(self, df, preset: Preset, error_mode: str):
         """Apply preset steps and emit progress; return None when execution stops."""
@@ -885,7 +894,9 @@ class FlashExcelAPI:
             if self._stop_event.is_set():
                 self._push("log", {"level": "warn", "key": "log.run_stopped"})
                 break
-            if self._process_one(Path(file_path), preset, output_config, error_mode):
+            if self._process_one(
+                Path(file_path), preset, output_config, error_mode, file_paths
+            ):
                 succeeded += 1
             elif error_mode == "stop":
                 # "stop" is about the whole run, not just the current file:
@@ -907,9 +918,17 @@ class FlashExcelAPI:
         preset: Preset,
         output_config: dict,
         error_mode: str,
+        batch: list[str],
     ) -> bool:
-        """Run the preset over one file. Returns False when it did not finish."""
-        from flash_excel.io.writer import write_dataframe
+        """Run the preset over one file. Returns False when it did not finish.
+
+        ``batch`` lists every source of the run: the output must overwrite
+        none of them, not only ``src``.
+        """
+        from flash_excel.io.writer import (
+            ensure_output_is_not_an_input,
+            write_dataframe,
+        )
 
         t_start = time.monotonic()
         try:
@@ -939,8 +958,14 @@ class FlashExcelAPI:
             df = self._run_steps(df, preset, error_mode)
             if df is None:
                 return False
+            # _run_steps only checks between steps: a stop requested during
+            # the last one must still prevent the write.
+            if self._stop_event.is_set():
+                self._push("log", {"level": "warn", "key": "log.run_stopped"})
+                return False
 
             out_path, fmt = self._resolve_output_path(str(src), output_config)
+            ensure_output_is_not_an_input(Path(out_path), map(Path, batch))
             self._push(
                 "log",
                 {

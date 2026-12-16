@@ -36,7 +36,11 @@ from flash_excel.config import load_app_config, resolve_csv_output
 from flash_excel.core.models import Preset
 from flash_excel.core.pipeline import run_pipeline
 from flash_excel.io.loader import detect_separator, read_csv, read_excel
-from flash_excel.io.writer import resolve_output_path, write_dataframe
+from flash_excel.io.writer import (
+    ensure_output_is_not_an_input,
+    resolve_output_path,
+    write_dataframe,
+)
 from flash_excel.logs import log, setup_logging
 from flash_excel.presets import load_preset
 
@@ -172,6 +176,7 @@ def _run_batch(
         try:
             df = run_pipeline(_read_source(source, preset), preset)
             out_path, fmt = resolve_output_path(source, format, output, pattern)
+            ensure_output_is_not_an_input(out_path, inputs)
             write_dataframe(df, out_path, fmt, locale, separator, decimal_comma)
             message = f"{source.name} -> {out_path} ({len(df)} rows)"
             log("INFO", message)
