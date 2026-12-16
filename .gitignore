@@ -294,3 +294,6 @@ docs/superpowers
 
 # MkDocs build output
 site/
+
+# Local senior review reports
+.senior-review/

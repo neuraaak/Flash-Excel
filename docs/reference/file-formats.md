@@ -49,6 +49,7 @@ On the **Processing** page, **Format** offers four choices; on the command line,
 
 - The output is written to the **Destination folder** (default `Documents\flash-excel\output`). A relative folder is placed inside that default folder.
 - Its name follows the **Naming pattern** (default `{name}_clean`), where `{name}` is the source file name without its extension: `sales.xlsx` gives `sales_clean.xlsx`.
+- **Same as source** preserves the case of the extension. For example, `sales.CSV` becomes `sales_clean.CSV` with the default pattern.
 - An existing file with the same name is replaced without warning. Choose a pattern that differs from `{name}` if the output goes to the source folder, so the source file is not overwritten.
 - The source file itself is never modified: when the output path would be one of the files being processed, that file fails with an error and nothing is written.
 
