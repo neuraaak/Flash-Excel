@@ -190,6 +190,13 @@ shell = "pnpm run lint"
 help = "Lint the web UI JavaScript with auto-fix"
 shell = "pnpm run lint:fix"
 
+# Node's built-in test runner over tests/**/*.test.mjs. The UI pages use
+# localStorage, which Node lacks: tests/unit/ui/memory-storage.mjs installs a
+# fresh in-memory one per test.
+[tool.poe.tasks.test-js]
+help = "Run the web UI JavaScript tests (node --test)"
+shell = "pnpm run test"
+
 [tool.poe.tasks.imports]
 help = "Check import-linter layer contracts"
 cmd = "lint-imports"

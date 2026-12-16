@@ -322,6 +322,7 @@ uv run poe imports         # Layer dependency contracts
 uv run poe security        # Bandit on the code, then pip-audit on the locked deps
 uv run poe pre-commit      # Every pre-commit hook on the whole tree
 uv run poe lint-js         # ESLint on the web UI JS (lint-js-fix to auto-fix)
+uv run poe test-js         # Node tests of the web UI JS (tests/**/*.test.mjs)
 uv run poe docs            # Serve the user docs locally (MkDocs Material)
 uv run poe docs-build      # Strict docs build — what the 04-docs workflow runs on PRs
 ```
@@ -337,8 +338,10 @@ the UI labels of `fr.js` exactly, and keep the English heading anchors
 translation falls back to English silently, so the build does not catch a
 stale one.
 
-Front-end linting needs `pnpm install` once per clone (ESLint only — no
-formatter, so nothing rewrites the hand-aligned source). It is deliberately
+Front-end linting and tests need `pnpm install` once per clone (ESLint only — no
+formatter, so nothing rewrites the hand-aligned source). `poe test-js` runs the
+UI tests with Node's built-in runner; `tests/unit/ui/memory-storage.mjs` gives
+each test its own in-memory `localStorage`. Both are deliberately
 **not** part of `poe check`: a clone without Node still passes the Python gate.
 
 `poe check` chains `format-check → lint → typecheck → security → imports →

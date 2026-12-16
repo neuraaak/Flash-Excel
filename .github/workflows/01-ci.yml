@@ -45,7 +45,7 @@ jobs:
       - run: uv sync --frozen --group dev
       - run: uv run --frozen poe lint
       - run: uv run --frozen poe format-check
-      # Front-end lint lives in the same job: one extra toolchain is cheaper
+      # Front-end lint and tests live in the same job: one extra toolchain is cheaper
       # here than a second runner, and `quality` is the repo-wide lint role.
       # pnpm first, so setup-node can key its cache on the lockfile; the pnpm
       # version itself comes from `packageManager` in package.json.
@@ -56,6 +56,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: uv run --frozen poe lint-js
+      - run: uv run --frozen poe test-js
 
   type-check:
     name: Type check & contracts
