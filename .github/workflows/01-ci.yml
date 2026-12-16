@@ -56,7 +56,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: uv run --frozen poe lint-js
-      - run: uv run --frozen poe test-js
+      # pnpm directly, not `poe test-js`: the suite needs no Python, and a
+      # bare `uv run` may build sdists (Sonar githubactions:S8541). The script
+      # in package.json stays the single definition, which poe also calls.
+      - run: pnpm run test
 
   type-check:
     name: Type check & contracts
