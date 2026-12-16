@@ -1,12 +1,34 @@
 import polars as pl
 import pytest
 
-from flash_excel.io.writer import write_dataframe
+from flash_excel.io.loader import read_csv, read_excel
+from flash_excel.io.writer import resolve_output_path, write_dataframe
 
 
 @pytest.fixture
 def sample_df():
     return pl.DataFrame({"a": [1, 2], "b": ["x", "y"]})
+
+
+@pytest.mark.parametrize(
+    ("extension", "expected_fmt", "read_back"),
+    [
+        ("CSV", "csv", read_csv),
+        ("CsV", "csv", read_csv),
+        ("XLSX", "xlsx", read_excel),
+        ("XlsX", "xlsx", read_excel),
+    ],
+)
+def test_keep_preserves_extension_case_and_selects_writer(
+    sample_df, tmp_path, extension, expected_fmt, read_back
+):
+    source = tmp_path / f"sales.{extension}"
+    out, fmt = resolve_output_path(source, folder=tmp_path)
+
+    assert out.name == f"sales_clean.{extension}"
+    assert fmt == expected_fmt
+    write_dataframe(sample_df, out, fmt)
+    assert read_back(out).equals(sample_df)
 
 
 def test_write_dataframe_xlsx(sample_df, tmp_path):
