@@ -93,6 +93,7 @@ def test_help_lists_options_and_docs(flag, capsys):
     assert main([flag]) == 0
     output = Text.from_ansi(capsys.readouterr().out).plain
     assert "docs" in output
+    assert "update" in output
     assert "--preset" in output
 
 

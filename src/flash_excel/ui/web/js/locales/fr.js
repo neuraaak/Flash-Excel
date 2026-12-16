@@ -52,6 +52,7 @@ export default {
   'footer.documentation': 'Documentation',
   'update.to': 'Mettre à jour vers',
   'update.updating': 'Mise à jour…',
+  'update.unreachable': 'Serveur de mise à jour injoignable',
 
   // FileLoader
   'file.load': 'Charger un fichier',
@@ -88,6 +89,7 @@ export default {
   'steps.reorder.desc': "Changer l'ordre des colonnes.",
   'steps.empty': 'Sélectionnez une action pour la configurer',
   'steps.configured': 'configuré(s)',
+  'steps.column_count': '{n} colonnes',
 
   // Presets page
   'presets.title': 'Préréglages',

@@ -2,6 +2,18 @@
 
 What changed for you in each version of Flash-Excel, newest first. Installers for every version are on the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases). To install the latest one, see [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
+## 1.6.1 — 2026-12-16
+
+### New
+
+- `Flash-Excel.exe update` checks for updates manually, displays download progress and opens the native installer. Add `--debug` to diagnose network, proxy or certificate errors in the console.
+- When the update server can't be reached, the footer now says so instead of showing nothing. Hover the message to see the error.
+
+### Fixed
+
+- **Reorder columns** now keeps its list and count in sync with the columns available after the preceding actions. Newly available columns appear at the end, while the order chosen for the others is preserved.
+- Presets with a partial column order show the full list when opened and keep it the next time you select **Save**.
+
 ## 1.6.0 — 2026-11-30
 
 ### New

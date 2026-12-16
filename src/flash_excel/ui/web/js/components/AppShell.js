@@ -15,7 +15,7 @@ export default {
       sidebarExpanded: false,
       _windowWide: false,
       version: "",
-      update: { available: false, version: null },
+      update: { available: false, version: null, error: null },
       updating: false,
     };
   },
@@ -73,6 +73,7 @@ export default {
         this.update = await api.checkUpdate();
       } catch (e) {
         console.debug("checkUpdate failed", e);
+        this.update = { available: false, version: null, error: String(e?.message || e) };
       }
     },
 
@@ -81,7 +82,7 @@ export default {
       this.updating = true;
       try {
         await api.applyUpdate();
-        // When the update applies, the app closes and restarts (tufup).
+        // When the update applies, the app closes for the separate installer.
       } catch (e) {
         console.debug("applyUpdate failed", e);
         this.updating = false;
@@ -165,6 +166,9 @@ export default {
              :title="t('update.to') + ' v' + update.version">
             {{ updating ? t('update.updating') : t('update.to') + ' v' + update.version }}
           </a>
+          <span v-else-if="update.error" class="update-error" :title="update.error">
+            {{ t('update.unreachable') }}
+          </span>
           <span>v{{ version || '—' }}</span>
         </div>
       </footer>

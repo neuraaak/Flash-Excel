@@ -1,3 +1,5 @@
+import { completeColumnOrder } from '../../column-order.js';
+
 export default {
   name: 'ReorderTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
@@ -5,28 +7,22 @@ export default {
   inject: ['i18n'],
   computed: {
     t() { return this.i18n.t; },
-  },
-  data() { return { order: [], dragIndex: null, dragOverIndex: null }; },
-  watch: {
-    columns: { immediate: true, handler(v) { if (!this.order.length && v.length) this.order = [...v]; } },
-    payload: {
-      immediate: true, handler(v) {
-        const cols = v.columns?.length ? v.columns : this.columns;
-        this.order = cols.length ? [...cols] : [...this.order];
-      }
+    order() {
+      const saved = this.payload.columns || [];
+      return this.columns.length ? completeColumnOrder(saved, this.columns) : [...saved];
     },
   },
+  data() { return { dragIndex: null, dragOverIndex: null }; },
   methods: {
     move(i, dir) {
       const j = i + dir;
       if (j < 0 || j >= this.order.length) return;
       const next = [...this.order];
       [next[i], next[j]] = [next[j], next[i]];
-      this.order = next;
-      this.emitOrder();
+      this.emitOrder(next);
     },
-    emitOrder() {
-      this.$emit('update:payload', { action: 'reorder_columns', columns: [...this.order] });
+    emitOrder(columns) {
+      this.$emit('update:payload', { action: 'reorder_columns', columns });
     },
     onDragStart(i, evt) {
       this.dragIndex = i;
@@ -39,10 +35,9 @@ export default {
       const next = [...this.order];
       const [moved] = next.splice(this.dragIndex, 1);
       next.splice(i, 0, moved);
-      this.order = next;
       this.dragIndex = null;
       this.dragOverIndex = null;
-      this.emitOrder();
+      this.emitOrder(next);
     },
     onDragEnd() { this.dragIndex = null; this.dragOverIndex = null; },
   },

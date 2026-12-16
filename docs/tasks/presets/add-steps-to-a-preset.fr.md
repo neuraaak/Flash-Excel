@@ -34,6 +34,8 @@ Les douze actions, dans l'ordre où Flash-Excel les exécute :
 
 Les listes de colonnes de chaque action montrent les colonnes telles qu'elles sont à ce stade de l'exécution, et renommer une colonne met à jour les actions suivantes qui l'utilisent. Consultez [Étapes et ordre](../../concepts/steps-and-order.md).
 
+**Réordonner les colonnes** affiche toutes les colonnes disponibles après les actions précédentes. Les nouvelles colonnes sont ajoutées à la fin ; celles retirées en amont disparaissent, tandis que l'ordre choisi pour les autres est conservé. Le compteur du panneau indique le nombre de colonnes. Les anciens préréglages dont l'ordre est partiel sont complétés à l'ouverture, puis enregistrés avec la liste complète au prochain clic sur **Enregistrer**.
+
 ## ✅ Résultat
 
 Le message **Préréglage enregistré** apparaît et le nombre d'étapes du préréglage est mis à jour dans la liste. Si une étape est incomplète, le message **Préréglage enregistré, mais ces étapes ont été refusées et sont absentes du fichier : …** la nomme : complétez-la et enregistrez de nouveau.

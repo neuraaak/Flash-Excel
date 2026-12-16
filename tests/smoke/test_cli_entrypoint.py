@@ -30,6 +30,8 @@ def test_dispatch_routes_a_preset_argument_to_the_headless_runner(monkeypatch):
         ["--version"],
         ["-v"],
         ["docs"],
+        ["update"],
+        ["update", "--help"],
         ["--preset=x.toml", "--input=a.csv"],
         ["--unknown"],
     ],

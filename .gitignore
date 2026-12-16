@@ -250,6 +250,7 @@ tmpclaude-*
 credentials/
 keys/
 .tufup/keys/
+.tufup/keys-v5/
 .tufup/repo/targets/
 
 # Throwaway TUF channel used to exercise the auto-update locally:

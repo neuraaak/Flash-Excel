@@ -12,8 +12,9 @@ Install a new version of Flash-Excel from inside the application, without downlo
 
 1. Start Flash-Excel. It checks for a new version when it opens.
 2. When a new version exists, a link **Update to v<version>** appears at the bottom right of the window, next to the current version number. Select it.
-3. The link reads **Updating…** while the new version downloads. Flash-Excel then closes to install it.
-4. Start Flash-Excel again if it does not reopen by itself.
+3. The link reads **Updating…** while the new version downloads.
+4. A separate update window follows your system theme and shows installation progress with Flash-Excel's green accent. Flash-Excel closes while the update is installed.
+5. When installation finishes, restart Flash-Excel from the update window.
 
 ## ✅ Result
 
@@ -23,6 +24,8 @@ Your presets, settings and output files are kept: they are stored outside the in
 
 !!! note "No update link"
     Without a link, you already have the latest version, or the check could not reach the update server. You can also install a new version by running its installer from the [Releases page](https://github.com/neuraaak/Flash-Excel/releases/latest).
+
+To check manually and see errors in a console, close Flash-Excel and run `Flash-Excel.exe update --debug` from a terminal. The command displays download progress and opens the same native installation window when an update is available. See [Manual update](../../reference/command-line.md#manual-update).
 
 ## ➡️ Next steps
 

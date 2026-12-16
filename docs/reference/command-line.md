@@ -10,7 +10,7 @@ Flash-Excel.exe --preset <preset.toml> --input <file> [<file> …] [--output <fo
 
 `Flash-Excel.exe` is the program in the Flash-Excel installation folder. The exact path on your PC is shown in the **Schedule or create a launcher** window, after *Uses the installed application:*. Use the full path, in quotes, when you call it from another folder.
 
-There is only one program: with no arguments (or only `--debug`), it opens the window. With `--preset`, it processes files without a window. `--help`, `--version` and `docs` also run without the window.
+There is only one program: with no arguments (or only `--debug`), it opens the window. With `--preset`, it processes files without a window. `--help`, `--version`, `docs` and `update` also run without the main window.
 
 ## Options
 
@@ -30,6 +30,21 @@ Paths containing spaces must be in double quotes. You can also repeat `--input` 
 ### Documentation
 
 Run `Flash-Excel.exe docs` to open the online user documentation in your default browser. If no browser can be opened, the documentation URL is printed instead.
+
+### Manual update
+
+Run the installed application from a terminal:
+
+```bat
+Flash-Excel.exe update
+Flash-Excel.exe update --debug
+```
+
+The command shows the current version, update repository, download progress and errors. If an update is available, it verifies the downloaded files and opens the native update window with the system theme and Flash-Excel's green accent. The application exits once that window accepts installation; use the update window to restart it afterwards. Close other running Flash-Excel windows first.
+
+`--debug` adds detailed updater diagnostics to the console. A missing footer link can mean the check failed: proxy, certificate, network and signature errors are shown here rather than reported as "up to date". This command uses the same update repository and signature verification as the interface; it does not bypass proxy or certificate requirements.
+
+Updates require an installed build. Exit code `0` means no newer version was found or the native installer accepted the update. Exit code `1` means the check, download or installer failed, or installation was cancelled. A missing Rust installer is an error; this command does not fall back to a console installer.
 
 ### Output file names
 
@@ -74,8 +89,8 @@ Flash-Excel is a windowed program. When you start it from a Command Prompt or Po
 
 | Code | Meaning                                                                                                      |
 | :--: | :----------------------------------------------------------------------------------------------------------- |
-| `0`  | Every input file was processed and written.                                                                  |
-| `1`  | At least one input file failed, or the preset could not be loaded (file not found, invalid preset).          |
+| `0`  | Every input file was processed and written; for `update`, no newer version was found or the native installer accepted installation. |
+| `1`  | At least one input file failed, the preset could not be loaded, or the manual update failed or was cancelled. |
 | `2`  | Invalid command line: a required option is missing, an option is unknown, or `--format` has another value.    |
 
 ## Examples

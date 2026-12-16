@@ -109,7 +109,7 @@ class FlashExcelAPI:
         return _ok()
 
     # ------------------------------------------------------------------
-    # Application version & auto-update (tufup)
+    # Application version & auto-update (eztuf)
     # ------------------------------------------------------------------
 
     def get_version(self) -> dict:
@@ -120,7 +120,7 @@ class FlashExcelAPI:
         """Check the TUF repository for a newer version.
 
         Returns ``{"available": bool, "version": str | None, "error": str | None}``.
-        Auto-update only works from the packaged app (the tufup client files are
+        Auto-update only works from the packaged app (the eztuf client files are
         bundled at build time), so in dev (non-frozen) this always reports no
         update. A failed check (offline, signature error, non-writable cache) is
         logged with a full traceback to the application log and surfaced via
@@ -141,13 +141,13 @@ class FlashExcelAPI:
             return _ok({"available": False, "version": None, "error": str(exc)})
 
     def apply_update(self) -> dict:
-        """Download and apply the available update via tufup, then quit.
+        """Download and apply the available update via eztuf, then quit.
 
-        tufup's Windows installer launches a robocopy script (non-blocking) and
+        eztuf's Windows installer launches a separate process (non-blocking) and
         then calls ``sys.exit(0)`` from *this* pywebview worker thread. That
         raises ``SystemExit`` (which is NOT an ``Exception``) and only kills the
-        worker thread, leaving the process alive — so robocopy loops forever on
-        ERROR 32 because the running .exe/.pyd files are still locked. We catch
+        worker thread, leaving the process alive — so the native installer waits
+        indefinitely for it to exit while the .exe/.pyd files stay locked. We catch
         that ``SystemExit`` as the "installer launched" signal and force-quit
         with ``os._exit(0)`` to release the locks. Returns ``{"applied": bool}``.
         """
@@ -157,7 +157,7 @@ class FlashExcelAPI:
         def _force_quit() -> None:
             # Let the response make it back to the JS side, close the window,
             # then kill the process outright to release the locked files that
-            # tufup's robocopy script has to replace.
+            # eztuf's native installer has to replace.
             time.sleep(0.3)
             for window in webview.windows:
                 with contextlib.suppress(Exception):
@@ -168,8 +168,8 @@ class FlashExcelAPI:
             import update  # ty: ignore[import-not-found]  # generated at build time, bundled at the archive root
 
             # A normal return means no update was applied (already current).
-            # An actual update never comes back here: tufup raises SystemExit
-            # once it has launched its install script.
+            # An actual update never comes back here: eztuf raises SystemExit
+            # once its native installer has accepted the handoff.
             applied = update.check_and_apply(skip_confirmation=True)
             log("INFO", f"update apply: no-op (applied={applied})")
             return _ok({"applied": bool(applied)})
