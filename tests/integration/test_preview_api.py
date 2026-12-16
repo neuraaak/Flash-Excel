@@ -99,7 +99,7 @@ def test_preview_serializes_dates_and_nulls(monkeypatch, tmp_path):
     monkeypatch.setattr(
         api,
         "_read_source",
-        lambda *_: pl.DataFrame(
+        lambda *_args, **_kwargs: pl.DataFrame(
             {
                 "date": [date(2026, 1, 2), None],
                 "amount": [1.5, float("nan")],
@@ -129,3 +129,36 @@ def test_preview_returns_bridge_error_for_missing_preset(tmp_path):
     )
     assert result["ok"] is False
     assert result["error"]
+
+
+@pytest.mark.parametrize("suffix", [".csv", ".xlsx"])
+def test_preview_reads_only_the_rows_it_shows(tmp_path, monkeypatch, suffix):
+    """The source is capped at read time, not loaded whole then truncated."""
+    import flash_excel.io.loader as loader
+
+    source = tmp_path / f"source{suffix}"
+    frame = pl.DataFrame({"value": range(150)})
+    if suffix == ".csv":
+        frame.write_csv(source, separator=";")
+    else:
+        frame.write_excel(source)
+    preset_path = tmp_path / "preset.toml"
+    save_preset(
+        Preset.model_validate({"meta": {"name": "P", "csv_separator": ";"}}),
+        preset_path,
+    )
+    caps: list[int | None] = []
+    reader = "read_csv" if suffix == ".csv" else "read_excel"
+    original = getattr(loader, reader)
+
+    def spy(*args, **kwargs):
+        caps.append(kwargs.get("n_rows"))
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(loader, reader, spy)
+
+    result = FlashExcelAPI().preview_preset(str(preset_path), str(source), limit=20)
+
+    assert result["ok"] is True
+    assert len(result["data"]["rows"]) == 20
+    assert caps == [20]
