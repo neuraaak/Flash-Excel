@@ -310,3 +310,102 @@ def test_on_file_drop_ignores_a_drop_without_resolved_paths(monkeypatch):
     api.on_file_drop({"dataTransfer": {"files": [{"name": "a.csv"}]}})
 
     assert events == []
+
+
+def _drop_temporary_preset(tmp_path: Path) -> Path:
+    preset_path = tmp_path / "preset.toml"
+    save_preset(
+        Preset(
+            meta=PresetMeta(name="Test"),
+            steps=[DropColumnsStep(action="drop_columns", columns=["temporary"])],
+        ),
+        preset_path,
+    )
+    return preset_path
+
+
+def test_run_refuses_an_output_that_would_overwrite_a_source(monkeypatch, tmp_path):
+    """Source folder, {name} pattern and keep format: the output is the source."""
+    source = tmp_path / "source.csv"
+    source.write_text("name;temporary\nAda;remove\n", encoding="utf-8")
+    original = source.read_bytes()
+    preset_path = _drop_temporary_preset(tmp_path)
+    api = FlashExcelAPI()
+    events: list[tuple[str, dict]] = []
+    monkeypatch.setattr(api, "_push", lambda event, data: events.append((event, data)))
+    monkeypatch.setattr("flash_excel.ui.api.load_app_config", lambda: {"locale": "en"})
+
+    api._run_worker(
+        str(preset_path),
+        [str(source)],
+        {"format": "keep", "folder": str(tmp_path), "pattern": "{name}"},
+    )
+
+    assert source.read_bytes() == original
+    errors = [data for event, data in events if event == "error"]
+    assert errors
+    assert errors[0]["fatal"] is True
+    assert "would overwrite the source file" in errors[0]["message"]
+    assert "done" not in [event for event, _ in events]
+    assert events[-1][1]["succeeded"] == 0
+
+
+def test_run_refuses_an_output_that_would_overwrite_a_later_source(
+    monkeypatch, tmp_path
+):
+    """File a's output must not replace b, another file of the same batch."""
+    a = tmp_path / "a.csv"
+    b = tmp_path / "a_clean.csv"
+    for path in (a, b):
+        path.write_text("name;temporary\nAda;remove\n", encoding="utf-8")
+    preset_path = _drop_temporary_preset(tmp_path)
+    api = FlashExcelAPI()
+    writes: list[Path] = []
+    monkeypatch.setattr(api, "_push", lambda *_args: None)
+    monkeypatch.setattr("flash_excel.ui.api.load_app_config", lambda: {"locale": "en"})
+    monkeypatch.setattr(
+        "flash_excel.io.writer.write_dataframe",
+        lambda _df, path, *_args, **_kwargs: writes.append(path),
+    )
+
+    api._run_worker(
+        str(preset_path),
+        [str(a), str(b)],
+        {"format": "csv", "folder": str(tmp_path), "pattern": "{name}_clean"},
+    )
+
+    assert writes == [tmp_path / "a_clean_clean.csv"]
+
+
+def test_stop_requested_during_the_last_step_prevents_the_write(monkeypatch, tmp_path):
+    source = tmp_path / "source.csv"
+    source.write_text("name;temporary\nAda;remove\n", encoding="utf-8")
+    preset_path = _drop_temporary_preset(tmp_path)
+    api = FlashExcelAPI()
+    events: list[tuple[str, dict]] = []
+    writes: list[Path] = []
+
+    def push(event: str, data: dict) -> None:
+        events.append((event, data))
+        if event == "step":  # The stop click lands while the last step runs.
+            api.stop_run()
+
+    monkeypatch.setattr(api, "_push", push)
+    monkeypatch.setattr("flash_excel.ui.api.load_app_config", lambda: {"locale": "en"})
+    monkeypatch.setattr(
+        "flash_excel.io.writer.write_dataframe",
+        lambda _df, path, *_args, **_kwargs: writes.append(path),
+    )
+
+    api._run_worker(
+        str(preset_path),
+        [str(source)],
+        {"format": "csv", "folder": str(tmp_path), "pattern": "{name}_clean"},
+    )
+
+    assert writes == []
+    names = [event for event, _ in events]
+    assert "done" not in names
+    assert ("log", {"level": "warn", "key": "log.run_stopped"}) in events
+    assert events[-1][0] == "batch_done"
+    assert events[-1][1]["succeeded"] == 0

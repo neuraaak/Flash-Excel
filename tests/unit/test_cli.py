@@ -140,3 +140,25 @@ def test_invalid_arguments_are_usage_errors(args):
     with pytest.raises(SystemExit) as excinfo:
         main(args)
     assert excinfo.value.code == 2
+
+
+def test_output_overwriting_its_source_fails_and_leaves_it_untouched(workspace):
+    """Source folder as destination, {name} pattern, keep format."""
+    source = workspace / "a.csv"
+    original = source.read_bytes()
+
+    code = main(
+        [
+            "--preset",
+            str(workspace / "clean.toml"),
+            "--input",
+            str(source),
+            "--output",
+            str(workspace),
+            "--pattern",
+            "{name}",
+        ]
+    )
+
+    assert code == 1
+    assert source.read_bytes() == original

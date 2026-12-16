@@ -79,23 +79,27 @@ def _first_sheet(result: pl.DataFrame | dict) -> pl.DataFrame | None:
     raise TypeError(_UNEXPECTED_EXCEL_RESULT)
 
 
-def read_excel(path: Path, sheet: int = 0) -> pl.DataFrame:
+def read_excel(path: Path, sheet: int = 0, n_rows: int | None = None) -> pl.DataFrame:
     """Read an Excel file into a Polars DataFrame.
 
     Uses the ``fastexcel`` backend (Rust/calamine) for performance.
-    The file is fully materialized in memory.
+    The file is fully materialized in memory, unless ``n_rows`` caps it.
 
     Args:
         path: Absolute or relative path to the ``.xlsx`` / ``.xls``
             file.
         sheet: Zero-based sheet index to read. Defaults to ``0``
             (first sheet).
+        n_rows: Read at most this many data rows. ``None`` reads them all.
+            calamine infers the column types from the rows it reads, so a
+            capped read may type a column differently from a full one.
 
     Returns:
         pl.DataFrame: DataFrame containing all rows and columns from
             the specified sheet.
 
     Raises:
+        ValueError: If ``sheet`` is negative.
         FileNotFoundError: If ``path`` does not point to an existing
             file.
         Exception: Propagates any error raised by the ``fastexcel``
@@ -107,7 +111,19 @@ def read_excel(path: Path, sheet: int = 0) -> pl.DataFrame:
         >>> df.shape
         (1500, 12)
     """
-    df = _first_sheet(pl.read_excel(path, sheet_id=sheet, engine="calamine"))
+    if sheet < 0:
+        raise ValueError(f"Sheet index must be 0 or more, got {sheet}.")
+    # Polars numbers sheets from 1, and sheet_id=0 means "every sheet": passing
+    # the zero-based index through would read sheet N for index N, and the
+    # whole workbook for index 0.
+    df = _first_sheet(
+        pl.read_excel(
+            path,
+            sheet_id=sheet + 1,
+            engine="calamine",
+            read_options=None if n_rows is None else {"n_rows": n_rows},
+        )
+    )
     if df is None:
         raise ValueError("Excel file contains no readable sheets.")
     return df
@@ -118,6 +134,7 @@ def read_csv(
     separator: str = ";",
     encoding: str = "utf8-lossy",
     decimal_comma: bool = False,
+    n_rows: int | None = None,
 ) -> pl.DataFrame:
     """Read a CSV file into a Polars DataFrame.
 
@@ -134,6 +151,9 @@ def read_csv(
             exported by a program still uses a dot, and turning this on would
             read those numbers as text. It is a per-preset opt-in for files
             that really come out of a French Excel.
+        n_rows: Read at most this many data rows. ``None`` reads them all.
+            The column types are then inferred from those rows only, so a
+            capped read may type a column differently from a full one.
 
     Returns:
         pl.DataFrame: DataFrame with all rows parsed from the CSV.
@@ -150,15 +170,30 @@ def read_csv(
         >>> df.shape
         (200, 5)
     """
+
+    def read(infer_schema_length: int | None) -> pl.DataFrame:
+        return pl.read_csv(
+            path,
+            separator=separator,
+            encoding=encoding,
+            infer_schema_length=infer_schema_length,
+            decimal_comma=decimal_comma,
+            n_rows=n_rows,
+        )
+
+    if n_rows is not None:
+        # A capped read infers from its own rows: inferring over the whole file
+        # would scan all of it, which is what the cap is there to avoid.
+        try:
+            return read(infer_schema_length=n_rows)
+        except pl.exceptions.ComputeError:
+            # Polars parses whole chunks, past n_rows: a value just beyond the
+            # sample that contradicts its type fails the read. Fall back to the
+            # full inference below, slower but typed like a full run.
+            pass
     # infer_schema_length=None scans every row: with the default 100, a column
     # that is numeric at the top and textual further down fails the whole load.
-    return pl.read_csv(
-        path,
-        separator=separator,
-        encoding=encoding,
-        infer_schema_length=None,
-        decimal_comma=decimal_comma,
-    )
+    return read(infer_schema_length=None)
 
 
 def read_schema(path: Path, separator: str = ";") -> dict[str, str]:
@@ -183,7 +218,9 @@ def read_schema(path: Path, separator: str = ";") -> dict[str, str]:
         df = _first_sheet(
             pl.read_excel(
                 path,
-                sheet_id=0,
+                # sheet_id is one-based: 0 would read every sheet only to
+                # keep the first.
+                sheet_id=1,
                 engine="calamine",
                 read_options={"n_rows": 1},
             )
