@@ -58,3 +58,30 @@ def test_filter_rows_non_numeric_value_on_numeric_column_raises_readable_error()
     cond = FilterCondition(column="age", operator="gte", value="18 ans")
     with pytest.raises(ValueError, match="is not a number"):
         filter_rows(df, conditions=[cond])
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("true", [1]),
+        ("TRUE", [1]),
+        ("1", [1]),
+        ("yes", [1]),
+        ("false", [2]),
+        (" False ", [2]),
+        ("0", [2]),
+        ("no", [2]),
+    ],
+)
+def test_filter_boolean_column_accepts_explicit_literals(value, expected):
+    df = pl.DataFrame({"id": [1, 2], "actif": [True, False]})
+    cond = FilterCondition(column="actif", operator="eq", value=value)
+    assert filter_rows(df, [cond])["id"].to_list() == expected
+
+
+@pytest.mark.parametrize("value", ["flase", "vrai", "", "2"])
+def test_filter_boolean_column_rejects_unknown_literals(value):
+    df = pl.DataFrame({"id": [1, 2], "actif": [True, False]})
+    cond = FilterCondition(column="actif", operator="eq", value=value)
+    with pytest.raises(ValueError, match="true, 1, yes, false, 0, no"):
+        filter_rows(df, [cond])

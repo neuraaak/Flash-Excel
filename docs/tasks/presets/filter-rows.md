@@ -26,6 +26,7 @@ The **Filter rows** action shows the number of conditions in the list of actions
 
 !!! note "How values are compared"
     - On a numeric column, type a number: a text value on a numeric column makes the run fail with an error.
+    - On a true/false column, type `true`, `false`, `yes`, `no`, `1` or `0`, in upper or lower case. Any other value makes the run fail with an error.
     - **contains**, **starts with** and **ends with** compare the text exactly as typed, including upper and lower case.
     - A condition with an empty value is ignored. With no condition at all, every row is kept.
 
