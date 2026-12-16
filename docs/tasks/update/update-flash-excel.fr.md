@@ -12,8 +12,9 @@ Installez une nouvelle version de Flash-Excel depuis l'application, sans retél�
 
 1. Démarrez Flash-Excel. Il cherche une nouvelle version à l'ouverture.
 2. Quand une nouvelle version existe, un lien **Mettre à jour vers v<version>** apparaît en bas à droite de la fenêtre, à côté du numéro de version actuel. Sélectionnez-le.
-3. Le lien affiche **Mise à jour…** pendant le téléchargement de la nouvelle version. Flash-Excel se ferme ensuite pour l'installer.
-4. Redémarrez Flash-Excel s'il ne se rouvre pas de lui-même.
+3. Le lien affiche **Mise à jour…** pendant le téléchargement de la nouvelle version.
+4. Une fenêtre de mise à jour distincte suit le thème de votre système et affiche la progression avec le vert d'accent de Flash-Excel. Flash-Excel se ferme pendant l'installation.
+5. Une fois l'installation terminée, redémarrez Flash-Excel depuis la fenêtre de mise à jour.
 
 ## ✅ Résultat
 

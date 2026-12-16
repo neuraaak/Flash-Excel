@@ -143,11 +143,11 @@ class FlashExcelAPI:
     def apply_update(self) -> dict:
         """Download and apply the available update via eztuf, then quit.
 
-        eztuf's Windows installer launches a robocopy script (non-blocking) and
+        eztuf's Windows installer launches a separate process (non-blocking) and
         then calls ``sys.exit(0)`` from *this* pywebview worker thread. That
         raises ``SystemExit`` (which is NOT an ``Exception``) and only kills the
-        worker thread, leaving the process alive — so robocopy loops forever on
-        ERROR 32 because the running .exe/.pyd files are still locked. We catch
+        worker thread, leaving the process alive — so the native installer waits
+        indefinitely for it to exit while the .exe/.pyd files stay locked. We catch
         that ``SystemExit`` as the "installer launched" signal and force-quit
         with ``os._exit(0)`` to release the locks. Returns ``{"applied": bool}``.
         """
@@ -157,7 +157,7 @@ class FlashExcelAPI:
         def _force_quit() -> None:
             # Let the response make it back to the JS side, close the window,
             # then kill the process outright to release the locked files that
-            # eztuf's robocopy script has to replace.
+            # eztuf's native installer has to replace.
             time.sleep(0.3)
             for window in webview.windows:
                 with contextlib.suppress(Exception):
@@ -169,7 +169,7 @@ class FlashExcelAPI:
 
             # A normal return means no update was applied (already current).
             # An actual update never comes back here: eztuf raises SystemExit
-            # once it has launched its install script.
+            # once its native installer has accepted the handoff.
             applied = update.check_and_apply(skip_confirmation=True)
             log("INFO", f"update apply: no-op (applied={applied})")
             return _ok({"applied": bool(applied)})

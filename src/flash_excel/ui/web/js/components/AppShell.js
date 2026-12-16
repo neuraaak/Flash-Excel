@@ -81,7 +81,7 @@ export default {
       this.updating = true;
       try {
         await api.applyUpdate();
-        // When the update applies, the app closes and restarts (tufup).
+        // When the update applies, the app closes for the separate installer.
       } catch (e) {
         console.debug("applyUpdate failed", e);
         this.updating = false;

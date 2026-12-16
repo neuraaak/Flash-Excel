@@ -26,7 +26,7 @@ def test_v5_config_preserves_the_update_channel_and_installer(compiler_config):
     assert compiler_config.tuf_keys_dir == Path(".tufup/keys-v5")
     assert compiler_config.installer.app_id == "{F3A2C1B4-8E5D-4F9A-B2C7-1D3E6F8A0C5B}"
     assert compiler_config.installer.per_user is True
-    assert compiler_config.tuf_updater_gui is False
+    assert compiler_config.tuf_updater_gui is True
     assert compiler_config.tuf_expiration_days == dict.fromkeys(
         ["root", "targets", "snapshot", "timestamp"], 365
     )
@@ -53,7 +53,27 @@ def test_v5_generated_updater_exposes_the_bridge_api(
     assert callable(updater["get_latest_version"])
     assert callable(updater["check_and_apply"])
     assert updater["Client"].__module__ == "eztuf.client"
-    assert settings.UPDATER_GUI is False
+    assert settings.UPDATER_GUI is True
+    assert settings.GUI_THEME == "system"
+    assert settings.GUI_ACCENT == "#96CD32"
+    client = SimpleNamespace(download_and_apply_update=Mock(side_effect=SystemExit(0)))
+    check_and_apply = updater["check_and_apply"]
+    monkeypatch.setitem(check_and_apply.__globals__, "_make_client", lambda: client)
+    monkeypatch.setitem(
+        check_and_apply.__globals__,
+        "_refresh_and_check",
+        lambda *_args: SimpleNamespace(version="9.9.9"),
+    )
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    with pytest.raises(SystemExit):
+        check_and_apply(skip_confirmation=True)
+    client.download_and_apply_update.assert_called_once_with(
+        skip_confirmation=True,
+        gui=True,
+        gui_theme=settings.GUI_THEME,
+        gui_accent=settings.GUI_ACCENT,
+        restart_command=[sys.executable],
+    )
     assert (client_dir / "root.json").read_text(encoding="utf-8") == "{}"
 
 

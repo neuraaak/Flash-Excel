@@ -298,6 +298,10 @@ release_destination = "disk"
 tuf_enabled = true
 tuf_repo_dir = ".tufup/repo"
 tuf_keys_dir = ".tufup/keys-v5"
+# Native Rust updater, following the OS theme and Flash-Excel's accent_brand.
+tuf_updater_gui = true
+tuf_updater_gui_theme = "system"
+tuf_updater_gui_accent = "#96CD32"
 # Lifetime (days) of the TUF metadata per role. The tufup defaults are too
 # short for an irregularly published app (root=365, targets=7, snapshot=7,
 # timestamp=1): clients could no longer validate the repo between two
