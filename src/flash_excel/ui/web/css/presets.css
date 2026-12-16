@@ -1574,3 +1574,11 @@
   flex: 1 1 auto;
   font-weight: 500;
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+  .settings-modal,
+  .modal {
+    animation: none;
+  }
+}
