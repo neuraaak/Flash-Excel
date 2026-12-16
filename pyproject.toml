@@ -4,7 +4,8 @@
 # /////////////////////////////////////////////////////////////////////
 
 [build-system]
-requires = ["hatchling"]
+# >=1.27: first release that writes PEP 639 License-Expression metadata.
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 # /////////////////////////////////////////////////////////////////////
@@ -17,7 +18,8 @@ name = "Flash-Excel"
 version = "1.6.0"
 description = "Desktop utility that transforms Excel/CSV files through declarative presets."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.14"
 authors = [{ name = "Neuraaak" }]
 maintainers = [{ name = "Neuraaak" }]
@@ -25,7 +27,6 @@ keywords = []
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.14",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: Microsoft :: Windows",
     "Development Status :: 4 - Beta",
     "Environment :: Win32 (MS Windows)",
@@ -34,7 +35,6 @@ classifiers = [
     "Natural Language :: French",
     "Topic :: Office/Business",
     "Topic :: Office/Business :: Financial :: Spreadsheet",
-    "Typing :: Typed",
 ]
 
 # /////////////////////////////////////////////////////////////////////
@@ -71,12 +71,12 @@ test = [
     # which syncs this group alone, can call `poe test-ci` — the single
     # definition of the coverage gate.
     "poethepoet>=0.49,<0.50",
-    "pytest>=9.1,<10",
-    "pytest-cov>=7.0,<8",
-    "pytest-mock>=3.15,<4",
-    "pytest-xdist>=3.8,<4",
+    "pytest>=9.2,<10",
+    "pytest-cov>=7.1,<8",
+    "pytest-mock>=3.17,<4",
+    "pytest-xdist>=3.9,<4",
     "import-linter>=2.17,<3",
-    "grimp>=3.20,<4",
+    "grimp>=3.21,<4",
 ]
 docs = [
     "mkdocs>=1.6.1,<2",
@@ -98,17 +98,17 @@ dev = [
     { include-group = "docs" },
 
     # Development tools
-    "ruff>=0.17,<0.18",
-    "ty>=1.0,<2",
-    "pyright>=1.1.408,<2",
-    "pre-commit>=4.5,<5",
+    "ruff>=0.17.7,<0.18",
+    "ty>=1.4,<2",
+    "pyright>=1.1.414,<2",
+    "pre-commit>=4.7,<5",
 
     # Security
     "bandit>=1.9,<2",
+    "pip-audit>=2.10,<3",
 
-    # Build and distribution
-    "build>=1.4,<2",
-    "twine>=7.0,<8",
+    # Build and distribution. No build/twine: Flash-Excel ships as an
+    # installer through ezcompiler and is never published to PyPI.
     "ezcompiler[pyinstaller,tufup,r2]>=4.3,<5",
 ]
 
@@ -131,31 +131,40 @@ Releases = "https://github.com/neuraaak/Flash-Excel/releases"
 # local and CI cannot drift apart.
 # /////////////////////////////////////////////////////////////////////
 
+# Every task runs in the project venv through uv. `no-sync`: the venv is
+# synced beforehand (`uv sync` locally, `uv sync --frozen --group ...` in CI),
+# and a task must not re-resolve it, nor pull in a group a CI job left out.
+[tool.poe.executor]
+type = "uv"
+no-sync = true
+
 [tool.poe.tasks]
-lint = "ruff check ."
-lint-fix = "ruff check --fix ."
-format = "ruff format ."
-format-check = "ruff format --check ."
+lint = { cmd = "ruff check .", help = "Lint the Python code (Ruff)" }
+lint-fix = { cmd = "ruff check --fix .", help = "Lint the Python code and apply the safe fixes" }
+format = { cmd = "ruff format .", help = "Format the Python code (Ruff)" }
+format-check = { cmd = "ruff format --check .", help = "Check the Python formatting without changing files" }
+fix = { sequence = ["lint-fix", "format"], default_item_type = "ref", help = "Apply the lint fixes, then format" }
 # `ty` is the single type-checking gate (CI + pre-commit). Pyright powers the
 # IDE only, so it is deliberately not part of this task.
-typecheck = "ty check"
-run = "python main.py"
-run-debug = "python main.py --debug"
-version = "python .scripts/dev/update_version.py"
+typecheck = { cmd = "ty check --output-format=concise", help = "Type-check the package (ty)" }
+pre-commit = { cmd = "pre-commit run --all-files", help = "Run every pre-commit hook on the whole tree" }
+run = { cmd = "python main.py", help = "Start the application" }
+run-debug = { cmd = "python main.py --debug", help = "Start the application in debug mode" }
+version = { cmd = "python .scripts/dev/update_version.py", help = "Sync _version.py from pyproject.toml" }
 # Maintainer-only: full release pipeline (version -> compile -> installer
 # -> signed TUF release -> upload). Needs signing keys and credentials that
 # are not in the repository, so it is deliberately out of `check` and CI.
-build = "python build.py"
+build = { cmd = "python build.py", help = "Maintainer only: build and publish a signed release" }
 # Machine-readable version for CI: the single source the workflows read,
 # instead of each one re-implementing a grep/sed on pyproject.toml.
-read-version = '''python -c "import tomllib, pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version'])"'''
+read-version = { cmd = '''python -c "import tomllib, pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version'])"''', help = "Print the project version" }
 
-test = "pytest"
+test = { cmd = "pytest", help = "Run the Python test suite" }
 # The coverage floor lives here and not in [tool.pytest.ini_options].addopts:
 # in addopts it fails any partial run (a single file, a -k, a marker).
-test-ci = "pytest --cov-fail-under=70"
-test-unit = "pytest -m unit"
-test-fast = "pytest -n auto -m 'not slow'"
+test-ci = { cmd = "pytest --cov-fail-under=70", help = "Run the Python test suite with the coverage gate (CI)" }
+test-unit = { cmd = "pytest -m unit", help = "Run the unit tests only" }
+test-fast = { cmd = "pytest -n auto -m 'not slow'", help = "Run the tests in parallel, skipping the slow ones" }
 
 # Documentation site (MkDocs Material, sources in docs/, config in
 # mkdocs.yml). `docs-build` is what the 04-docs workflow runs on a pull
@@ -181,13 +190,35 @@ shell = "pnpm run lint"
 help = "Lint the web UI JavaScript with auto-fix"
 shell = "pnpm run lint:fix"
 
+# Node's built-in test runner over tests/**/*.test.mjs. The UI pages use
+# localStorage, which Node lacks: tests/unit/ui/memory-storage.mjs installs a
+# fresh in-memory one per test.
+[tool.poe.tasks.test-js]
+help = "Run the web UI JavaScript tests (node --test)"
+shell = "pnpm run test"
+
 [tool.poe.tasks.imports]
 help = "Check import-linter layer contracts"
 cmd = "lint-imports"
 
+# Bandit scans Flash-Excel's own code (with its [tool.bandit] config);
+# pip-audit then checks the synced, locked dependencies against the advisory
+# feeds. The installer bundles every runtime dependency, so a known
+# vulnerability there ships straight to users.
+#
+# Ignored advisory, with its reason and exit condition:
+# - GHSA-qp9x-wp8f-qgjj (CVE-2026-123806, tuf < 7.0.0): delegation path
+#   patterns match case-insensitively on Windows. Not reachable here: the
+#   tufup repository has only the top-level roles and no delegation, so no
+#   path pattern is ever evaluated. tuf cannot be upgraded yet, tufup 0.10.0
+#   pins tuf==4.0.*. Exit: drop the ignore once a tufup release accepts
+#   tuf >= 7 and the lock picks it up.
 [tool.poe.tasks.security]
-help = "Run the Bandit security scan"
-cmd = "bandit -r src/ -ll"
+help = "Scan the code (Bandit) and audit the locked dependencies (pip-audit)"
+sequence = [
+    { cmd = "bandit -c pyproject.toml -r src/flash_excel -ll" },
+    { cmd = "pip-audit --skip-editable --ignore-vuln GHSA-qp9x-wp8f-qgjj" },
+]
 
 [tool.poe.tasks.check]
 help = "Full local quality gate (mirrors CI)"

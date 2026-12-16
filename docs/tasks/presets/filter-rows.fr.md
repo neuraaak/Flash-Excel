@@ -26,6 +26,7 @@ L'action **Filtrer les lignes** affiche le nombre de conditions dans la liste de
 
 !!! note "Comment les valeurs sont comparées"
     - Sur une colonne numérique, saisissez un nombre : une valeur texte sur une colonne numérique fait échouer l'exécution avec une erreur.
+    - Sur une colonne vrai/faux, saisissez `true`, `false`, `yes`, `no`, `1` ou `0`, en majuscules ou en minuscules. Toute autre valeur, `vrai` compris, fait échouer l'exécution avec une erreur.
     - **contient**, **commence par** et **se termine par** comparent le texte exactement tel qu'il est saisi, majuscules et minuscules comprises.
     - Une condition dont la valeur est vide est ignorée. Sans aucune condition, toutes les lignes sont conservées.
 

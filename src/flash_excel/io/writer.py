@@ -17,6 +17,8 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
+import os
+from collections.abc import Iterable
 from pathlib import Path
 
 # Third-party imports
@@ -148,18 +150,21 @@ def resolve_output_path(
 
     Args:
         source: The source file being processed.
-        fmt: ``'keep'`` (reuse the source extension), ``'xlsx'``, ``'csv'``
-            or ``'parquet'``.
+        fmt: ``'keep'`` (reuse the source extension, including its case),
+            ``'xlsx'``, ``'csv'`` or ``'parquet'``.
         folder: Destination directory. ``None`` means the default output
             folder.
         pattern: Output stem, where ``{name}`` is the source stem.
 
     Returns:
-        tuple[Path, str]: The output path, and the resolved format — never
-            ``'keep'``, which ``write_dataframe`` cannot dispatch.
+        tuple[Path, str]: The output path and the lowercase format for
+            ``write_dataframe``.
     """
     if fmt == "keep":
-        fmt = source.suffix.lstrip(".") or "xlsx"
+        extension = source.suffix.lstrip(".") or "xlsx"
+        fmt = extension.lower()
+    else:
+        extension = fmt
     base_name = pattern.replace("{name}", source.stem)
     # A relative folder would resolve against the working directory, which
     # for the installed app is the installation folder — replaced by every
@@ -167,7 +172,42 @@ def resolve_output_path(
     destination = Path(folder) if folder else DEFAULT_OUTPUT_DIR
     if not destination.is_absolute():
         destination = DEFAULT_OUTPUT_DIR / destination
-    return destination / f"{base_name}.{fmt}", fmt
+    return destination / f"{base_name}.{extension}", fmt
+
+
+def _same_file(a: Path, b: Path) -> bool:
+    """Tell whether two paths name the same file, existing or not."""
+    try:
+        # Catches what a string comparison cannot: links, 8.3 short names.
+        if os.path.samefile(a, b):
+            return True
+    except OSError:
+        pass  # One of them does not exist yet: compare the paths instead.
+    # normcase folds the case on Windows, where "Data.CSV" is "data.csv".
+    return os.path.normcase(a.resolve()) == os.path.normcase(b.resolve())
+
+
+def ensure_output_is_not_an_input(output: Path, inputs: Iterable[Path]) -> None:
+    """Refuse an output path that would overwrite one of the batch sources.
+
+    The source files are never modified. With the source folder as
+    destination, a ``{name}`` pattern and the ``keep`` format, the output path
+    is the source itself; in a batch it can also be another file of the batch,
+    not yet processed. Call this before writing anything.
+
+    Args:
+        output: The resolved output path.
+        inputs: Every source file of the run, the current one included.
+
+    Raises:
+        ValueError: If ``output`` is one of ``inputs``.
+    """
+    for source in inputs:
+        if _same_file(output, Path(source)):
+            raise ValueError(
+                f"The output {output} would overwrite the source file "
+                f"{source}. Choose another destination folder or name pattern."
+            )
 
 
 def write_dataframe(
@@ -209,6 +249,7 @@ def write_dataframe(
 # ///////////////////////////////////////////////////////////////
 
 __all__ = [
+    "ensure_output_is_not_an_input",
     "resolve_output_path",
     "write_excel",
     "write_csv",

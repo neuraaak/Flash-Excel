@@ -29,11 +29,12 @@ Source code uses a `src/` layout (`src/flash_excel`). Every development command
 is a [Poe the Poet](https://poethepoet.natn.io/) task defined in
 `pyproject.toml`; `uv run poe` lists them all.
 
-The front-end linter needs Node and `pnpm install` once per clone:
+The front-end linter and tests need Node and `pnpm install` once per clone:
 
 ```bash
 uv run poe lint-js       # ESLint on the web UI
 uv run poe lint-js-fix   # same, with auto-fix
+uv run poe test-js       # web UI tests (node --test, tests/**/*.test.mjs)
 ```
 
 ## 🧪 Testing
@@ -72,7 +73,12 @@ is deployed by the `04-docs` workflow after a push to `main`; see
   documentation.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
   `type(scope): imperative description`, with a body explaining the *why*.
-- Fork → branch → commit → open a pull request against `main`.
+- Create a branch from the latest `main`. Use a fork if needed.
+- Describe the change, link related issues and report test results in the PR.
+
+All contributors must open a **pull request** targeting `main`, including for
+documentation changes. Only the repository owner may commit or push directly
+to `main`.
 
 ## 🚢 Build & Release
 

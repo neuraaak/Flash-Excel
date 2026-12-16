@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import test, { beforeEach } from 'node:test';
 import Processing from '../../../src/flash_excel/ui/web/js/pages/Processing.js';
+import { installMemoryStorage } from './memory-storage.mjs';
+
+beforeEach(() => {
+  installMemoryStorage();
+});
 
 function page() {
   const instance = {

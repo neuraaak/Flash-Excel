@@ -27,7 +27,25 @@ file, selects or creates a preset, and executes a sequence of typed steps
 | Build       | ezcompiler (PyInstaller + Inno Setup + tufup/TUF)   |
 | Toolchain   | uv, ruff, ty (pyright), pytest, import-linter       |
 
-Python ≥ 3.13 · Windows-first · src layout (`src/flash_excel/`)
+Python 3.14 · Windows-first · src layout (`src/flash_excel/`)
+
+### Python version
+
+`.python-version` is the reference interpreter for development, CI and release
+validation; it pins the exact CPython patch. Python **3.14** is the only
+supported application line today: the shipped installer bundles that
+interpreter, and every tool targets it (`requires-python = ">=3.14"`, Ruff
+`py314`, ty and Pyright `3.14`, the CI matrix). Moving to a new line means
+updating all of them together.
+
+`requires-python` has no upper bound on purpose: Flash-Excel ships as an
+installer, not through pip, and a cap there only makes resolvers fail instead
+of protecting anyone.
+
+3.14 evaluates annotations lazily (PEP 649/749), so new modules do not need
+`from __future__ import annotations`. Do not strip it from existing modules
+in passing: Pydantic models and Typer commands read annotations at runtime, so
+check those consumers before changing how a module's annotations are written.
 
 The UI is HTML/CSS/JS in a native window — **not** a native-widget GUI toolkit.
 The table above is the whole stack: anything outside it is not a dependency of
@@ -287,7 +305,8 @@ and exist only for `migration.py`.
 Every development command is a [Poe the Poet](https://poethepoet.natn.io/) task
 defined in `pyproject.toml` (`[tool.poe.tasks]`) — the single definition the CI
 workflow also calls, so local and CI cannot drift apart. `uv run poe` lists
-them all.
+them all. Tasks run through uv's executor with `no-sync`: run `uv sync` first,
+a task never re-syncs the venv itself.
 
 ```bash
 uv sync                    # Install everything (dev group: includes test + docs)
@@ -297,10 +316,13 @@ uv run poe test            # Run tests (no coverage floor: partial runs stay usa
 uv run poe test-ci         # Tests + the 70% coverage gate
 uv run poe lint            # Lint        (poe lint-fix to auto-fix)
 uv run poe format          # Format      (poe format-check to verify only)
+uv run poe fix             # lint-fix, then format
 uv run poe typecheck       # Type check (ty — the single gate; pyright is IDE-only)
 uv run poe imports         # Layer dependency contracts
-uv run poe security        # Bandit security scan
+uv run poe security        # Bandit on the code, then pip-audit on the locked deps
+uv run poe pre-commit      # Every pre-commit hook on the whole tree
 uv run poe lint-js         # ESLint on the web UI JS (lint-js-fix to auto-fix)
+uv run poe test-js         # Node tests of the web UI JS (tests/**/*.test.mjs)
 uv run poe docs            # Serve the user docs locally (MkDocs Material)
 uv run poe docs-build      # Strict docs build — what the 04-docs workflow runs on PRs
 ```
@@ -316,8 +338,10 @@ the UI labels of `fr.js` exactly, and keep the English heading anchors
 translation falls back to English silently, so the build does not catch a
 stale one.
 
-Front-end linting needs `pnpm install` once per clone (ESLint only — no
-formatter, so nothing rewrites the hand-aligned source). It is deliberately
+Front-end linting and tests need `pnpm install` once per clone (ESLint only — no
+formatter, so nothing rewrites the hand-aligned source). `poe test-js` runs the
+UI tests with Node's built-in runner; `tests/unit/ui/memory-storage.mjs` gives
+each test its own in-memory `localStorage`. Both are deliberately
 **not** part of `poe check`: a clone without Node still passes the Python gate.
 
 `poe check` chains `format-check → lint → typecheck → security → imports →
