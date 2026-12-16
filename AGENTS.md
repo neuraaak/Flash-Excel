@@ -27,7 +27,25 @@ file, selects or creates a preset, and executes a sequence of typed steps
 | Build       | ezcompiler (PyInstaller + Inno Setup + tufup/TUF)   |
 | Toolchain   | uv, ruff, ty (pyright), pytest, import-linter       |
 
-Python ≥ 3.13 · Windows-first · src layout (`src/flash_excel/`)
+Python 3.14 · Windows-first · src layout (`src/flash_excel/`)
+
+### Python version
+
+`.python-version` is the reference interpreter for development, CI and release
+validation; it pins the exact CPython patch. Python **3.14** is the only
+supported application line today: the shipped installer bundles that
+interpreter, and every tool targets it (`requires-python = ">=3.14"`, Ruff
+`py314`, ty and Pyright `3.14`, the CI matrix). Moving to a new line means
+updating all of them together.
+
+`requires-python` has no upper bound on purpose: Flash-Excel ships as an
+installer, not through pip, and a cap there only makes resolvers fail instead
+of protecting anyone.
+
+3.14 evaluates annotations lazily (PEP 649/749), so new modules do not need
+`from __future__ import annotations`. Do not strip it from existing modules
+in passing: Pydantic models and Typer commands read annotations at runtime, so
+check those consumers before changing how a module's annotations are written.
 
 The UI is HTML/CSS/JS in a native window — **not** a native-widget GUI toolkit.
 The table above is the whole stack: anything outside it is not a dependency of
