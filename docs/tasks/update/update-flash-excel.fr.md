@@ -25,6 +25,8 @@ Vos préréglages, paramètres et fichiers de sortie sont conservés : ils sont 
 !!! note "Pas de lien de mise à jour"
     Sans lien, vous avez déjà la dernière version, ou la vérification n'a pas pu joindre le serveur de mise à jour. Vous pouvez aussi installer une nouvelle version en lançant son installateur depuis la [page des versions](https://github.com/neuraaak/Flash-Excel/releases/latest).
 
+Pour vérifier manuellement et voir les erreurs dans une console, fermez Flash-Excel puis lancez `Flash-Excel.exe update --debug` depuis un terminal. La commande affiche la progression du téléchargement et ouvre la même fenêtre native d'installation lorsqu'une mise à jour est disponible. Consultez [Mise à jour manuelle](../../reference/command-line.md#manual-update).
+
 ## ➡️ Étapes suivantes
 
 - [Mises à jour automatiques](../../concepts/automatic-updates.md) — comment les mises à jour sont détectées et vérifiées.

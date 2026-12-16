@@ -10,7 +10,7 @@ Flash-Excel.exe --preset <preset.toml> --input <fichier> [<fichier> …] [--outp
 
 `Flash-Excel.exe` est le programme du dossier d'installation de Flash-Excel. Le chemin exact sur votre PC est affiché dans la fenêtre **Planifier ou créer un lanceur**, après *Utilise l'application installée :*. Utilisez le chemin complet, entre guillemets, quand vous l'appelez depuis un autre dossier.
 
-Il n'y a qu'un seul programme : sans argument (ou avec seulement `--debug`), il ouvre la fenêtre. Avec `--preset`, il traite les fichiers sans fenêtre. `--help`, `--version` et `docs` fonctionnent aussi sans fenêtre.
+Il n'y a qu'un seul programme : sans argument (ou avec seulement `--debug`), il ouvre la fenêtre. Avec `--preset`, il traite les fichiers sans fenêtre. `--help`, `--version`, `docs` et `update` fonctionnent aussi sans la fenêtre principale.
 
 ## Options {#options}
 
@@ -30,6 +30,21 @@ Les chemins qui contiennent des espaces doivent être entre guillemets doubles. 
 ### Documentation {#documentation}
 
 Lancez `Flash-Excel.exe docs` pour ouvrir la documentation utilisateur en ligne dans votre navigateur par défaut. Si aucun navigateur ne peut être ouvert, l'URL de la documentation est affichée.
+
+### Mise à jour manuelle {#manual-update}
+
+Lancez l'application installée depuis un terminal :
+
+```bat
+Flash-Excel.exe update
+Flash-Excel.exe update --debug
+```
+
+La commande affiche la version courante, le dépôt de mise à jour, la progression du téléchargement et les erreurs. Si une mise à jour est disponible, elle vérifie les fichiers téléchargés puis ouvre la fenêtre native avec le thème système et le vert d'accent de Flash-Excel. L'application quitte lorsque cette fenêtre accepte l'installation ; utilisez ensuite la fenêtre de mise à jour pour la redémarrer. Fermez d'abord les autres fenêtres Flash-Excel ouvertes.
+
+`--debug` ajoute les diagnostics détaillés de l'updater dans la console. L'absence du lien dans le pied de page peut signaler un échec de vérification : les erreurs de proxy, de certificat, de réseau et de signature sont affichées ici, sans annoncer que l'application est à jour. La commande utilise le même dépôt et la même vérification des signatures que l'interface ; elle ne contourne pas les exigences du proxy ou des certificats.
+
+La mise à jour exige une version installée. Le code de sortie `0` indique qu'aucune version plus récente n'a été trouvée ou que l'installateur natif a accepté la mise à jour. Le code `1` indique un échec de vérification, de téléchargement ou d'installation, ou une annulation. L'absence de l'installateur Rust est une erreur ; cette commande ne bascule pas sur un installateur en console.
 
 ### Noms des fichiers de sortie {#output-file-names}
 
@@ -74,8 +89,8 @@ Flash-Excel est un programme fenêtré. Quand vous le lancez depuis une invite d
 
 | Code  | Signification                                                                                                            |
 | :---: | :----------------------------------------------------------------------------------------------------------------------- |
-|  `0`  | Chaque fichier source a été traité et écrit.                                                                             |
-|  `1`  | Au moins un fichier source a échoué, ou le préréglage n'a pas pu être chargé (fichier introuvable, préréglage invalide). |
+|  `0`  | Chaque fichier source a été traité et écrit ; pour `update`, aucune version plus récente n'a été trouvée ou l'installateur natif a accepté l'installation. |
+|  `1`  | Au moins un fichier source a échoué, le préréglage n'a pas pu être chargé, ou la mise à jour manuelle a échoué ou a été annulée. |
 |  `2`  | Ligne de commande invalide : option obligatoire manquante, option inconnue, ou `--format` avec une autre valeur.         |
 
 ## Exemples {#examples}

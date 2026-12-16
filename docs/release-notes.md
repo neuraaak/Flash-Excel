@@ -4,6 +4,10 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 
 ## 1.6.1 — 2026-12-16
 
+### New
+
+- `Flash-Excel.exe update` checks for updates manually, displays download progress and opens the native installer. Add `--debug` to diagnose network, proxy or certificate errors in the console.
+
 ### Fixed
 
 - **Reorder columns** now keeps its list and count in sync with the columns available after the preceding actions. Newly available columns appear at the end, while the order chosen for the others is preserved.

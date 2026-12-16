@@ -4,6 +4,10 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 
 ## 1.6.1 — 2026-12-16 {#161-2026-12-16}
 
+### Nouveautés {#new}
+
+- `Flash-Excel.exe update` vérifie les mises à jour manuellement, affiche la progression du téléchargement et ouvre l'installateur natif. Ajoutez `--debug` pour diagnostiquer les erreurs de réseau, de proxy ou de certificat dans la console.
+
 ### Corrections {#fixed}
 
 - **Réordonner les colonnes** synchronise désormais sa liste et son compteur avec les colonnes disponibles après les actions précédentes. Les nouvelles colonnes apparaissent à la fin, tandis que l'ordre choisi pour les autres est conservé.

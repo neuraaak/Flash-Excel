@@ -16,6 +16,7 @@ the arguments were unusable.
 
 from __future__ import annotations
 
+import logging
 import sys
 
 # ///////////////////////////////////////////////////////////////
@@ -113,6 +114,112 @@ def docs_command() -> None:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(1) from exc
     typer.echo(f"Opened documentation: {DOCS_URL}" if opened else DOCS_URL)
+
+
+@app.command("update")
+def update_command(
+    debug: Annotated[
+        bool, typer.Option(help="Show detailed updater diagnostics in the console.")
+    ] = False,
+) -> None:
+    """Check for an update and install it through the native Rust window."""
+    if not getattr(sys, "frozen", False):
+        typer.echo("Error: updates require the installed application.", err=True)
+        raise typer.Exit(1)
+
+    setup_logging(debug=debug)
+    problems: list[str] = []
+
+    def record_problem(record: logging.LogRecord) -> bool:
+        if record.levelno >= logging.WARNING:
+            problems.append(record.getMessage())
+        return True
+
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
+    handler.addFilter(record_problem)
+    loggers = [logging.getLogger(name) for name in ("eztuf", "tuf")]
+    previous = [(logger.level, logger.propagate) for logger in loggers]
+    for logger in loggers:
+        logger.addHandler(handler)
+        logger.setLevel(logging.DEBUG if debug else logging.INFO)
+        logger.propagate = False
+
+    try:
+        from eztuf import get_updater_path
+
+        import update  # ty: ignore[import-not-found]  # generated at build time
+
+        if not update.UPDATER_GUI:
+            raise RuntimeError("This build does not enable the native Rust updater.")
+        binary = get_updater_path(gui=True)
+        typer.echo(f"Current version: {update.VERSION}")
+        typer.echo(f"Checking update repository: {update.UPDATE_URL}")
+        typer.echo(f"Native updater: {binary.name}")
+        # Reuse the generated bootstrap and reachability probe. The public
+        # check_and_apply wrapper does not expose progress or disable fallback.
+        client = update._make_client()
+        try:
+            target = client.check_for_updates()
+        except SystemExit as exc:
+            raise RuntimeError("The update metadata check did not complete.") from exc
+        if target is None:
+            if problems:
+                raise RuntimeError(
+                    "Could not verify update metadata; see diagnostics above."
+                )
+            typer.echo("Flash-Excel is up to date.")
+            return
+
+        typer.echo(f"Update available: {target.version}")
+        typer.echo(
+            "Downloading and verifying the update before opening the Rust window..."
+        )
+        last_percent = -1
+
+        def progress(*, bytes_downloaded: int, bytes_expected: int) -> None:
+            nonlocal last_percent
+            percent = bytes_downloaded * 100 // max(bytes_expected, 1)
+            if percent != last_percent:
+                typer.echo(
+                    f"Download: {percent}% ({bytes_downloaded}/{bytes_expected} bytes)"
+                )
+                last_percent = percent
+
+        try:
+            client.download_and_apply_update(
+                skip_confirmation=True,
+                progress_hook=progress,
+                gui=True,
+                gui_theme=update.GUI_THEME,
+                gui_accent=update.GUI_ACCENT,
+                gui_fallback=False,
+                restart_command=[sys.executable],
+            )
+        except SystemExit as exc:
+            if exc.code not in (None, 0):
+                raise RuntimeError(
+                    f"Native updater exited with code {exc.code}."
+                ) from exc
+            typer.echo(
+                "Rust updater accepted the update. Flash-Excel is exiting for installation."
+            )
+            raise typer.Exit() from exc
+        raise RuntimeError(
+            "The update was not installed (cancelled or failed); see diagnostics above."
+        )
+    except typer.Exit:
+        raise
+    except Exception as exc:
+        log("ERROR", f"Manual update failed: {exc}")
+        typer.echo(f"Update failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    finally:
+        for logger, (level, propagate) in zip(loggers, previous, strict=True):
+            logger.removeHandler(handler)
+            logger.setLevel(level)
+            logger.propagate = propagate
+        handler.close()
 
 
 @app.callback()

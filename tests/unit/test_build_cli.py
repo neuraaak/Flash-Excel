@@ -52,6 +52,7 @@ def test_v5_generated_updater_exposes_the_bridge_api(
     updater = runpy.run_path(str(client_dir / "update.py"))
     assert callable(updater["get_latest_version"])
     assert callable(updater["check_and_apply"])
+    assert callable(updater["_make_client"])
     assert updater["Client"].__module__ == "eztuf.client"
     assert settings.UPDATER_GUI is True
     assert settings.GUI_THEME == "system"

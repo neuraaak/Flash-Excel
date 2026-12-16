@@ -25,6 +25,8 @@ Your presets, settings and output files are kept: they are stored outside the in
 !!! note "No update link"
     Without a link, you already have the latest version, or the check could not reach the update server. You can also install a new version by running its installer from the [Releases page](https://github.com/neuraaak/Flash-Excel/releases/latest).
 
+To check manually and see errors in a console, close Flash-Excel and run `Flash-Excel.exe update --debug` from a terminal. The command displays download progress and opens the same native installation window when an update is available. See [Manual update](../../reference/command-line.md#manual-update).
+
 ## ➡️ Next steps
 
 - [Automatic updates](../../concepts/automatic-updates.md) — how updates are checked and verified.
