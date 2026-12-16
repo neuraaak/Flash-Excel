@@ -37,6 +37,9 @@ conventional_commits = true
 filter_unconventional = true
 split_commits = false
 commit_parsers = [
+  # First on purpose: git-cliff keeps the first matching parser, and a security
+  # commit also matches its type parser (^fix, ^feat...) below.
+  { body = ".*security", group = "<!-- 9 -->Security" },
   { message = "^feat", group = "<!-- 0 -->Features" },
   { message = "^fix", group = "<!-- 1 -->Bug Fixes" },
   { message = "^perf", group = "<!-- 2 -->Performance" },
@@ -47,7 +50,6 @@ commit_parsers = [
   { message = "^build", group = "<!-- 7 -->Build" },
   { message = "^chore\\(release\\)", skip = true },
   { message = "^chore|^ci", group = "<!-- 8 -->Maintenance" },
-  { body = ".*security", group = "<!-- 9 -->Security" },
 ]
 protect_breaking_commits = false
 filter_commits = false
