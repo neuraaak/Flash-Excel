@@ -9,7 +9,7 @@ REM  by itself: run from the project root, and load the R2 credentials from
 REM  the gitignored .env (ezcompiler reads os.environ, never a .env file).
 REM
 REM  Only the public part of the tree is transferred (metadata/, targets/,
-REM  withdrawn.json); the private keystore in .tufup\keys never leaves.
+REM  withdrawn.json); the private keystore in .tufup\keys-v5 never leaves.
 REM
 REM  Prerequisites:
 REM    - `uv run build.py` ran, so a signed release exists locally

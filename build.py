@@ -1,5 +1,5 @@
 # ///////////////////////////////////////////////////////////////
-# BUILD - Compile flash-excel via ezcompiler (>= 4.1.0)
+# BUILD - Compile flash-excel via ezcompiler (>= 5.0.0)
 # ///////////////////////////////////////////////////////////////
 
 r"""Build script for flash-excel.
@@ -15,7 +15,9 @@ backend is a separate, explicit step, run once the build has been checked:
     .scripts\build\publish-release.cmd    (or: ezcompiler publish release)
 
 Prerequisites:
-    - the TUF signing keys must be present (`ezcompiler tuf init` otherwise)
+    - the existing TUF signing keys must be converted to .tufup/keys-v5
+      (`ezcompiler tuf migrate-keys .tufup/keys .tufup/keys-v5`)
+    - for a new update channel only, initialise keys with `ezcompiler tuf init`
     - Inno Setup (ISCC.exe) for the installer stage
 
 Usage:

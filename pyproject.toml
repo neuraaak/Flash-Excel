@@ -52,6 +52,7 @@ dependencies = [
     "pyyaml>=6.0.2,<7",
     "tomli-w>=1.2,<2",
     "xlsxwriter>=3.3,<4",
+    "eztuf>=0.2,<0.3",
 ]
 
 # /////////////////////////////////////////////////////////////////////
@@ -109,8 +110,13 @@ dev = [
 
     # Build and distribution. No build/twine: Flash-Excel ships as an
     # installer through ezcompiler and is never published to PyPI.
-    "ezcompiler[pyinstaller,tufup,r2]>=4.3,<5",
+    "ezcompiler[pyinstaller,eztuf,r2]>=5,<6",
 ]
+
+# ezcompiler v5 is not released yet. Pin the reviewed development revision;
+# remove this source override once the matching release is available on PyPI.
+[tool.uv.sources]
+ezcompiler = { git = "https://github.com/neuraaak/ezcompiler.git", rev = "796fb28caa3ee6e5a8005292a54c6069ffe7c8cc" }
 
 # /////////////////////////////////////////////////////////////////////
 # 🔗 PROJECT URLS
@@ -205,19 +211,11 @@ cmd = "lint-imports"
 # pip-audit then checks the synced, locked dependencies against the advisory
 # feeds. The installer bundles every runtime dependency, so a known
 # vulnerability there ships straight to users.
-#
-# Ignored advisory, with its reason and exit condition:
-# - GHSA-qp9x-wp8f-qgjj (CVE-2026-123806, tuf < 7.0.0): delegation path
-#   patterns match case-insensitively on Windows. Not reachable here: the
-#   tufup repository has only the top-level roles and no delegation, so no
-#   path pattern is ever evaluated. tuf cannot be upgraded yet, tufup 0.10.0
-#   pins tuf==4.0.*. Exit: drop the ignore once a tufup release accepts
-#   tuf >= 7 and the lock picks it up.
 [tool.poe.tasks.security]
 help = "Scan the code (Bandit) and audit the locked dependencies (pip-audit)"
 sequence = [
     { cmd = "bandit -c pyproject.toml -r src/flash_excel -ll" },
-    { cmd = "pip-audit --skip-editable --ignore-vuln GHSA-qp9x-wp8f-qgjj" },
+    { cmd = "pip-audit --skip-editable" },
 ]
 
 [tool.poe.tasks.check]
@@ -283,7 +281,7 @@ exclude-module = "webview.platforms.android" # No Android module on Windows
 # TUF update channel pushed to Cloudflare R2.
 #   repo_endpoint   = "<bucket>/<prefix>" (objects under repository/flash-excel/)
 #   repo_public_url = public base served by the custom domain (read
-#                     unauthenticated by the tufup client) - MUST include the prefix.
+#                     unauthenticated by the eztuf client) - MUST include the prefix.
 # Upload credentials come from env vars (R2_ACCOUNT_ID/R2_ACCESS_KEY_ID/
 # R2_SECRET_ACCESS_KEY), never from this file.
 # release_destination = disk: the installer zip is not pushed to R2.
@@ -293,12 +291,13 @@ repo_endpoint = "repository/flash-excel"
 repo_public_url = "https://repository.neuraaak.fr/flash-excel"
 release_destination = "disk"
 
-# Signed TUF release (tufup). Reuses the EXISTING signing keys - never
-# regenerate .tufup/keys, or the auto-update of every installed client breaks.
+# Signed TUF release (eztuf). Convert the existing keys once with
+# `ezcompiler tuf migrate-keys .tufup/keys .tufup/keys-v5` before signing.
+# Never regenerate keys: installed clients must keep trusting the same IDs.
 [tool.ezcompiler.release]
 tuf_enabled = true
 tuf_repo_dir = ".tufup/repo"
-tuf_keys_dir = ".tufup/keys"
+tuf_keys_dir = ".tufup/keys-v5"
 # Lifetime (days) of the TUF metadata per role. The tufup defaults are too
 # short for an irregularly published app (root=365, targets=7, snapshot=7,
 # timestamp=1): clients could no longer validate the repo between two
@@ -308,7 +307,7 @@ tuf_expiration_days = { root = 365, targets = 365, snapshot = 365, timestamp = 3
 
 # Installer Inno Setup. per_user = true → installation PAR-UTILISATEUR
 # (%LOCALAPPDATA%\Programs, PrivilegesRequired=lowest) au lieu de Program Files :
-# required for the tufup auto-update to apply in place without an admin
+# required for the eztuf auto-update to apply in place without an admin
 # elevation. Output: dist/installer/<app>-<version>-setup.exe.
 # ezcompiler schema >= 4.0.0: keys without the `installer_` prefix (the old
 # ones are rejected when the config is read).

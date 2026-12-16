@@ -1,5 +1,9 @@
 """Build flags reach the compiler without invoking real build stages."""
 
+import importlib.util
+import runpy
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -8,6 +12,49 @@ from rich.text import Text
 from typer.testing import CliRunner
 
 import build
+
+
+@pytest.fixture
+def compiler_config(tmp_path):
+    return build.ConfigService.build_compiler_config(
+        pyproject_path=build.PROJECT_ROOT / "pyproject.toml", search_dir=tmp_path
+    )
+
+
+def test_v5_config_preserves_the_update_channel_and_installer(compiler_config):
+    assert compiler_config.tuf_repo_dir == Path(".tufup/repo")
+    assert compiler_config.tuf_keys_dir == Path(".tufup/keys-v5")
+    assert compiler_config.installer.app_id == "{F3A2C1B4-8E5D-4F9A-B2C7-1D3E6F8A0C5B}"
+    assert compiler_config.installer.per_user is True
+    assert compiler_config.tuf_updater_gui is False
+    assert compiler_config.tuf_expiration_days == dict.fromkeys(
+        ["root", "targets", "snapshot", "timestamp"], 365
+    )
+
+
+def test_v5_generated_updater_exposes_the_bridge_api(
+    compiler_config, tmp_path, monkeypatch
+):
+    # A dummy public root exercises generation without reading real signing keys.
+    compiler_config.tuf_repo_dir = tmp_path / "repo"
+    metadata = compiler_config.tuf_repo_dir / "metadata"
+    metadata.mkdir(parents=True)
+    (metadata / "root.json").write_text("{}", encoding="utf-8")
+    client_dir = tmp_path / "client"
+    files = build.UpdaterService.generate(compiler_config, client_dir)
+    assert {file.name for file in files} == {"settings.py", "update.py", "root.json"}
+    spec = importlib.util.spec_from_file_location(
+        "settings", client_dir / "settings.py"
+    )
+    settings = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "settings", settings)
+    spec.loader.exec_module(settings)
+    updater = runpy.run_path(str(client_dir / "update.py"))
+    assert callable(updater["get_latest_version"])
+    assert callable(updater["check_and_apply"])
+    assert updater["Client"].__module__ == "eztuf.client"
+    assert settings.UPDATER_GUI is False
+    assert (client_dir / "root.json").read_text(encoding="utf-8") == "{}"
 
 
 @pytest.mark.parametrize("flag", ["-h", "--help"])
