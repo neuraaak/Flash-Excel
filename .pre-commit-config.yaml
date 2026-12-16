@@ -8,6 +8,7 @@
 #   3. ty check        — type checking
 #   4. lint-imports    — layer dependency contracts
 #   5. update_version  — sync _version.py ← pyproject.toml
+#   6. mkdocs build    — strict docs build, on docs changes only
 #
 # Setup (run once per clone):
 #   git config --unset core.hooksPath   # disable legacy .hooks/ mechanism
@@ -18,7 +19,7 @@
 #   pre-commit run --all-files
 #
 # Notes:
-#   - Steps 3–5 use language: system and delegate to uv so they always
+#   - Steps 3–6 use language: system and delegate to uv so they always
 #     run inside the project venv (requires: uv sync).
 #   - ruff config is read from pyproject.toml [tool.ruff].
 #   - When ruff or sync-version modifies files, pre-commit aborts the
@@ -32,7 +33,7 @@ repos:
   # FILE HYGIENE
   # ///////////////////////////////////////////////////////////////
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
         exclude: '\.md$'
@@ -44,13 +45,18 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=1000"]
       - id: debug-statements
+      # The working tree holds local .env files: a forced `git add -f`
+      # bypasses .gitignore, this hook does not.
+      - id: detect-private-key
 
   # ///////////////////////////////////////////////////////////////
   # RUFF — format then lint  (poe format-check + poe lint)
   # Config is read from pyproject.toml [tool.ruff]
   # ///////////////////////////////////////////////////////////////
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.6
+    # Keep on the ruff minor of the `dev` group (pyproject.toml), so the
+    # hook and `poe lint` / `poe format` never disagree on a file.
+    rev: v0.17.7
     hooks:
       # Step 1 — format
       - id: ruff-format
@@ -63,7 +69,7 @@ repos:
         args: [--fix, --exit-non-zero-on-fix]
 
   # ///////////////////////////////////////////////////////////////
-  # LOCAL HOOKS — ty, import-linter, version sync  (steps 3–5)
+  # LOCAL HOOKS — ty, import-linter, version sync, docs  (steps 3–6)
   # language: system  →  executed via the project venv through uv
   # Prerequisite: uv sync (editable install required for import-linter)
   # ///////////////////////////////////////////////////////////////
@@ -78,7 +84,7 @@ repos:
         pass_filenames: false
 
       # Step 4 — layer dependency contracts
-      # Relies on editable install so that {{ project_slug }} is importable
+      # Relies on editable install so that flash_excel is importable
       # without an explicit PYTHONPATH override.
       - id: import-linter
         name: "Import Linter — layer contracts"
@@ -94,4 +100,14 @@ repos:
         language: system
         entry: uv run --no-sync python .scripts/dev/update_version.py
         files: ^pyproject\.toml$
+        pass_filenames: false
+
+      # Step 6 — strict docs build (poe docs-build)
+      # Only triggered by a docs change: catches a broken page or nav entry
+      # before the push instead of in the 04-docs workflow.
+      - id: mkdocs-build
+        name: "MkDocs — strict build"
+        language: system
+        entry: uv run --no-sync mkdocs build --strict
+        files: ^(docs/|mkdocs\.yml$)
         pass_filenames: false
