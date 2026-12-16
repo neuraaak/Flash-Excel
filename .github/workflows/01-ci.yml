@@ -88,8 +88,12 @@ jobs:
           python-version: "3.14"
           enable-cache: true
       - run: uv sync --frozen --group dev
-      # Bandit only (SAST of the app's own code). No advisory is ignored here —
-      # if one ever has to be, document impact and exit condition next to it.
+      # Bandit (SAST of the app's own code), then pip-audit over the locked
+      # dependencies synced above. One advisory is ignored, inside the task so
+      # that `poe check` and CI agree: GHSA-qp9x-wp8f-qgjj (tuf < 7, Windows
+      # case-insensitive delegation path patterns). Not reachable: the tufup
+      # repository defines no delegation. Exit: a tufup release that accepts
+      # tuf >= 7. Full note next to [tool.poe.tasks.security] in pyproject.toml.
       - run: uv run --frozen poe security
 
   test:

@@ -305,7 +305,8 @@ and exist only for `migration.py`.
 Every development command is a [Poe the Poet](https://poethepoet.natn.io/) task
 defined in `pyproject.toml` (`[tool.poe.tasks]`) — the single definition the CI
 workflow also calls, so local and CI cannot drift apart. `uv run poe` lists
-them all.
+them all. Tasks run through uv's executor with `no-sync`: run `uv sync` first,
+a task never re-syncs the venv itself.
 
 ```bash
 uv sync                    # Install everything (dev group: includes test + docs)
@@ -315,9 +316,11 @@ uv run poe test            # Run tests (no coverage floor: partial runs stay usa
 uv run poe test-ci         # Tests + the 70% coverage gate
 uv run poe lint            # Lint        (poe lint-fix to auto-fix)
 uv run poe format          # Format      (poe format-check to verify only)
+uv run poe fix             # lint-fix, then format
 uv run poe typecheck       # Type check (ty — the single gate; pyright is IDE-only)
 uv run poe imports         # Layer dependency contracts
-uv run poe security        # Bandit security scan
+uv run poe security        # Bandit on the code, then pip-audit on the locked deps
+uv run poe pre-commit      # Every pre-commit hook on the whole tree
 uv run poe lint-js         # ESLint on the web UI JS (lint-js-fix to auto-fix)
 uv run poe docs            # Serve the user docs locally (MkDocs Material)
 uv run poe docs-build      # Strict docs build — what the 04-docs workflow runs on PRs
