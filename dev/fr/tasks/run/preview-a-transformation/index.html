@@ -2415,6 +2415,7 @@
 <ul>
 <li>Seul le premier fichier de la liste est prévisualisé, même quand plusieurs fichiers sont chargés.</li>
 <li>Seules les 100 premières lignes de ce fichier sont lues. <strong>Filtrer les lignes</strong>, <strong>Dédupliquer les lignes</strong> et <strong>Trier les lignes</strong> n'agissent donc que sur cet échantillon : une ligne au-delà des 100 premières peut quand même correspondre à vos filtres lors d'une vraie exécution.</li>
+<li>Les types des colonnes sont aussi déduits de ces lignes. Dans un fichier CSV, une colonne qui contient des nombres sur les 100 premières lignes et du texte plus bas est une colonne numérique dans l'aperçu et une colonne texte lors de la vraie exécution : une étape qui fonctionne dans l'aperçu peut donc échouer sur le fichier entier.</li>
 <li>S'il ne reste aucune ligne de l'échantillon, la fenêtre indique <strong>Aucune ligne ne reste dans cet échantillon après transformation.</strong></li>
 </ul>
 </div>

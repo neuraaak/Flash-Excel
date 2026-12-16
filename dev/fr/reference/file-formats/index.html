@@ -2518,7 +2518,7 @@
 <li>La sortie est écrite dans le <strong>Dossier de destination</strong> (par défaut <code>Documents\flash-excel\output</code>). Un dossier relatif est placé dans ce dossier par défaut.</li>
 <li>Son nom suit le <strong>Modèle de nom</strong> (par défaut <code>{name}_clean</code>), où <code>{name}</code> est le nom du fichier source sans son extension : <code>ventes.xlsx</code> donne <code>ventes_clean.xlsx</code>.</li>
 <li>Un fichier existant de même nom est remplacé sans avertissement. Choisissez un modèle différent de <code>{name}</code> si la sortie va dans le dossier source, pour ne pas écraser le fichier source.</li>
-<li>Le fichier source lui-même n'est jamais modifié par ailleurs.</li>
+<li>Le fichier source lui-même n'est jamais modifié : quand le chemin de sortie serait l'un des fichiers traités, ce fichier échoue avec une erreur et rien n'est écrit.</li>
 </ul>
 <p>La mise en forme, les formules, les autres feuilles et les macros de la source ne sont pas reprises dans la sortie : la sortie ne contient que des valeurs.</p>
 <p>Consultez aussi <a href="../data-locations/">Emplacements des données</a> et <a href="../../tasks/settings/set-the-csv-output-format/">Régler le format de sortie CSV</a>.</p>

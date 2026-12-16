@@ -2415,6 +2415,7 @@
 <ul>
 <li>Only the first file of the list is previewed, even when several files are loaded.</li>
 <li>Only the first 100 rows of that file are read. <strong>Filter rows</strong>, <strong>Deduplicate rows</strong> and <strong>Sort rows</strong> therefore act on this sample only: a row beyond the first 100 can still match your filters in a real run.</li>
+<li>Column types are guessed from these rows too. In a CSV file, a column holding numbers in the first 100 rows and text further down is a number column in the preview and a text column in the real run, so a step that works in the preview can still fail on the whole file.</li>
 <li>If no row of the sample is left, the window says <strong>No rows remain in this sample after transformation.</strong></li>
 </ul>
 </div>
