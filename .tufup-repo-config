@@ -1,7 +1,6 @@
 {
     "app_name": "Flash-Excel",
     "app_version_attr": null,
-    "binary_diff": null,
     "encrypted_keys": [],
     "expiration_days": {
         "root": 365,
@@ -23,7 +22,7 @@
             "timestamp"
         ]
     },
-    "keys_dir": ".tufup/keys",
+    "keys_dir": ".tufup/keys-v5",
     "repo_dir": ".tufup/repo",
     "thresholds": {
         "root": 1,
