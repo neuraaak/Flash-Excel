@@ -22,6 +22,7 @@ Fermez la fenêtre avec **×**, ++esc++ ou en cliquant à l'extérieur.
 !!! note "Ce que couvre l'aperçu"
     - Seul le premier fichier de la liste est prévisualisé, même quand plusieurs fichiers sont chargés.
     - Seules les 100 premières lignes de ce fichier sont lues. **Filtrer les lignes**, **Dédupliquer les lignes** et **Trier les lignes** n'agissent donc que sur cet échantillon : une ligne au-delà des 100 premières peut quand même correspondre à vos filtres lors d'une vraie exécution.
+    - Les types des colonnes sont aussi déduits de ces lignes. Dans un fichier CSV, une colonne qui contient des nombres sur les 100 premières lignes et du texte plus bas est une colonne numérique dans l'aperçu et une colonne texte lors de la vraie exécution : une étape qui fonctionne dans l'aperçu peut donc échouer sur le fichier entier.
     - S'il ne reste aucune ligne de l'échantillon, la fenêtre indique **Aucune ligne ne reste dans cet échantillon après transformation.**
 
 Si l'aperçu échoue, la fenêtre affiche **Échec de l'aperçu :** suivi de la raison. Cherchez cette raison dans [Dépannage](../../troubleshooting.md). Si l'aperçu ignore vos dernières modifications, consultez [Les modifications d'un préréglage ne sont pas prises en compte](../../troubleshooting.md#changes-not-used).

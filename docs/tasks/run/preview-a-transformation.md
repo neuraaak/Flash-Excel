@@ -22,6 +22,7 @@ Close the window with **×**, ++esc++, or by clicking outside it.
 !!! note "What the preview covers"
     - Only the first file of the list is previewed, even when several files are loaded.
     - Only the first 100 rows of that file are read. **Filter rows**, **Deduplicate rows** and **Sort rows** therefore act on this sample only: a row beyond the first 100 can still match your filters in a real run.
+    - Column types are guessed from these rows too. In a CSV file, a column holding numbers in the first 100 rows and text further down is a number column in the preview and a text column in the real run, so a step that works in the preview can still fail on the whole file.
     - If no row of the sample is left, the window says **No rows remain in this sample after transformation.**
 
 If the preview fails, the window shows **Preview failed:** followed by the reason. Look the reason up in [Troubleshooting](../../troubleshooting.md). If the preview ignores your last edits, see [Changes to a preset are not used by the run](../../troubleshooting.md#changes-not-used).

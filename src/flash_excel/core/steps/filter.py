@@ -57,6 +57,19 @@ _OPERATOR_MAP: dict[str, Callable[[pl.Expr, str | int | float], pl.Expr]] = {
 # ///////////////////////////////////////////////////////////////
 
 
+# Every spelling a boolean filter value may take. Anything else is an error:
+# a lenient "is it 'true'?" test read a typo such as "flase" as False and
+# silently returned the wrong rows.
+_BOOLEAN_LITERALS: dict[str, bool] = {
+    "true": True,
+    "1": True,
+    "yes": True,
+    "false": False,
+    "0": False,
+    "no": False,
+}
+
+
 def _coerce_value(
     value: str | int | float | bool, dtype: pl.DataType
 ) -> str | int | float | bool:
@@ -77,7 +90,14 @@ def _coerce_value(
                 f"({dtype}). Enter a numeric value."
             ) from None
         if dtype == pl.Boolean:
-            return value.lower() in ("true", "1", "yes")
+            literal = _BOOLEAN_LITERALS.get(value.strip().lower())
+            if literal is None:
+                expected = ", ".join(_BOOLEAN_LITERALS)
+                raise ValueError(
+                    f"'{value}' is not a boolean, but the column holds booleans. "
+                    f"Enter one of: {expected}."
+                )
+            return literal
     return value
 
 
@@ -125,8 +145,9 @@ def filter_rows(
         pl.DataFrame: Filtered DataFrame with only matching rows.
 
     Raises:
-        ValueError: If ``combine`` is not ``"AND"`` or ``"OR"``, or if
-            an unsupported operator is encountered.
+        ValueError: If ``combine`` is not ``"AND"`` or ``"OR"``, if
+            an unsupported operator is encountered, or if a text value does
+            not convert to the type of its numeric or boolean column.
         polars.exceptions.ColumnNotFoundError: If a referenced column
             does not exist in ``df``.
 
