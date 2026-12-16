@@ -52,6 +52,7 @@ export default {
   'footer.documentation': 'Documentation',
   'update.to': 'Update to',
   'update.updating': 'Updating…',
+  'update.unreachable': 'Update server unreachable',
 
   // FileLoader
   'file.load': 'Load a file',

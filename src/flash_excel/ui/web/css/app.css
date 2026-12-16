@@ -92,6 +92,7 @@ svg { display: block; }
   cursor: pointer; transition: opacity .12s;
 }
 .update-link:hover { text-decoration: underline; }
+.update-error { color: var(--semantic_warning); cursor: help; }
 
 /* ── Global Controls ─────────────────────────────── */
 .input {

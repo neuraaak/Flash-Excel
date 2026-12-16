@@ -15,7 +15,7 @@ export default {
       sidebarExpanded: false,
       _windowWide: false,
       version: "",
-      update: { available: false, version: null },
+      update: { available: false, version: null, error: null },
       updating: false,
     };
   },
@@ -73,6 +73,7 @@ export default {
         this.update = await api.checkUpdate();
       } catch (e) {
         console.debug("checkUpdate failed", e);
+        this.update = { available: false, version: null, error: String(e?.message || e) };
       }
     },
 
@@ -165,6 +166,9 @@ export default {
              :title="t('update.to') + ' v' + update.version">
             {{ updating ? t('update.updating') : t('update.to') + ' v' + update.version }}
           </a>
+          <span v-else-if="update.error" class="update-error" :title="update.error">
+            {{ t('update.unreachable') }}
+          </span>
           <span>v{{ version || '—' }}</span>
         </div>
       </footer>

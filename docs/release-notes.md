@@ -7,6 +7,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 ### New
 
 - `Flash-Excel.exe update` checks for updates manually, displays download progress and opens the native installer. Add `--debug` to diagnose network, proxy or certificate errors in the console.
+- When the update server can't be reached, the footer now says so instead of showing nothing. Hover the message to see the error.
 
 ### Fixed
 

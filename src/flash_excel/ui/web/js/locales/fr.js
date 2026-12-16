@@ -52,6 +52,7 @@ export default {
   'footer.documentation': 'Documentation',
   'update.to': 'Mettre à jour vers',
   'update.updating': 'Mise à jour…',
+  'update.unreachable': 'Serveur de mise à jour injoignable',
 
   // FileLoader
   'file.load': 'Charger un fichier',

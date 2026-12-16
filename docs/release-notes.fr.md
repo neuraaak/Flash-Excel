@@ -7,6 +7,7 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 ### Nouveautés {#new}
 
 - `Flash-Excel.exe update` vérifie les mises à jour manuellement, affiche la progression du téléchargement et ouvre l'installateur natif. Ajoutez `--debug` pour diagnostiquer les erreurs de réseau, de proxy ou de certificat dans la console.
+- Quand le serveur de mise à jour est injoignable, le pied de page l'indique au lieu de ne rien afficher. Survolez le message pour voir l'erreur.
 
 ### Corrections {#fixed}
 
