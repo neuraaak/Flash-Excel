@@ -71,12 +71,12 @@ test = [
     # which syncs this group alone, can call `poe test-ci` — the single
     # definition of the coverage gate.
     "poethepoet>=0.49,<0.50",
-    "pytest>=9.1,<10",
-    "pytest-cov>=7.0,<8",
-    "pytest-mock>=3.15,<4",
-    "pytest-xdist>=3.8,<4",
+    "pytest>=9.2,<10",
+    "pytest-cov>=7.1,<8",
+    "pytest-mock>=3.17,<4",
+    "pytest-xdist>=3.9,<4",
     "import-linter>=2.17,<3",
-    "grimp>=3.20,<4",
+    "grimp>=3.21,<4",
 ]
 docs = [
     "mkdocs>=1.6.1,<2",
@@ -98,18 +98,17 @@ dev = [
     { include-group = "docs" },
 
     # Development tools
-    "ruff>=0.17,<0.18",
-    "ty>=1.0,<2",
-    "pyright>=1.1.408,<2",
-    "pre-commit>=4.5,<5",
+    "ruff>=0.17.7,<0.18",
+    "ty>=1.4,<2",
+    "pyright>=1.1.414,<2",
+    "pre-commit>=4.7,<5",
 
     # Security
     "bandit>=1.9,<2",
     "pip-audit>=2.10,<3",
 
-    # Build and distribution
-    "build>=1.4,<2",
-    "twine>=7.0,<8",
+    # Build and distribution. No build/twine: Flash-Excel ships as an
+    # installer through ezcompiler and is never published to PyPI.
     "ezcompiler[pyinstaller,tufup,r2]>=4.3,<5",
 ]
 
