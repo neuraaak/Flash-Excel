@@ -178,3 +178,7 @@ svg { display: block; }
 /* Dividers */
 .hdivider { height: 1px; background: var(--surface_overlay); margin: 0; }
 .vdivider { width: 1px; background: var(--border_subtle); height: var(--ctl-h); flex: 0 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}
