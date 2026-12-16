@@ -86,9 +86,8 @@ Building and releasing is **maintainer-only and local — not CI**. A fresh clon
 builds and tests the app fine, but it cannot publish: the TUF signing keys and
 the Cloudflare R2 credentials are deliberately kept out of the repository.
 
-This branch uses ezcompiler 5 from `claude/project-thread-n5jo6u`, pinned to
-commit `796fb28caa3ee6e5a8005292a54c6069ffe7c8cc` in `[tool.uv.sources]`
-until v5 is released. The runtime updater uses `eztuf` (python-tuf 7).
+The build uses ezcompiler 5 from PyPI. The runtime updater uses `eztuf`
+(python-tuf 7).
 Before the first signed v5 build, convert the existing keystore once:
 
 ```bash
@@ -101,8 +100,7 @@ the key IDs and leaves the original files unchanged. The configuration
 uses `.tufup/keys-v5`; keep the same `.tufup/repo` and published trust root.
 Never run `tuf init` on this existing channel. The next build regenerates
 the updater from ezcompiler 5; installed v4 clients retain trust in releases
-signed with the converted keys. Remove the Git source override once the
-matching ezcompiler release is available on PyPI.
+signed with the converted keys.
 
 `build.py` builds, and only builds — nothing it does leaves the machine:
 

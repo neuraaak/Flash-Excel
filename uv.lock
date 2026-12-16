@@ -593,7 +593,7 @@ wheels = [
 [[package]]
 name = "ezcompiler"
 version = "5.0.0"
-source = { git = "https://github.com/neuraaak/ezcompiler.git?rev=796fb28caa3ee6e5a8005292a54c6069ffe7c8cc#796fb28caa3ee6e5a8005292a54c6069ffe7c8cc" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ezplog" },
     { name = "jinja2" },
@@ -603,6 +603,10 @@ dependencies = [
     { name = "rich" },
     { name = "tomli-w" },
     { name = "typer" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/69/42/4f7f820fb2b98381ab2fce06dd53feb149cbfc0db21325dd54a6393e6739/ezcompiler-5.0.0.tar.gz", hash = "sha256:2f2013a7dbd0157c08d47d5e780e5ce44f92f3adea95cefed50bd3ebf2279d27", size = 305595, upload-time = "2026-12-16T18:05:32.797Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/48/de/12696fb2b04a441d6882fcea60bf72d886d69c425e0638edb99d5cf07389/ezcompiler-5.0.0-py3-none-any.whl", hash = "sha256:ed758e927c8a3290213609b448bb151805e1e2105ca15e7c21debfa26a190447", size = 198644, upload-time = "2026-12-16T18:05:31.247Z" },
 ]
 
 [package.optional-dependencies]
@@ -632,7 +636,7 @@ wheels = [
 
 [[package]]
 name = "eztuf"
-version = "0.2.0"
+version = "0.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bsdiff4" },
@@ -641,9 +645,9 @@ dependencies = [
     { name = "tuf" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/07/46/0fbe5e3a4d68bd9ca32ce01fa7b8efee4437f01d39042b30bde2cef63707/eztuf-0.2.0.tar.gz", hash = "sha256:b3bdb96bae861ca2a2473fb3bfa57433697eece982c817e505c5542f4b202a0c", size = 6670117, upload-time = "2026-12-16T05:50:26.336Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/82/6d/94340f368bf738d7bcf9eac26a7b01f151767c38ec96d89fd82dad099296/eztuf-0.2.1.tar.gz", hash = "sha256:2b7d368c6f5f947fff16cd11a3076c2ba544bd430d32c34ee393c200a11eaeb1", size = 6674963, upload-time = "2026-12-16T17:49:11.091Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/f7/f1d90c56a0b2ca7e7b17265ee089f65b160d3ef2276f532748e6c88928f9/eztuf-0.2.0-py3-none-any.whl", hash = "sha256:1868bd766609b700c8ca27a428107754a2836ef9dd9f08383e428bf932156482", size = 6566389, upload-time = "2026-12-16T05:50:24.657Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/fd/e2e1a5152d7e484071f605e831e9fb4846f1afd31317dc659d5acf74bc40/eztuf-0.2.1-py3-none-any.whl", hash = "sha256:9ae945a477f05df460c5f3947b41fb077090601f3a52f1cf9c59ecd127d52e66", size = 6570508, upload-time = "2026-12-16T17:49:09.072Z" },
 ]
 
 [[package]]
@@ -761,7 +765,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "bandit", specifier = ">=1.9,<2" },
-    { name = "ezcompiler", extras = ["pyinstaller", "eztuf", "r2"], git = "https://github.com/neuraaak/ezcompiler.git?rev=796fb28caa3ee6e5a8005292a54c6069ffe7c8cc" },
+    { name = "ezcompiler", extras = ["pyinstaller", "eztuf", "r2"], specifier = ">=5,<6" },
     { name = "grimp", specifier = ">=3.21,<4" },
     { name = "import-linter", specifier = ">=2.17,<3" },
     { name = "mike", specifier = ">=2.1,<3" },

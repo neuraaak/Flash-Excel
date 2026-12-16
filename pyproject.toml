@@ -113,11 +113,6 @@ dev = [
     "ezcompiler[pyinstaller,eztuf,r2]>=5,<6",
 ]
 
-# ezcompiler v5 is not released yet. Pin the reviewed development revision;
-# remove this source override once the matching release is available on PyPI.
-[tool.uv.sources]
-ezcompiler = { git = "https://github.com/neuraaak/ezcompiler.git", rev = "796fb28caa3ee6e5a8005292a54c6069ffe7c8cc" }
-
 # /////////////////////////////////////////////////////////////////////
 # 🔗 PROJECT URLS
 # Links to repository, documentation, and package index
