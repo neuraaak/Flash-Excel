@@ -343,7 +343,8 @@ def test_run_refuses_an_output_that_would_overwrite_a_source(monkeypatch, tmp_pa
 
     assert source.read_bytes() == original
     errors = [data for event, data in events if event == "error"]
-    assert errors and errors[0]["fatal"] is True
+    assert errors
+    assert errors[0]["fatal"] is True
     assert "would overwrite the source file" in errors[0]["message"]
     assert "done" not in [event for event, _ in events]
     assert events[-1][1]["succeeded"] == 0

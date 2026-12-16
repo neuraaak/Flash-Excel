@@ -42,6 +42,8 @@ from flash_excel.presets import delete_preset, list_presets, load_preset, save_p
 _step_adapter: TypeAdapter[Step] = TypeAdapter(Step)
 
 _NO_ACTIVE_WINDOW = "No active window"
+# Logged when a stop request ends a run before its file is written.
+_RUN_STOPPED_LOG = {"level": "warn", "key": "log.run_stopped"}
 
 # Actions the UI edits as one multi-row table but the preset stores as one step
 # per row. Per action: the item keys kept when aggregating, and the keys that
@@ -831,7 +833,7 @@ class FlashExcelAPI:
 
         for idx, step in enumerate(preset.steps):
             if self._stop_event.is_set():
-                self._push("log", {"level": "warn", "key": "log.run_stopped"})
+                self._push("log", _RUN_STOPPED_LOG)
                 return None
 
             step_name = step.action
@@ -892,7 +894,7 @@ class FlashExcelAPI:
         for index, file_path in enumerate(file_paths):
             self._file_index = index
             if self._stop_event.is_set():
-                self._push("log", {"level": "warn", "key": "log.run_stopped"})
+                self._push("log", _RUN_STOPPED_LOG)
                 break
             if self._process_one(
                 Path(file_path), preset, output_config, error_mode, file_paths
@@ -961,7 +963,7 @@ class FlashExcelAPI:
             # _run_steps only checks between steps: a stop requested during
             # the last one must still prevent the write.
             if self._stop_event.is_set():
-                self._push("log", {"level": "warn", "key": "log.run_stopped"})
+                self._push("log", _RUN_STOPPED_LOG)
                 return False
 
             out_path, fmt = self._resolve_output_path(str(src), output_config)
