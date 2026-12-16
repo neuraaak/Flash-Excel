@@ -34,6 +34,8 @@ The twelve actions, in the order Flash-Excel runs them:
 
 The column lists of each action show the columns as they are at that point of the run, and renaming a column updates the later actions that use it. See [Steps and order](../../concepts/steps-and-order.md).
 
+**Reorder columns** lists every column available after the preceding actions. Newly available columns are appended at the end; columns removed upstream disappear, while the order chosen for the others is preserved. Its panel count shows the number of columns. Older presets with a partial order are completed when opened and saved with the full list the next time you select **Save**.
+
 ## ✅ Result
 
 The message **Preset saved** appears and the step count of the preset is updated in the list. If a step is incomplete, the message **Preset saved, but these steps were refused and are not in the file: …** names it: complete it and save again.

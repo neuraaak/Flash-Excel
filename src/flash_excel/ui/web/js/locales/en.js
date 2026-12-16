@@ -88,6 +88,7 @@ export default {
   'steps.reorder.desc': 'Change the column order.',
   'steps.empty': 'Select an action to configure it',
   'steps.configured': 'configured',
+  'steps.column_count': '{n} columns',
 
   // Presets page
   'presets.title': 'Presets',

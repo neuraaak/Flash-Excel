@@ -1,4 +1,5 @@
 import { STEP_ACTIONS, stepLabel, stepDesc } from '../steps-registry.js';
+import { completeColumnOrder } from '../column-order.js';
 import RenameTable from './tables/RenameTable.js';
 import SelectTable from './tables/SelectTable.js';
 import DropTable from './tables/DropTable.js';
@@ -30,7 +31,7 @@ const EDITOR_MAP = {
 /**
  * Returns the columns coming out of a given step.
  */
-function applyStepToColumns(action, payload, cols) {
+export function applyStepToColumns(action, payload, cols) {
   if (!payload || !cols.length) return cols;
   switch (action) {
     case 'rename_columns': {
@@ -55,7 +56,7 @@ function applyStepToColumns(action, payload, cols) {
     case 'reorder_columns': {
       const order = payload.columns || [];
       if (!order.length) return cols;
-      return order.filter(c => cols.includes(c));
+      return completeColumnOrder(order, cols);
     }
     default:
       return cols;
@@ -67,7 +68,7 @@ function applyStepToColumns(action, payload, cols) {
  * Types are either Polars dtype names (e.g. "String", "Int64") or the JS
  * cast names ("string", "int", "float", "bool", "date", "datetime").
  */
-function applyStepToSchema(action, payload, schema) {
+export function applyStepToSchema(action, payload, schema) {
   if (!payload) return schema;
   switch (action) {
     case 'rename_columns': {
@@ -101,7 +102,7 @@ function applyStepToSchema(action, payload, schema) {
     case 'reorder_columns': {
       const order = payload.columns || [];
       if (!order.length) return schema;
-      return Object.fromEntries(order.filter(c => c in schema).map(c => [c, schema[c]]));
+      return Object.fromEntries(completeColumnOrder(order, Object.keys(schema)).map(c => [c, schema[c]]));
     }
     default:
       return schema;
@@ -142,13 +143,26 @@ export default {
       }));
     },
 
+    effectivePayloads() {
+      const reorder = this.payloads.reorder_columns;
+      if (!reorder || !this.columns.length) return this.payloads;
+      let columns = [...this.columns];
+      for (const action of STEP_ACTIONS) {
+        if (action === 'reorder_columns') break;
+        columns = applyStepToColumns(action, this.payloads[action], columns);
+      }
+      const order = completeColumnOrder(reorder.columns || [], columns);
+      if (order.length === reorder.columns?.length && order.every((c, i) => c === reorder.columns[i])) return this.payloads;
+      return { ...this.payloads, reorder_columns: { ...reorder, columns: order } };
+    },
+
     // Columns available as input to each step
     columnsByStep() {
       let cols = [...this.columns];
       const result = {};
       for (const step of this.steps) {
         result[step.action] = cols;
-        cols = applyStepToColumns(step.action, this.payloads[step.action], cols);
+        cols = applyStepToColumns(step.action, this.effectivePayloads[step.action], cols);
       }
       return result;
     },
@@ -159,22 +173,31 @@ export default {
       const result = {};
       for (const step of this.steps) {
         result[step.action] = schema;
-        schema = applyStepToSchema(step.action, this.payloads[step.action], schema);
+        schema = applyStepToSchema(step.action, this.effectivePayloads[step.action], schema);
       }
       return result;
     },
 
     activeEditor() { return this.activeAction ? EDITOR_MAP[this.activeAction] : null; },
-    activePayload() { return this.activeAction ? (this.payloads[this.activeAction] || {}) : {}; },
+    activePayload() { return this.activeAction ? (this.effectivePayloads[this.activeAction] || {}) : {}; },
     activeStep() { return this.steps.find(s => s.action === this.activeAction); },
     activeCount() { return countPayload(this.activePayload); },
+    activeColumnCount() { return this.activeColumns.length || this.activePayload.columns?.length || 0; },
     activeColumns() { return this.activeAction ? (this.columnsByStep[this.activeAction] || this.columns) : this.columns; },
     activeSchema() { return this.activeAction ? (this.schemaByStep[this.activeAction] || this.schema) : this.schema; },
   },
+  watch: {
+    effectivePayloads: {
+      immediate: true,
+      handler(value) {
+        if (value !== this.payloads) this.$emit('update:payloads', value);
+      },
+    },
+  },
   methods: {
-    countFor(action) { return countPayload(this.payloads[action]); },
+    countFor(action) { return countPayload(this.effectivePayloads[action]); },
     onPayload(payload) {
-      this.$emit('update:payloads', { ...this.payloads, [this.activeAction]: payload });
+      this.$emit('update:payloads', { ...this.effectivePayloads, [this.activeAction]: payload });
     },
   },
   template: `
@@ -206,7 +229,7 @@ export default {
               <h3>{{ activeStep.label }}</h3>
               <p>{{ activeStep.desc }}</p>
             </div>
-            <span class="ph-count">{{ activeCount }} {{ t('steps.configured') }}</span>
+            <span class="ph-count">{{ activeAction === 'reorder_columns' ? t('steps.column_count', { n: activeColumnCount }) : activeCount + ' ' + t('steps.configured') }}</span>
           </div>
           <div class="panel-body">
             <component :is="activeEditor"
