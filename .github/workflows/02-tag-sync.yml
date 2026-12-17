@@ -105,7 +105,7 @@ jobs:
           echo "- **Tag**: ${{ steps.gate.outputs.tag_name }}" >> "$GITHUB_STEP_SUMMARY"
 
   # No publish job to wait for: docs follow the tag directly. `create` deploys
-  # the new version, `skip` refreshes the `dev` alias, `preview` builds only.
+  # the new version, `skip` refreshes the `unreleased` alias, `preview` builds only.
   docs:
     name: Docs
     needs: tag-sync

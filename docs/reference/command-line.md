@@ -29,7 +29,7 @@ Paths containing spaces must be in double quotes. You can also repeat `--input` 
 
 ### Documentation
 
-Run `Flash-Excel.exe docs` to open the online user documentation in your default browser. If no browser can be opened, the documentation URL is printed instead.
+Run `Flash-Excel.exe docs` to open the online user documentation for the version you have installed, in your default browser. For example, Flash-Excel 1.7.0 opens `https://neuraaak.github.io/Flash-Excel/1.7.0/`. If no browser can be opened, the documentation URL is printed instead.
 
 ### Manual update
 

@@ -39,11 +39,17 @@ resolves a three-state `tag_action`:
   `uv.lock` → `build` job: `poe docs-build` (`mkdocs build --strict`), read-only.
 - **Cascade from `02-tag-sync`**, keyed on `tag_action`:
 
-| `tag_action` | Effect                                                     |
-| ------------ | ---------------------------------------------------------- |
-| `create`     | `mike deploy <version>` + move the `latest` alias (pushes) |
-| `skip`       | refresh the `dev` alias with the state of `main` (pushes)  |
-| `preview`    | `mike deploy` without `--push`: validates the build only   |
+| `tag_action` | Effect                                                           |
+| ------------ | ---------------------------------------------------------------- |
+| `create`     | `mike deploy <version>` + move the `latest` alias (pushes)       |
+| `skip`       | refresh the `unreleased` alias with the state of `main` (pushes) |
+| `preview`    | `mike deploy` without `--push`: validates the build only         |
+
+The `skip` path replaces the `unreleased` snapshot on every deployment;
+numbered releases and `latest` are kept. Once it has been published, the job
+removes the legacy `dev` version from mike, so the version selector has a
+single unreleased entry. This cleanup is idempotent and never runs on
+`preview`.
 
 mike writes the versioned site to the `gh-pages` branch. GitHub Pages must be
 enabled **once, by hand**, in the repository settings (source: `gh-pages`

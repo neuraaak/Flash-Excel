@@ -49,7 +49,7 @@ from flash_excel.presets import load_preset
 # CONSTANTS
 # ///////////////////////////////////////////////////////////////
 
-DOCS_URL = "https://neuraaak.github.io/Flash-Excel/latest/"
+DOCS_URL = f"https://neuraaak.github.io/Flash-Excel/{__version__}/"
 
 app = typer.Typer(
     invoke_without_command=True,
@@ -107,7 +107,7 @@ def _version_callback(value: bool) -> None:
 
 @app.command("docs")
 def docs_command() -> None:
-    """Open the online documentation in the default browser."""
+    """Open the documentation of the installed version in the default browser."""
     try:
         opened = webbrowser.open(DOCS_URL, new=2)
     except (OSError, RuntimeError, webbrowser.Error) as exc:
