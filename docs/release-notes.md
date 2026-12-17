@@ -2,7 +2,7 @@
 
 What changed for you in each version of Flash-Excel, newest first. Installers for every version are on the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases). To install the latest one, see [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
-## Unreleased
+## 1.7.0 — 2026-12-17
 
 ### New
 
@@ -14,6 +14,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 - Computed column functions have English names too (`IF`, `CONCAT`, `LEFT`…). The editor shows them in the interface language, and presets keep working in both. See [Computed column functions](reference/computed-functions.md).
 - When the update server can't be reached, Flash-Excel checks the latest release on GitHub and, when it is newer, links to its page.
 - Dragging files over the window shows where to drop them, and the list fills in at once.
+- After an update installs, Flash-Excel restarts on its own after a 3-second countdown. Close the updater window to skip the restart.
 
 ### Fixed
 

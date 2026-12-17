@@ -691,7 +691,7 @@ wheels = [
 
 [[package]]
 name = "flash-excel"
-version = "1.6.1"
+version = "1.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "ezplog" },

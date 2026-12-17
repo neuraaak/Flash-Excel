@@ -2,7 +2,7 @@
 
 Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récente à la plus ancienne. Les installateurs de chaque version sont sur la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases). Pour installer la dernière, consultez [Mettre à jour Flash-Excel](tasks/update/update-flash-excel.md).
 
-## Non publiée {#unreleased}
+## 1.7.0 — 2026-12-17 {#170-2026-12-17}
 
 ### Nouveautés {#new}
 
@@ -14,6 +14,7 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 - Les fonctions des colonnes calculées ont aussi un nom anglais (`IF`, `CONCAT`, `LEFT`…). L'éditeur les affiche dans la langue de l'interface, et les presets fonctionnent dans les deux. Voir [Fonctions des colonnes calculées](reference/computed-functions.md).
 - Quand le serveur de mise à jour est injoignable, Flash-Excel consulte la dernière version publiée sur GitHub et, si elle est plus récente, propose un lien vers sa page.
 - Faire glisser des fichiers sur la fenêtre indique où les déposer, et la liste se remplit tout de suite.
+- Après l'installation d'une mise à jour, Flash-Excel redémarre tout seul après un compte à rebours de 3 secondes. Fermez la fenêtre de mise à jour pour ne pas redémarrer.
 
 ### Corrections {#fixed}
 
