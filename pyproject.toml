@@ -505,6 +505,8 @@ reportInconsistentConstructor = true
 
 [tool.importlinter]
 root_packages = ["flash_excel"]
+# Lets the forbidden contracts below name third-party packages.
+include_external_packages = true
 # Note: import-linter 2.x does not support source_paths (feature pending PR #323).
 # The package must be installed in editable mode (pip install -e .)
 # or run as PYTHONPATH=src lint-imports
@@ -524,6 +526,71 @@ layers = [
     "flash_excel.logs",
     "flash_excel.paths",
 ]
+
+# Inside core: the pipeline dispatches the steps, which register themselves
+# in the registry; the models are the leaf every other module may read.
+[[tool.importlinter.contracts]]
+name = "core internal layers"
+type = "layers"
+containers = ["flash_excel.core"]
+layers = ["pipeline", "steps", "registry", "models"]
+
+# Inside io: reading and writing never call each other; both may share the
+# result models.
+[[tool.importlinter.contracts]]
+name = "io internal layers"
+type = "layers"
+containers = ["flash_excel.io"]
+layers = ["loader : writer", "models"]
+
+# Inside ui: the window hosts the JS bridge, which drives the two helpers;
+# the helpers (update check, Task Scheduler) stay independent of each other.
+[[tool.importlinter.contracts]]
+name = "ui internal layers"
+type = "layers"
+containers = ["flash_excel.ui"]
+layers = ["app", "api", "release_check : scheduling"]
+
+# Front-end frameworks stay in their front end: pywebview in ui, Typer and
+# the updater in cli. The layers above cannot say this, since they only see
+# Flash-Excel's own modules.
+[[tool.importlinter.contracts]]
+name = "pywebview only in ui"
+type = "forbidden"
+source_modules = [
+    "flash_excel.cli",
+    "flash_excel.presets",
+    "flash_excel.io",
+    "flash_excel.core",
+    "flash_excel.migration",
+    "flash_excel.config",
+    "flash_excel.logs",
+    "flash_excel.paths",
+]
+forbidden_modules = ["webview"]
+
+[[tool.importlinter.contracts]]
+name = "Typer and the updater only in cli"
+type = "forbidden"
+source_modules = [
+    "flash_excel.ui",
+    "flash_excel.presets",
+    "flash_excel.io",
+    "flash_excel.core",
+    "flash_excel.migration",
+    "flash_excel.config",
+    "flash_excel.logs",
+    "flash_excel.paths",
+]
+forbidden_modules = ["typer", "eztuf"]
+
+# core transforms DataFrames in memory: file formats belong to io (Excel),
+# presets (TOML) and config (YAML).
+[[tool.importlinter.contracts]]
+name = "core reads and writes no file format"
+type = "forbidden"
+source_modules = ["flash_excel.core"]
+forbidden_modules = ["fastexcel", "xlsxwriter", "tomli_w", "yaml"]
 
 # ///////////////////////////////////////////////////////////////
 # 🧪 TESTING & COVERAGE TOOLS
