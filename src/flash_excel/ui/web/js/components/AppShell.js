@@ -77,11 +77,11 @@ export default {
     runStatusText() {
       return runStatusLabel(this.runStatus, this.now, this.t);
     },
-    // English sits at the site root (redirects to the latest version); the
-    // French translation is served under /fr/ of that version.
+    // Docs of the running version, French under its /fr/. `latest` only
+    // stands in until the backend has reported the version.
     docsUrl() {
-      const base = "https://neuraaak.github.io/Flash-Excel/";
-      return this.i18n.locale.value === "fr" ? `${base}latest/fr/` : base;
+      const base = `https://neuraaak.github.io/Flash-Excel/${this.version || "latest"}/`;
+      return this.i18n.locale.value === "fr" ? `${base}fr/` : base;
     },
   },
 

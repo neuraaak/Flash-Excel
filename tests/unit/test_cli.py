@@ -99,7 +99,10 @@ def test_help_lists_options_and_docs(flag, capsys):
 
 @pytest.mark.parametrize("opened", [True, False])
 def test_docs_opens_product_documentation(opened, monkeypatch, capsys):
+    from flash_excel import __version__
     from flash_excel.cli import DOCS_URL
+
+    assert f"https://neuraaak.github.io/Flash-Excel/{__version__}/" == DOCS_URL
 
     calls = []
     monkeypatch.setattr(

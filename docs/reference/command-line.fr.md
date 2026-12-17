@@ -29,7 +29,7 @@ Les chemins qui contiennent des espaces doivent être entre guillemets doubles. 
 
 ### Documentation {#documentation}
 
-Lancez `Flash-Excel.exe docs` pour ouvrir la documentation utilisateur en ligne dans votre navigateur par défaut. Si aucun navigateur ne peut être ouvert, l'URL de la documentation est affichée.
+Lancez `Flash-Excel.exe docs` pour ouvrir dans votre navigateur par défaut la documentation utilisateur en ligne de la version installée. Par exemple, Flash-Excel 1.7.0 ouvre `https://neuraaak.github.io/Flash-Excel/1.7.0/`. Si aucun navigateur ne peut être ouvert, l'URL de la documentation est affichée.
 
 ### Mise à jour manuelle {#manual-update}
 
