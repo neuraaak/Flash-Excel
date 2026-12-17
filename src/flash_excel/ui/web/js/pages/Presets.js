@@ -1,4 +1,5 @@
 import { api } from '../api.js';
+import { onFlashEvent } from '../flash-events.js';
 import FileLoader from '../components/FileLoader.js';
 import ActionSteps from '../components/ActionSteps.js';
 import { STEP_ACTIONS, stepLabel } from '../steps-registry.js';
@@ -146,16 +147,16 @@ export default {
   async created() { await this.loadList(); },
 
   mounted() {
-    // The drop handler lives on the window body, so this page gets the event
-    // too. Without a listener here the Python side would still have swapped
-    // the loaded file, with nothing on screen saying so.
-    window.flashEvent = (type, data) => {
+    // A drop reaches both pages. Without a listener here the Python side
+    // would still have swapped the loaded file, with nothing on screen
+    // saying so.
+    this.stopFlashEvents = onFlashEvent((type, data) => {
       // The columns come with file_schema, once the first readable file is read.
       if (type === 'file_schema') this.acceptFile(data.file);
-    };
+    });
   },
 
-  beforeUnmount() { delete window.flashEvent; },
+  beforeUnmount() { this.stopFlashEvents?.(); },
 
   methods: {
     async loadList() {

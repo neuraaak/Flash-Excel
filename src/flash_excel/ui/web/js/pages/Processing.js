@@ -2,6 +2,7 @@ import { api } from '../api.js';
 import { stepLabel } from '../steps-registry.js';
 import ExecutionModal from '../components/ExecutionModal.js';
 import { logSegments } from '../log-format.js';
+import { onFlashEvent } from '../flash-events.js';
 
 const LEVEL_LABEL = { info: 'INFO', ok: 'OK', step: 'STEP', warn: 'WARN', err: 'ERROR' };
 
@@ -101,14 +102,14 @@ export default {
     },
   },
   mounted() {
-    window.flashEvent = (type, data) => this.onFlashEvent(type, data);
+    this.stopFlashEvents = onFlashEvent((type, data) => this.onFlashEvent(type, data));
     this.loadPresets();
     this.loadDefaultOutputFolder();
     this.loadFileTypeIcons();
   },
 
   beforeUnmount() {
-    delete window.flashEvent;
+    this.stopFlashEvents?.();
   },
 
   methods: {

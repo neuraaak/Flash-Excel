@@ -17,6 +17,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 ### Fixed
 
 - Dragging a file over the window no longer makes it stutter.
+- A file dropped while the **Presets** page is open now loads into the preset editor too; only the **Processing** list used to get it.
 
 ## 1.6.1 — 2026-12-16
 

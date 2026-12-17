@@ -17,6 +17,7 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 ### Corrections {#fixed}
 
 - Faire glisser un fichier sur la fenêtre ne la fait plus saccader.
+- Un fichier déposé quand la page **Préréglages** est ouverte se charge aussi dans l'éditeur de préréglage ; seule la liste de **Traitement** le recevait.
 
 ## 1.6.1 — 2026-12-16 {#161-2026-12-16}
 
