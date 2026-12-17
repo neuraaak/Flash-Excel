@@ -85,14 +85,15 @@ svg { display: block; }
 .footer .heart { color: var(--semantic_error); }
 .footer-left { display: flex; align-items: center; gap: 5px; }
 .footer-version { display: flex; align-items: center; gap: 10px; }
-.footer-status { display: inline-flex; align-items: center; gap: 7px; }
-.footer-status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text_secondary); }
-.footer-status.running .dot { background: var(--accent_brand); animation: footer-pulse 1s ease-in-out infinite; }
-.footer-status.done .dot { background: var(--semantic_success); }
-.footer-status.error .dot { background: var(--semantic_error); }
-.footer-status.stopped .dot { background: var(--semantic_warning); }
-@keyframes footer-pulse { 50% { opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .footer-status.running .dot { animation: none; } }
+.footer-status { display: inline-flex; align-items: center; gap: 6px; }
+.footer-status .fs-ico { flex: 0 0 auto; }
+.footer-status.running { color: var(--accent_brand); }
+.footer-status.running .fs-ico { animation: footer-spin .9s linear infinite; }
+.footer-status.done { color: var(--semantic_success); }
+.footer-status.error { color: var(--semantic_error); }
+.footer-status.stopped { color: var(--semantic_warning); }
+@keyframes footer-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .footer-status.running .fs-ico { animation: none; } }
 .footer-link { color: var(--text_secondary); text-decoration: none; }
 .footer-link:hover { color: var(--text_primary); text-decoration: underline; }
 .update-link {

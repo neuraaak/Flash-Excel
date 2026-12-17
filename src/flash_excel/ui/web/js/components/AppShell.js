@@ -194,10 +194,12 @@ export default {
           <span class="footer-dot">&#8226;</span>
           <a class="footer-link" :href="docsUrl" target="_blank" rel="noopener">{{ t('footer.documentation') }}</a>
         </div>
-        <div class="footer-status" :class="runStatus.state" role="status">
-          <span class="dot"></span><span>{{ runStatusText }}</span>
-        </div>
         <div class="footer-version">
+          <span class="footer-status" :class="runStatus.state" role="status">
+            <LucideIcon class="fs-ico" :name="'status-' + runStatus.state" :size="14" :stroke="2" />
+            <span>{{ runStatusText }}</span>
+          </span>
+          <span class="footer-dot">&#8226;</span>
           <a v-if="notice?.kind === 'apply'" class="update-link" href="#" @click.prevent="applyUpdate"
              :title="t('update.to') + ' v' + notice.version">
             {{ updating ? t('update.updating') : t('update.to') + ' v' + notice.version }}
