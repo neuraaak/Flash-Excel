@@ -85,6 +85,14 @@ svg { display: block; }
 .footer .heart { color: var(--semantic_error); }
 .footer-left { display: flex; align-items: center; gap: 5px; }
 .footer-version { display: flex; align-items: center; gap: 10px; }
+.footer-status { display: inline-flex; align-items: center; gap: 7px; }
+.footer-status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text_secondary); }
+.footer-status.running .dot { background: var(--accent_brand); animation: footer-pulse 1s ease-in-out infinite; }
+.footer-status.done .dot { background: var(--semantic_success); }
+.footer-status.error .dot { background: var(--semantic_error); }
+.footer-status.stopped .dot { background: var(--semantic_warning); }
+@keyframes footer-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .footer-status.running .dot { animation: none; } }
 .footer-link { color: var(--text_secondary); text-decoration: none; }
 .footer-link:hover { color: var(--text_primary); text-decoration: underline; }
 .update-link {

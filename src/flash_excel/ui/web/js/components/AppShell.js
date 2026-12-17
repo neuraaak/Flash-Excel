@@ -1,11 +1,16 @@
 import SettingsModal from "./SettingsModal.js";
 import LucideIcon from "./LucideIcon.js";
 import { api } from "../api.js";
+import { createRunStatus, runStatusLabel } from "../run-status.js";
 
 export default {
   name: "AppShell",
   components: { SettingsModal, LucideIcon },
-  props: { currentPage: { type: String, default: "processing" } },
+  props: {
+    currentPage: { type: String, default: "processing" },
+    // Run state of the Processing page, shown in the footer.
+    runStatus: { type: Object, default: createRunStatus },
+  },
   emits: ["navigate"],
   inject: ["i18n"],
 
@@ -17,6 +22,7 @@ export default {
       version: "",
       update: { available: false, version: null, error: null },
       updating: false,
+      now: Date.now(),
     };
   },
 
@@ -43,11 +49,29 @@ export default {
 
   beforeUnmount() {
     this._ro?.disconnect();
+    clearInterval(this._clock);
+  },
+  watch: {
+    // The elapsed time ticks only while a run is in progress.
+    "runStatus.state": {
+      immediate: true,
+      handler(state) {
+        clearInterval(this._clock);
+        this._clock = null;
+        if (state === "running") {
+          this.now = Date.now();
+          this._clock = setInterval(() => { this.now = Date.now(); }, 100);
+        }
+      },
+    },
   },
 
   computed: {
     t() {
       return this.i18n.t;
+    },
+    runStatusText() {
+      return runStatusLabel(this.runStatus, this.now, this.t);
     },
     // English sits at the site root (redirects to the latest version); the
     // French translation is served under /fr/ of that version.
@@ -160,6 +184,9 @@ export default {
           <a class="footer-link" href="https://github.com/neuraaak/Flash-Excel" target="_blank" rel="noopener">{{ t('footer.repository') }}</a>
           <span class="footer-dot">&#8226;</span>
           <a class="footer-link" :href="docsUrl" target="_blank" rel="noopener">{{ t('footer.documentation') }}</a>
+        </div>
+        <div class="footer-status" :class="runStatus.state" role="status">
+          <span class="dot"></span><span>{{ runStatusText }}</span>
         </div>
         <div class="footer-version">
           <a v-if="update.available" class="update-link" href="#" @click.prevent="applyUpdate"

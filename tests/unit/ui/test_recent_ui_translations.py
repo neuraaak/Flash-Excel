@@ -1,4 +1,4 @@
-"""Keep preview, shared sources and execution settings bilingual."""
+"""Keep preview, shared sources, execution settings and run status bilingual."""
 
 import re
 
@@ -21,7 +21,16 @@ def _translations(locale):
     return {
         key: value
         for key, value in entries
-        if key.startswith(("execution.", "proc.preview", "settings.preset_source"))
+        if key.startswith(
+            (
+                "execution.",
+                "proc.preview",
+                "settings.preset_source",
+                "footer.status_",
+                "proc.console_cop",
+            )
+        )
+        or key in {"proc.stat_files", "proc.remove_file"}
         or key in _SOURCE_ACTION_KEYS
     }
 

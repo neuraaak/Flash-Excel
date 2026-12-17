@@ -1,13 +1,19 @@
 import { api } from '../api.js';
 import { stepLabel } from '../steps-registry.js';
 import ExecutionModal from '../components/ExecutionModal.js';
+import { logSegments } from '../log-format.js';
 
 const LEVEL_LABEL = { info: 'INFO', ok: 'OK', step: 'STEP', warn: 'WARN', err: 'ERROR' };
 
 export default {
   name: 'ProcessingPage',
   components: { ExecutionModal },
-  inject: ['showToast', 'i18n'],
+  inject: {
+    showToast: 'showToast',
+    i18n: 'i18n',
+    // Shared with the footer, which shows the run state.
+    runStatus: { default: null },
+  },
 
   data() {
     return {
@@ -61,6 +67,7 @@ export default {
         { value: 'ignore', label: t('proc.err_ignore'), sub: t('proc.err_ignore_sub') },
       ];
     },
+    filesDone() { return this.fileStates.filter(f => f.status === 'done').length; },
     totalSteps() { return this.selectedPreset?.steps?.length ?? 0; },
     stepNames() { return this.selectedPreset?.steps?.map(s => s.action) ?? []; },
     canRun() { return this.files.length > 0 && !!this.selectedPresetPath && this.runState !== 'running' && !this.previewLoading; },
@@ -80,6 +87,19 @@ export default {
     },
   },
 
+  watch: {
+    runState(state) {
+      if (!this.runStatus) return;
+      this.runStatus.state = state;
+      if (state === 'running') {
+        this.runStatus.startedAt = Date.now();
+        this.runStatus.elapsed = null;
+      }
+    },
+    'stats.elapsed_s'(elapsed) {
+      if (this.runStatus) this.runStatus.elapsed = elapsed;
+    },
+  },
   mounted() {
     window.flashEvent = (type, data) => this.onFlashEvent(type, data);
     this.loadPresets();
@@ -201,6 +221,23 @@ export default {
       this.files = [];
       this.resetRun();
     },
+    removeFile(index) {
+      if (this.runState === 'running') return;
+      this.files.splice(index, 1);
+      this.fileStates.splice(index, 1);
+    },
+    async copyLogs() {
+      const text = this.filteredLogs
+        .map(log => `${log.time} ${LEVEL_LABEL[log.level] ?? log.level.toUpperCase()} ${log.message}`)
+        .join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        this.showToast(this.i18n.t('proc.console_copied'));
+      } catch (e) {
+        this.showToast(e.message, 'error');
+      }
+    },
+    logSegments,
 
     async runPreset() {
       if (!this.canRun) return;
@@ -374,6 +411,10 @@ export default {
             <span class="status-badge" :class="fileStates[i]?.status ?? 'pending'">
               <span class="dot"></span>{{ STATUS_LABEL[fileStates[i]?.status ?? 'pending'] }}
             </span>
+            <button class="row-x" @click="removeFile(i)" :disabled="runState === 'running'"
+              :title="i18n.t('proc.remove_file')" :aria-label="i18n.t('proc.remove_file') + ': ' + file.file_name">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -405,6 +446,9 @@ export default {
           @click.stop="autoScroll = !autoScroll">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </span>
+        <span class="con-tool" :title="i18n.t('proc.console_copy')" @click.stop="copyLogs">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </span>
         <span class="con-tool" title="Clear console"
           @click.stop="logs = []; pushLog('info', i18n.t('log.console_cleared'))">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
@@ -413,12 +457,12 @@ export default {
       <div class="con-body" ref="conBody">
         <div v-for="(log, i) in filteredLogs" :key="i"
           class="log-line"
-          :class="log.level === 'err' ? 'l-err' : log.level === 'warn' ? 'l-warn' : 'l-info'">
+          :class="'l-' + log.level">
           <span class="log-time">{{ log.time }}</span>
           <span class="log-lvl" :class="'lvl-' + log.level">
             {{ LEVEL_LABEL[log.level] ?? log.level.toUpperCase() }}
           </span>
-          <span class="log-msg">{{ log.message }}</span>
+          <span class="log-msg" :title="log.message"><span v-for="(seg, j) in logSegments(log.message)" :key="j" :class="seg.cls">{{ seg.text }}</span></span>
         </div>
       </div>
     </div>
@@ -521,6 +565,10 @@ export default {
         <div class="ov-bar"><i :style="{ width: overallProgress + '%' }"></i></div>
       </div>
       <div class="stat-grid">
+        <div class="stat stat-wide" :class="filesDone > 0 ? 'ok' : ''">
+          <div class="sv">{{ filesDone }} / {{ files.length }}</div>
+          <div class="sl">{{ i18n.t('proc.stat_files') }}</div>
+        </div>
         <div class="stat ok">
           <div class="sv">{{ stats.rows_out.toLocaleString('en-US') }}</div>
           <div class="sl">{{ i18n.t('proc.stat_rows') }}</div>

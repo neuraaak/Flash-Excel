@@ -93,3 +93,27 @@ test('events without a matching file still update batch statistics', () => {
   assert.equal(instance.stats.errors, 1);
   assert.ok(instance.fileStates.every(file => file.status === 'pending'));
 });
+
+test('removing a file drops its run state with it, except during a run', () => {
+  const instance = page();
+  instance.files = [{ path: 'a.csv' }, { path: 'b.csv' }];
+  instance.fileStates = [{ status: 'done', progress: 100 }, { status: 'pending', progress: 0 }];
+  instance.removeFile(0);
+  assert.equal(instance.files.length, 2);
+  instance.runState = 'idle';
+  instance.removeFile(0);
+  assert.deepEqual(instance.files, [{ path: 'b.csv' }]);
+  assert.deepEqual(instance.fileStates, [{ status: 'pending', progress: 0 }]);
+});
+
+test('the run state reaches the footer status', () => {
+  const instance = page();
+  instance.runStatus = { state: 'idle', startedAt: null, elapsed: 3 };
+  Processing.watch.runState.call(instance, 'running');
+  assert.equal(instance.runStatus.state, 'running');
+  assert.equal(instance.runStatus.elapsed, null);
+  assert.ok(instance.runStatus.startedAt > 0);
+  Processing.watch['stats.elapsed_s'].call(instance, 1.5);
+  Processing.watch.runState.call(instance, 'done');
+  assert.deepEqual([instance.runStatus.state, instance.runStatus.elapsed], ['done', 1.5]);
+});

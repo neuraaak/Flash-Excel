@@ -61,6 +61,7 @@
     import PresetsPage from './js/pages/Presets.js';
     import ProcessingPage from './js/pages/Processing.js';
     import { i18n } from './js/i18n.js';
+    import { createRunStatus } from './js/run-status.js';
 
     // CSS tokens applied from a YAML palette
     const THEME_TOKENS = [
@@ -93,7 +94,7 @@
       name: 'App',
       components: { AppShell, PresetsPage, ProcessingPage },
       data() {
-        return { currentPage: 'processing', toasts: [] };
+        return { currentPage: 'processing', toasts: [], runStatus: createRunStatus() };
       },
       methods: {
         navigate(page) {
@@ -107,10 +108,10 @@
         },
       },
       provide() {
-        return { navigate: this.navigate, showToast: this.showToast, i18n };
+        return { navigate: this.navigate, showToast: this.showToast, i18n, runStatus: this.runStatus };
       },
       template: `
-        <AppShell :currentPage="currentPage" @navigate="navigate">
+        <AppShell :currentPage="currentPage" :runStatus="runStatus" @navigate="navigate">
           <PresetsPage v-show="currentPage === 'presets'" />
           <ProcessingPage ref="processingPage" v-show="currentPage === 'processing'" />
         </AppShell>

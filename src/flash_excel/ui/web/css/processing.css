@@ -178,6 +178,32 @@
   flex: 0 0 auto;
 }
 
+/* Removes one file from the queue */
+.row-x {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text_secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .12s, color .12s, border-color .12s;
+}
+
+.row-x:hover:not(:disabled) {
+  color: var(--semantic_error);
+  border-color: var(--semantic_error);
+  background: color-mix(in srgb, var(--semantic_error) 14%, transparent);
+}
+
+.row-x:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
 /* Status badge */
 .status-badge {
   font-size: 11px;
@@ -426,6 +452,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Message colours: level first, then highlighted and dimmed segments */
+.l-warn .log-msg { color: var(--semantic_warning); }
+.l-err .log-msg { color: var(--semantic_error); }
+.l-step .log-msg { color: var(--text_secondary); }
+.log-msg .hl { color: var(--accent_brand); }
+.log-msg .dim { color: var(--text_secondary); opacity: .8; }
 
 /* ============================================================
    RUN PANEL — right sidebar
@@ -764,6 +797,10 @@
   text-transform: uppercase;
   color: var(--text_secondary);
   margin-top: 2px;
+}
+
+.stat-wide {
+  grid-column: 1 / -1;
 }
 
 .stat.warn .sv {
