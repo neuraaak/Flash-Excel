@@ -21,7 +21,7 @@ function quotedSegments(text) {
 export function logSegments(message) {
   let text = String(message ?? '');
   let tail = null;
-  const paren = text.match(/\s\([^()]*\)$/);
+  const paren = /\s\([^()]*\)$/.exec(text);
   if (paren) {
     tail = { text: paren[0], cls: 'dim' };
     text = text.slice(0, paren.index);
@@ -29,8 +29,7 @@ export function logSegments(message) {
   const segments = [];
   const arrow = text.lastIndexOf(' → ');
   if (arrow !== -1 && arrow + 3 < text.length) {
-    segments.push(...quotedSegments(text.slice(0, arrow + 3)));
-    segments.push({ text: text.slice(arrow + 3), cls: 'hl' });
+    segments.push(...quotedSegments(text.slice(0, arrow + 3)), { text: text.slice(arrow + 3), cls: 'hl' });
   } else {
     segments.push(...quotedSegments(text));
   }

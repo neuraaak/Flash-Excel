@@ -44,6 +44,30 @@ export function fnHint(fn, locale) {
   return `${fnName(fn, locale)}(${args})`;
 }
 
+// Each scanner reads one token starting at `i` and returns the index after it.
+function skipQuoted(expr, i) {
+  const quote = expr[i];
+  let j = i + 1;
+  while (j < expr.length && expr[j] !== quote) j += expr[j] === '\\' ? 2 : 1;
+  return j + 1;
+}
+
+function skipBracketed(expr, i) {
+  const end = expr.indexOf(']', i);
+  return end === -1 ? expr.length : end + 1;
+}
+
+function skipWhile(expr, i, pattern) {
+  let j = i;
+  while (j < expr.length && pattern.test(expr[j])) j++;
+  return j;
+}
+
+/** True when the name ending at `end` is called: an opening parenthesis follows. */
+function isCall(expr, end) {
+  return expr[skipWhile(expr, end, /\s/)] === '(';
+}
+
 /**
  * Rewrite the function names of a formula into one language.
  *
@@ -60,39 +84,24 @@ export function localizeFormula(expression, locale) {
   const table = locale === 'fr' ? TO_FR : TO_EN;
   let out = '';
   let i = 0;
-  const n = expression.length;
-  while (i < n) {
+  while (i < expression.length) {
     const ch = expression[i];
-    if (ch === '"' || ch === "'") {
-      let j = i + 1;
-      while (j < n && expression[j] !== ch) j += expression[j] === '\\' ? 2 : 1;
-      out += expression.slice(i, j + 1);
-      i = j + 1;
-    } else if (ch === '[') {
-      const end = expression.indexOf(']', i);
-      const stop = end === -1 ? n : end + 1;
-      out += expression.slice(i, stop);
-      i = stop;
-    } else if (/[A-Za-z_]/.test(ch)) {
-      let j = i + 1;
-      while (j < n && /\w/.test(expression[j])) j++;
-      const word = expression.slice(i, j);
-      let k = j;
-      while (k < n && /\s/.test(expression[k])) k++;
-      const isCall = expression[k] === '(';
-      const afterDot = /\.\s*$/.test(out);
-      out += isCall && !afterDot && table.has(word) ? table.get(word) : word;
-      i = j;
-    } else if (/\d/.test(ch)) {
-      // A number such as 1e5 must not be read as the start of a name.
-      let j = i + 1;
-      while (j < n && /[\w.]/.test(expression[j])) j++;
-      out += expression.slice(i, j);
-      i = j;
-    } else {
-      out += ch;
-      i++;
-    }
+    let next;
+    if (ch === '"' || ch === "'") next = skipQuoted(expression, i);
+    else if (ch === '[') next = skipBracketed(expression, i);
+    // A number such as 1e5 must not be read as the start of a name.
+    else if (/\d/.test(ch)) next = skipWhile(expression, i, /[\w.]/);
+    else if (/[A-Za-z_]/.test(ch)) {
+      next = skipWhile(expression, i, /\w/);
+      const word = expression.slice(i, next);
+      if (table.has(word) && isCall(expression, next) && !/\.\s*$/.test(out)) {
+        out += table.get(word);
+        i = next;
+        continue;
+      }
+    } else next = i + 1;
+    out += expression.slice(i, next);
+    i = next;
   }
   return out;
 }

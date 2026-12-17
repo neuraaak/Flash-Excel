@@ -73,7 +73,10 @@
       // The overlay's children ignore the pointer, so leaving the overlay means
       // leaving the window.
       overlay.addEventListener('dragleave', hide);
-      document.addEventListener('drop', e => { if (carriesFiles(e)) e.preventDefault(); hide(); });
+      document.addEventListener('drop', e => {
+        if (carriesFiles(e)) e.preventDefault();
+        hide();
+      });
     })();
   </script>
 
