@@ -7,6 +7,8 @@ html, body { height: 100%; }
    the settings switch it to light with the mode. */
 :root { color-scheme: dark; }
 select option { background: var(--surface_raised); color: var(--text_primary); }
+/* The placeholder option is disabled: WebView2 greys it out to near black otherwise. */
+select option:disabled { color: var(--text_secondary); }
 body {
   font-family: var(--font);
   font-size: var(--fs-md);
