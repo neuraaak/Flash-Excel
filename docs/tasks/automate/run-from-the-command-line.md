@@ -5,7 +5,7 @@ Run a preset on one or more files from a command prompt or a script, without ope
 ## 🔧 Prerequisites
 
 - Flash-Excel installed. See [Get started](../../get-started.md).
-- The path of the Flash-Excel executable. To find it, open **Configure execution** on the **Processing** page: the window shows **Uses the installed application:** followed by the path.
+- The path of the Flash-Excel executable. To find it, open **Schedule or create a launcher** on the **Processing** page: the window shows **Uses the installed application:** followed by the path.
 - A preset file. Your presets are in `Documents\flash-excel\presets`, one `.toml` file per preset.
 
 ## 📝 Steps

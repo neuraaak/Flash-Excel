@@ -40,7 +40,7 @@ Lot
 :   Plusieurs fichiers sources traités en une exécution avec le même préréglage. Chaque fichier est traité et écrit séparément.
 
 Mode d'erreur
-:   Ce que fait une exécution quand un fichier ou une étape échoue, réglé sous **En cas d'erreur** : **Passer le fichier**, **Tout arrêter** ou **Ignorer**. Consultez [Gestion des erreurs](../concepts/error-handling.md).
+:   Ce que fait une exécution quand un fichier ou une étape échoue, réglé sous **En cas d'erreur** : **Passer**, **Arrêter** ou **Ignorer**. Consultez [Gestion des erreurs](../concepts/error-handling.md).
 
 Modèle de nom
 :   Le nom donné aux fichiers de sortie, sans extension. `{name}` représente le nom du fichier source. Par défaut : `{name}_clean`.

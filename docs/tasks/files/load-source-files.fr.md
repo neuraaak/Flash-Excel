@@ -24,7 +24,7 @@ Chargez les fichiers Excel ou CSV à transformer sur la page **Traitement**. Vou
 
     Les fichiers que Flash-Excel ne sait pas lire sont écartés de la liste.
 
-Pour remplacer la liste, sélectionnez **Charger un fichier** au-dessus de la liste et choisissez d'autres fichiers : la nouvelle sélection remplace la précédente. Pour vider la liste, sélectionnez **Effacer**. Ces deux boutons sont indisponibles pendant une exécution.
+Pour ajouter d'autres fichiers, sélectionnez **Ajouter des fichiers** au-dessus de la liste, ou déposez-les sur la fenêtre : ils rejoignent la liste, même s'ils viennent de dossiers différents. Un fichier déjà présent n'est pas ajouté deux fois, et une courte note au-dessus de la liste indique combien de fichiers ont été ajoutés. Pour retirer un fichier, sélectionnez **×** sur sa ligne. Pour vider la liste, sélectionnez **Effacer**. Ces actions sont indisponibles pendant une exécution.
 
 ## ✅ Résultat
 

@@ -24,7 +24,7 @@ Load the Excel or CSV files you want to transform on the **Processing** page. Yo
 
     Files Flash-Excel cannot read are left out of the list.
 
-To replace the list, select **Load file** above the list and pick other files: the new selection replaces the previous one. To empty the list, select **Clear**. Both are unavailable while a run is in progress.
+To add more files, select **Add files** above the list, or drop them on the window: they join the list, even when they come from different folders. A file already in the list is not added twice, and a short note above the list says how many files were added. To remove one file, select **×** on its row. To empty the list, select **Clear**. These actions are unavailable while a run is in progress.
 
 ## ✅ Result
 

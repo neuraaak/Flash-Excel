@@ -54,11 +54,11 @@ Oui. Un préréglage est un fichier texte `.toml` : il peut être stocké dans G
 
 ## Un préréglage peut-il s'exécuter automatiquement chaque jour ? {#can-a-preset-run-automatically-every-day}
 
-Oui. **Configurer une exécution** sur la page **Traitement** crée une tâche planifiée Windows, ou un lanceur `.cmd` à ouvrir d'un double-clic. Flash-Excel n'a pas besoin d'être ouvert, mais votre session Windows, si. Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
+Oui. **Planifier ou créer un lanceur** sur la page **Traitement** crée une tâche planifiée Windows, ou un lanceur `.cmd` à ouvrir d'un double-clic. Flash-Excel n'a pas besoin d'être ouvert, mais votre session Windows, si. Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
 
 ## Pourquoi Flash-Excel ne gère-t-il pas lui-même la planification ? {#why-doesnt-flash-excel-run-the-schedule-itself}
 
-Le Planificateur de tâches Windows le fait mieux : une tâche survit à un redémarrage, s'exécute sans que Flash-Excel soit ouvert et enregistre le résultat de chaque exécution. **Configurer une exécution** crée cette tâche pour vous. Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
+Le Planificateur de tâches Windows le fait mieux : une tâche survit à un redémarrage, s'exécute sans que Flash-Excel soit ouvert et enregistre le résultat de chaque exécution. **Planifier ou créer un lanceur** crée cette tâche pour vous. Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
 
 ## Puis-je lancer un préréglage depuis un script ? {#can-i-run-a-preset-from-a-script}
 

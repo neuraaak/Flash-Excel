@@ -30,9 +30,13 @@ def _translations(locale):
                 "proc.console_cop",
                 "update.release",
                 "drop.",
+                "proc.files_",
+                "proc.err_help_",
+                "proc.stat_",
             )
         )
-        or key in {"proc.stat_files", "proc.remove_file"}
+        or key
+        in {"proc.remove_file", "proc.stop", "proc.browse_folder", "proc.name_preview"}
         or key in _SOURCE_ACTION_KEYS
     }
 

@@ -6,8 +6,8 @@ Une exécution peut échouer pour un fichier — le fichier est ouvert dans Exce
 
 | Choix (tel qu'affiché dans l'application)                | Quand une étape échoue                                                                                                                        | Suite de l'exécution                                                                 |
 | :------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
-| **Passer le fichier** — *continuer la file* (par défaut) | Le traitement de ce fichier s'arrête. Aucun fichier de sortie n'est écrit pour lui. Son statut devient **Ignoré**.                            | Les fichiers suivants sont traités.                                                  |
-| **Tout arrêter** — *stopper à la première erreur*        | Le traitement de ce fichier s'arrête. Aucun fichier de sortie n'est écrit pour lui. Son statut devient **Erreur**.                            | Toute l'exécution s'arrête. Les fichiers non encore traités sont marqués **Ignoré**. |
+| **Passer** — *continuer la file* (par défaut) | Le traitement de ce fichier s'arrête. Aucun fichier de sortie n'est écrit pour lui. Son statut devient **Ignoré**.                            | Les fichiers suivants sont traités.                                                  |
+| **Arrêter** — *stopper à la première erreur*        | Le traitement de ce fichier s'arrête. Aucun fichier de sortie n'est écrit pour lui. Son statut devient **Erreur**.                            | Toute l'exécution s'arrête. Les fichiers non encore traités sont marqués **Ignoré**. |
 | **Ignorer** — *écrire partiellement*                     | L'étape en échec est écartée : les données la traversent sans changement. Les étapes suivantes s'exécutent et le fichier de sortie est écrit. | Les fichiers suivants sont traités.                                                  |
 
 Avec **Ignorer**, la sortie est *partielle* : il lui manque l'effet de chaque étape en échec. Vérifiez la **Console** avant d'utiliser un tel fichier.
@@ -17,8 +17,8 @@ Avec **Ignorer**, la sortie est *partielle* : il lui manque l'effet de chaque é
 Certaines erreurs surviennent avant la première étape ou après la dernière : le fichier source ne peut pas être lu (absent, verrouillé par Excel, format illisible), ou le fichier de sortie ne peut pas être écrit. Aucune sortie ne peut alors être produite, quel que soit le choix :
 
 - le statut du fichier devient **Erreur** ;
-- avec **Passer le fichier** et **Ignorer**, les fichiers suivants sont quand même traités ;
-- avec **Tout arrêter**, toute l'exécution s'arrête.
+- avec **Passer** et **Ignorer**, les fichiers suivants sont quand même traités ;
+- avec **Arrêter**, toute l'exécution s'arrête.
 
 ## Où apparaissent les erreurs
 
@@ -32,7 +32,7 @@ Le bouton d'arrêt (le carré à côté de **Lancer le preset**) demande l'arrê
 
 ## Exécutions hors de la fenêtre
 
-Les lanceurs, les tâches planifiées et la ligne de commande n'ont pas de choix **En cas d'erreur**. Ils se comportent toujours comme **Passer le fichier** : un fichier qui échoue à n'importe quel moment n'a pas de sortie, et les fichiers suivants sont quand même traités. L'exécution se termine alors avec le code de sortie `1` au lieu de `0`. Consultez [Ligne de commande](../reference/command-line.md#exit-codes).
+Les lanceurs, les tâches planifiées et la ligne de commande n'ont pas de choix **En cas d'erreur**. Ils se comportent toujours comme **Passer** : un fichier qui échoue à n'importe quel moment n'a pas de sortie, et les fichiers suivants sont quand même traités. L'exécution se termine alors avec le code de sortie `1` au lieu de `0`. Consultez [Ligne de commande](../reference/command-line.md#exit-codes).
 
 ## ➡️ Étapes suivantes
 

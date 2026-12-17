@@ -3,6 +3,8 @@ import { stepLabel } from '../steps-registry.js';
 import ExecutionModal from '../components/ExecutionModal.js';
 import { logSegments } from '../log-format.js';
 import { onFlashEvent } from '../flash-events.js';
+import { mergeFiles } from '../file-queue.js';
+import { outputName } from '../output-name.js';
 
 const LEVEL_LABEL = { info: 'INFO', ok: 'OK', step: 'STEP', warn: 'WARN', err: 'ERROR' };
 
@@ -19,6 +21,8 @@ export default {
   data() {
     return {
       LEVEL_LABEL,
+      addNote: '',          // "+2 added · 1 already listed", shown a moment after a pick
+      schemaPending: null,  // path of the dropped file whose columns are being read
       presets: [],
       selectedPresetPath: '',
       selectedPreset: null,   // full preset dict from api.loadPreset
@@ -63,12 +67,20 @@ export default {
     ERROR_OPTS() {
       const t = this.i18n.t.bind(this.i18n);
       return [
-        { value: 'skip', label: t('proc.err_skip'), sub: t('proc.err_skip_sub') },
-        { value: 'stop', label: t('proc.err_stop'), sub: t('proc.err_stop_sub') },
-        { value: 'ignore', label: t('proc.err_ignore'), sub: t('proc.err_ignore_sub') },
+        { value: 'skip', label: t('proc.err_skip'), short: t('proc.err_skip_short') },
+        { value: 'stop', label: t('proc.err_stop'), short: t('proc.err_stop_short') },
+        { value: 'ignore', label: t('proc.err_ignore'), short: t('proc.err_ignore_short') },
       ];
     },
     filesDone() { return this.fileStates.filter(f => f.status === 'done').length; },
+    errorHelp() {
+      return this.i18n.t('proc.err_help_' + (this.outputConfig.error_mode || 'skip'));
+    },
+    // The first output file's name, so the pattern can be checked before a run.
+    namePreview() {
+      const first = this.files[0];
+      return first ? outputName(first.file_name, this.outputConfig.format, this.outputConfig.pattern || '{name}') : '';
+    },
     totalSteps() { return this.selectedPreset?.steps?.length ?? 0; },
     stepNames() { return this.selectedPreset?.steps?.map(s => s.action) ?? []; },
     canRun() { return this.files.length > 0 && !!this.selectedPresetPath && this.runState !== 'running' && !this.previewLoading; },
@@ -110,6 +122,7 @@ export default {
 
   beforeUnmount() {
     this.stopFlashEvents?.();
+    clearTimeout(this.addNoteTimer);
   },
 
   methods: {
@@ -211,11 +224,25 @@ export default {
       try {
         const data = await api.openFilesDialog();
         if (data?.cancelled) return;
-        this.files = data.files;
-        this.resetRun();
+        this.addFiles(data.files);
       } catch (e) {
         this.showToast(e.message, 'error');
       }
+    },
+
+    // Picks and drops add to the list, so files from several folders can be
+    // queued together; a file already listed is skipped.
+    addFiles(incoming) {
+      const { files, added, dupes } = mergeFiles(this.files, incoming);
+      this.files = files;
+      this.resetRun();
+      const parts = [];
+      if (added.length) parts.push(this.i18n.t('proc.files_added', { count: added.length }));
+      if (dupes) parts.push(this.i18n.t('proc.files_already_listed', { count: dupes }));
+      this.addNote = parts.join(' · ');
+      clearTimeout(this.addNoteTimer);
+      this.addNoteTimer = setTimeout(() => { this.addNote = ''; }, 2600);
+      return added;
     },
 
     clearFiles() {
@@ -322,20 +349,21 @@ export default {
 
     handleDroppedFilesEvent(data) {
       // Python resolved the real paths: the browser's File objects have none.
-      if (this.runState !== 'running') {
-        this.files = data.files;
-        this.resetRun();
-      }
+      if (this.runState === 'running') return;
+      const added = this.addFiles(data.files);
+      this.schemaPending = added.find(f => !f.columns?.length)?.path ?? null;
     },
 
     // The columns of the first readable file arrive after its row.
     handleFileSchemaEvent(data) {
       const index = this.files.findIndex(f => f.path === data.file.path);
       if (index !== -1) this.files.splice(index, 1, data.file);
+      this.schemaPending = null;
     },
 
     handleFileRejectedEvent(data) {
       if (this.runState === 'running') return;
+      if (this.schemaPending === data.path) this.schemaPending = null;
       const index = this.files.findIndex(f => f.path === data.path);
       if (index === -1) return;
       this.files.splice(index, 1);
@@ -389,6 +417,7 @@ export default {
       <div class="area-head">
         <h2>{{ i18n.t('proc.input_file') }}</h2>
         <span class="ah-meta">{{ files.length ? i18n.t('proc.n_files', { count: files.length }) : i18n.t('proc.no_files') }}</span>
+        <span v-if="addNote" class="add-note" role="status">{{ addNote }}</span>
         <span style="flex:1 1 auto"></span>
         <button v-if="files.length" class="link-btn" @click="openFile" :disabled="runState === 'running'">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -424,7 +453,7 @@ export default {
               <span class="file-name">{{ file.file_name }}</span>
               <span class="file-size">{{ fileSizeLabel(file.size_bytes) }}</span>
             </div>
-            <div v-if="i === 0" class="file-sub">{{ file.columns?.length ? file.columns.length + ' ' + i18n.t('proc.columns') : '…' }}</div>
+            <div v-if="file.columns?.length || file.path === schemaPending" class="file-sub">{{ file.columns?.length ? file.columns.length + ' ' + i18n.t('proc.columns') : '…' }}</div>
             <div class="file-prog"><i :style="{ width: (fileStates[i]?.progress ?? 0) + '%' }"></i></div>
           </div>
           <div class="file-right">
@@ -494,13 +523,16 @@ export default {
   <aside class="run-panel" :style="{ flexBasis: panelWidth + 'px' }">
     <div class="rp-scroll">
 
-      <!-- Preset selector -->
-      <div class="rp-block">
-        <span class="rp-label">{{ i18n.t('proc.preset') }}</span>
+      <!-- 1. Preset -->
+      <section class="rp-card">
+        <header class="rp-head">
+          <span class="rp-num">1</span>
+          <span class="rp-title">{{ i18n.t('proc.preset') }}</span>
+          <span v-if="selectedPreset" class="rp-aside">{{ totalSteps }} {{ i18n.t('proc.actions') }}</span>
+        </header>
         <div style="position:relative">
-          <select
-            style="appearance:none;-webkit-appearance:none;width:100%;height:34px;background:var(--surface_sunken);border:2px solid var(--border_subtle);border-radius:5px;color:var(--text_primary);font-family:inherit;font-size:13px;padding:0 30px 0 11px;cursor:pointer;outline:none;transition:border-color .12s"
-            v-model="selectedPresetPath" @change="onPresetChange">
+          <select style="appearance:none;-webkit-appearance:none;width:100%;height:34px;background:var(--surface_sunken);border:2px solid var(--border_subtle);border-radius:5px;color:var(--text_primary);font-family:inherit;font-size:13px;padding:0 30px 0 11px;cursor:pointer;outline:none;transition:border-color .12s"
+            v-model="selectedPresetPath" @change="onPresetChange" :aria-label="i18n.t('proc.preset')">
             <option value="" disabled>{{ i18n.t('proc.preset_ph') }}</option>
             <option v-for="p in presets" :key="p.path" :value="p.path">
               {{ p.name }} — {{ p.label }} — {{ p.step_count }} {{ i18n.t('proc.actions') }}
@@ -508,26 +540,21 @@ export default {
           </select>
           <span style="position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--text_secondary);border-bottom:2px solid var(--text_secondary);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
         </div>
-        <div v-if="selectedPreset" class="preset-box">
-          <div class="pb-top">
-            <span class="pb-name">{{ selectedPreset.name }}</span>
-            <span class="pb-count">{{ totalSteps }} {{ i18n.t('proc.actions') }}</span>
-          </div>
-          <div class="pb-ops">
-            <span v-for="s in stepNames" :key="s" class="op-tag">{{ stepDisplay(s) }}</span>
-          </div>
+        <div v-if="selectedPreset" class="pb-ops">
+          <span v-for="s in stepNames" :key="s" class="op-tag">{{ stepDisplay(s) }}</span>
         </div>
-      </div>
+      </section>
 
-      <!-- Output config -->
-      <div class="rp-block">
-        <span class="rp-label">{{ i18n.t('proc.output') }}</span>
-        <div class="field">
+      <!-- 2. Output -->
+      <section class="rp-card">
+        <header class="rp-head">
+          <span class="rp-num">2</span>
+          <span class="rp-title">{{ i18n.t('proc.output') }}</span>
+        </header>
+        <label class="field">
           <span class="field-label">{{ i18n.t('proc.format') }}</span>
           <div style="position:relative">
-            <select
-              style="appearance:none;-webkit-appearance:none;width:100%;height:34px;background:var(--surface_sunken);border:2px solid var(--border_subtle);border-radius:5px;color:var(--text_primary);font-family:inherit;font-size:13px;padding:0 30px 0 11px;cursor:pointer;outline:none;"
-              v-model="outputConfig.format">
+            <select style="appearance:none;-webkit-appearance:none;width:100%;height:34px;background:var(--surface_sunken);border:2px solid var(--border_subtle);border-radius:5px;color:var(--text_primary);font-family:inherit;font-size:13px;padding:0 30px 0 11px;cursor:pointer;outline:none;transition:border-color .12s" v-model="outputConfig.format">
               <option value="keep">{{ i18n.t('proc.fmt_keep') }}</option>
               <option value="xlsx">.xlsx (Excel)</option>
               <option value="csv">.csv (UTF-8)</option>
@@ -535,87 +562,82 @@ export default {
             </select>
             <span style="position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--text_secondary);border-bottom:2px solid var(--text_secondary);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
           </div>
-        </div>
+        </label>
         <div class="field">
           <span class="field-label">{{ i18n.t('proc.dest_folder') }}</span>
-          <div style="display:flex;gap:8px">
-            <input class="input" style="flex:1 1 auto" v-model="outputConfig.folder" />
-            <button class="icon-btn" title="Browse folder" @click="browseFolder">
+          <div class="input-with-btn">
+            <input class="input" v-model="outputConfig.folder" :aria-label="i18n.t('proc.dest_folder')" />
+            <button class="icon-btn" :title="i18n.t('proc.browse_folder')" :aria-label="i18n.t('proc.browse_folder')" @click="browseFolder">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
             </button>
           </div>
         </div>
-        <div class="field">
+        <label class="field">
           <span class="field-label">{{ i18n.t('proc.naming_pattern') }}</span>
           <input class="input" v-model="outputConfig.pattern" />
-        </div>
-      </div>
+          <span v-if="namePreview" class="name-preview" :title="i18n.t('proc.name_preview')">→ {{ namePreview }}</span>
+        </label>
+      </section>
 
-      <!-- On error -->
-      <div class="rp-block">
-        <span class="rp-label">{{ i18n.t('proc.on_error') }}</span>
-        <div class="radio-col">
-          <div v-for="opt in ERROR_OPTS" :key="opt.value"
-            class="radio-row" :class="{ on: outputConfig.error_mode === opt.value }"
-            @click="outputConfig.error_mode = opt.value">
-            <span class="radio-mark"></span>
-            {{ opt.label }}
-            <span class="rr-sub">{{ opt.sub }}</span>
-          </div>
+      <!-- 3. On error -->
+      <section class="rp-card">
+        <header class="rp-head">
+          <span class="rp-num">3</span>
+          <span class="rp-title">{{ i18n.t('proc.on_error') }}</span>
+        </header>
+        <div class="seg seg-full" role="radiogroup" :aria-label="i18n.t('proc.on_error')">
+          <button v-for="opt in ERROR_OPTS" :key="opt.value" type="button" role="radio"
+            :aria-checked="outputConfig.error_mode === opt.value"
+            :class="{ active: outputConfig.error_mode === opt.value }"
+            :title="opt.label" @click="outputConfig.error_mode = opt.value">{{ opt.short }}</button>
         </div>
-      </div>
+        <p class="rp-help">{{ errorHelp }}</p>
+      </section>
 
-      <div class="rp-block schedule-block">
-        <span class="rp-label">{{ i18n.t('execution.section') }}</span>
-        <p class="schedule-hint">{{ i18n.t('execution.intro') }}</p>
-        <button class="btn schedule-copy" @click="openExecutionSettings" :disabled="!canRun">
-          {{ i18n.t('execution.open') }}
-        </button>
-      </div>
+      <button class="rp-link" @click="openExecutionSettings" :disabled="!canRun" :title="i18n.t('execution.intro')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>{{ i18n.t('execution.open_link') }}</span>
+        <svg class="rp-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
 
     </div>
 
-    <!-- Footer: progress + stats + run/stop buttons -->
+    <!-- Footer: progress, stats, run buttons -->
     <div class="rp-foot">
-      <div class="ov-prog">
-        <div class="ov-top">
-          <span class="ov-label">{{ i18n.t('proc.progress') }}</span>
-          <span class="ov-pct">{{ overallProgress }}%</span>
-        </div>
-        <div class="ov-bar"><i :style="{ width: overallProgress + '%' }"></i></div>
+      <div class="run-head">
+        <span>{{ i18n.t('proc.files_progress', { done: filesDone, total: files.length }) }}</span>
+        <span class="run-pct">{{ overallProgress }}%</span>
       </div>
-      <div class="stat-grid">
-        <div class="stat stat-wide" :class="filesDone > 0 ? 'ok' : ''">
-          <div class="sv">{{ filesDone }} / {{ files.length }}</div>
-          <div class="sl">{{ i18n.t('proc.stat_files') }}</div>
+      <div class="ov-bar"><i :style="{ width: overallProgress + '%' }"></i></div>
+      <div class="mini-stats">
+        <div class="ms ok">
+          <span class="ms-v">{{ stats.rows_out.toLocaleString('en-US') }}</span>
+          <span class="ms-l" :title="i18n.t('proc.stat_rows')">{{ i18n.t('proc.stat_rows_short') }}</span>
         </div>
-        <div class="stat ok">
-          <div class="sv">{{ stats.rows_out.toLocaleString('en-US') }}</div>
-          <div class="sl">{{ i18n.t('proc.stat_rows') }}</div>
+        <div class="ms" :class="stats.errors > 0 ? 'err' : ''">
+          <span class="ms-v">{{ stats.errors }}</span>
+          <span class="ms-l" :title="i18n.t('proc.stat_errors')">{{ i18n.t('proc.stat_errors_short') }}</span>
         </div>
-        <div class="stat" :class="stats.errors > 0 ? 'err' : ''">
-          <div class="sv">{{ stats.errors }}</div>
-          <div class="sl">{{ i18n.t('proc.stat_errors') }}</div>
+        <div class="ms" :class="stats.warnings > 0 ? 'warn' : ''">
+          <span class="ms-v">{{ stats.warnings }}</span>
+          <span class="ms-l" :title="i18n.t('proc.stat_warnings')">{{ i18n.t('proc.stat_warnings_short') }}</span>
         </div>
-        <div class="stat" :class="stats.warnings > 0 ? 'warn' : ''">
-          <div class="sv">{{ stats.warnings }}</div>
-          <div class="sl">{{ i18n.t('proc.stat_warnings') }}</div>
-        </div>
-        <div class="stat">
-          <div class="sv">{{ stats.elapsed_s != null ? stats.elapsed_s + 's' : '—' }}</div>
-          <div class="sl">{{ i18n.t('proc.stat_elapsed') }}</div>
+        <div class="ms">
+          <span class="ms-v">{{ stats.elapsed_s != null ? stats.elapsed_s + 's' : '—' }}</span>
+          <span class="ms-l" :title="i18n.t('proc.stat_elapsed')">{{ i18n.t('proc.stat_elapsed_short') }}</span>
         </div>
       </div>
       <div class="run-actions">
-        <button class="btn preview-button run-main" @click="previewPreset" :disabled="!canRun">
-          {{ i18n.t('proc.preview') }}
+        <button class="btn preview-button run-side" @click="previewPreset" :disabled="!canRun"
+          :title="i18n.t('proc.preview')" :aria-label="i18n.t('proc.preview')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
-        <button class="btn primary run-main" @click="runPreset" :disabled="!canRun">
+        <button class="btn primary run-go" @click="runPreset" :disabled="!canRun">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           {{ i18n.t('proc.run') }}
         </button>
-        <button class="btn danger-hover run-main" @click="stopRun"
-          :disabled="runState !== 'running'" style="flex:0 0 auto">
+        <button class="btn danger-hover run-stop" @click="stopRun" :disabled="runState !== 'running'"
+          :title="i18n.t('proc.stop')" :aria-label="i18n.t('proc.stop')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
         </button>
       </div>

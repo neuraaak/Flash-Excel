@@ -54,11 +54,11 @@ Yes. A preset is a plain-text `.toml` file, so it can be stored in Git or any ve
 
 ## Can a preset run automatically every day?
 
-Yes. **Configure execution** on the **Processing** page creates a Windows scheduled task, or a `.cmd` launcher you double-click. Flash-Excel does not need to be open, but your Windows session does. See [Schedule a preset](tasks/automate/schedule-a-preset.md).
+Yes. **Schedule or create a launcher** on the **Processing** page creates a Windows scheduled task, or a `.cmd` launcher you double-click. Flash-Excel does not need to be open, but your Windows session does. See [Schedule a preset](tasks/automate/schedule-a-preset.md).
 
 ## Why doesn't Flash-Excel run the schedule itself?
 
-Windows Task Scheduler does it better: a task survives a restart, runs without Flash-Excel being open and records each run's result. **Configure execution** creates that task for you. See [Schedule a preset](tasks/automate/schedule-a-preset.md).
+Windows Task Scheduler does it better: a task survives a restart, runs without Flash-Excel being open and records each run's result. **Schedule or create a launcher** creates that task for you. See [Schedule a preset](tasks/automate/schedule-a-preset.md).
 
 ## Can I run a preset from a script?
 

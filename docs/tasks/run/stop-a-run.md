@@ -18,7 +18,7 @@ Flash-Excel lets the current step finish, then stops before the next step or the
 - The file being processed is not written if steps were still left to apply, and is marked **Skipped**.
 - Files not reached yet are marked **Skipped**.
 
-To process the remaining files, select **Load file**, pick only those files, then select **Run preset**. See [Load source files](../files/load-source-files.md).
+To process the remaining files, select **Clear**, then **Add files**, pick only those files, then select **Run preset**. See [Load source files](../files/load-source-files.md).
 
 ## ➡️ Next steps
 

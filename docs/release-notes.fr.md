@@ -8,8 +8,9 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 
 - Sur la page **Traitement**, chaque fichier de la liste a un bouton pour le retirer sans effacer les autres.
 - La **Console** colore les messages selon leur niveau, met en évidence les chemins de sortie et les noms, et propose un bouton **Copier le journal**.
-- Le pied de page affiche l'état du traitement : **Prêt**, **Traitement…** avec le temps écoulé, **Terminé**, **Terminé avec des erreurs** ou **Arrêté**.
-- Le panneau d'exécution compte les **Fichiers traités** du lot.
+- À droite du pied de page, une icône et un libellé indiquent l'état du traitement : **Prêt**, **Traitement…** avec le temps écoulé, **Terminé**, **Terminé avec des erreurs** ou **Arrêté**.
+- **Ajouter des fichiers** et le dépôt de fichiers complètent désormais la liste au lieu de la remplacer : vous pouvez réunir des fichiers de plusieurs dossiers. Un fichier déjà présent n'est pas ajouté deux fois.
+- Le panneau d'exécution est organisé en trois cartes numérotées (preset, sortie, en cas d'erreur). La carte de sortie montre le nom du premier fichier produit, le choix d'erreur explique son effet, et le bas du panneau affiche les fichiers traités avec des compteurs compacts.
 - Les fonctions des colonnes calculées ont aussi un nom anglais (`IF`, `CONCAT`, `LEFT`…). L'éditeur les affiche dans la langue de l'interface, et les presets fonctionnent dans les deux. Voir [Fonctions des colonnes calculées](reference/computed-functions.md).
 - Quand le serveur de mise à jour est injoignable, Flash-Excel consulte la dernière version publiée sur GitHub et, si elle est plus récente, propose un lien vers sa page.
 - Faire glisser des fichiers sur la fenêtre indique où les déposer, et la liste se remplit tout de suite.

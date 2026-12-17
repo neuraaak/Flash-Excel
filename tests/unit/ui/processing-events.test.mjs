@@ -142,3 +142,17 @@ test('a dropped file found unreadable leaves the queue', () => {
   assert.deepEqual(instance.files.map(f => f.path), ['b.csv']);
   assert.equal(instance.fileStates.length, 1);
 });
+
+test('drops add to the list instead of replacing it', () => {
+  const instance = page();
+  instance.runState = 'idle';
+  instance.onFlashEvent('files_dropped', { files: [{ path: 'C:\\A\\one.xlsx', columns: [] }] });
+  instance.onFlashEvent('files_dropped', { files: [{ path: 'C:\\B\\two.csv', columns: [] }, { path: 'c:\\a\\ONE.xlsx', columns: [] }] });
+  assert.deepEqual(instance.files.map(f => f.path), ['C:\\A\\one.xlsx', 'C:\\B\\two.csv']);
+  assert.equal(instance.fileStates.length, 2);
+  assert.match(instance.addNote, /proc\.files_added.*1.*proc\.files_already_listed.*1/);
+  assert.equal(instance.schemaPending, 'C:\\B\\two.csv');
+  instance.onFlashEvent('file_schema', { file: { path: 'C:\\B\\two.csv', columns: ['x'] } });
+  assert.equal(instance.schemaPending, null);
+  clearTimeout(instance.addNoteTimer);
+});
