@@ -750,14 +750,15 @@
   justify-content: center;
   min-width: 0;
   padding-inline: 10px;
+  height: 38px;
 }
 
-.run-actions .btn { height: 38px; }
 .run-actions .run-side,
-.run-actions .run-stop { width: 38px; padding: 0; }
-.run-actions .run-side,
-.run-actions .run-stop { flex: 0 0 auto; }
-.run-actions .run-go { flex: 1 1 auto; }
+.run-actions .run-stop {
+  flex: 0 0 auto;
+  width: 38px;
+  padding: 0;
+}
 
 .preview-dialog {
   width: min(1000px, calc(100vw - 40px));
