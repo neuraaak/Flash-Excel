@@ -102,15 +102,13 @@ def test_docs_opens_product_documentation(opened, monkeypatch, capsys):
     from flash_excel import __version__
     from flash_excel.cli import DOCS_URL
 
-    assert f"https://neuraaak.github.io/Flash-Excel/{__version__}/" == DOCS_URL
-
     calls = []
     monkeypatch.setattr(
         "flash_excel.cli.webbrowser.open",
         lambda url, new: calls.append((url, new)) or opened,
     )
     assert main(["docs"]) == 0
-    assert calls == [(DOCS_URL, 2)]
+    assert calls == [(f"https://neuraaak.github.io/Flash-Excel/{__version__}/", 2)]
     assert DOCS_URL in capsys.readouterr().out
 
 

@@ -128,11 +128,11 @@ jobs:
       - name: Deploy unreleased docs (skip)
         if: inputs.tag_action == 'skip'
         run: |
-          uv run --frozen mike deploy --push --update-aliases unreleased
+          uv run --no-sync mike deploy --push --update-aliases unreleased
           # Retire the old snapshot only after its replacement was published.
-          VERSIONS=$(uv run --frozen mike list --json)
+          VERSIONS=$(uv run --no-sync mike list --json)
           if jq -e 'any(.[]; .version == "dev")' <<< "$VERSIONS" >/dev/null; then
-            uv run --frozen mike delete --push dev
+            uv run --no-sync mike delete --push dev
           fi
 
       # preview → build the versioned site WITHOUT pushing, to validate config.
