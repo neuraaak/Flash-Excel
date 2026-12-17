@@ -1,549 +1,120 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/faq/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/faq/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/faq/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/get-started/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/get-started/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/get-started/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/release-notes/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/release-notes/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/release-notes/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/troubleshooting/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/troubleshooting/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/troubleshooting/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/concepts/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/concepts/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/automatic-updates/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/concepts/automatic-updates/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/concepts/automatic-updates/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/error-handling/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/concepts/error-handling/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/concepts/error-handling/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/presets/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/concepts/presets/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/concepts/presets/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/steps-and-order/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/concepts/steps-and-order/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/concepts/steps-and-order/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/command-line/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/command-line/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/command-line/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/computed-functions/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/computed-functions/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/computed-functions/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/data-locations/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/data-locations/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/data-locations/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/file-formats/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/file-formats/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/file-formats/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/glossary/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/glossary/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/glossary/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/preset-file/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/preset-file/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/preset-file/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/settings/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/settings/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/settings/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/steps/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/reference/steps/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/reference/steps/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/create-a-launcher/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/create-a-launcher/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/automate/create-a-launcher/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/remove-a-scheduled-task/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/remove-a-scheduled-task/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/automate/remove-a-scheduled-task/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/run-from-the-command-line/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/run-from-the-command-line/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/automate/run-from-the-command-line/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/schedule-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/schedule-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/automate/schedule-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/files/load-source-files/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/files/load-source-files/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/files/load-source-files/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/add-a-computed-column/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/add-a-computed-column/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/presets/add-a-computed-column/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/add-steps-to-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/add-steps-to-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/presets/add-steps-to-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/create-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/create-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/presets/create-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/delete-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/delete-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/presets/delete-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/export-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/export-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/presets/export-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/filter-rows/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/filter-rows/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/presets/filter-rows/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/use-shared-preset-folders/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/use-shared-preset-folders/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/presets/use-shared-preset-folders/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/preview-a-transformation/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/preview-a-transformation/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/run/preview-a-transformation/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/run-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/run-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/run/run-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/stop-a-run/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/stop-a-run/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/run/stop-a-run/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/change-the-language/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/change-the-language/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/settings/change-the-language/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/change-the-theme/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/change-the-theme/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/settings/change-the-theme/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/set-the-csv-output-format/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/set-the-csv-output-format/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/settings/set-the-csv-output-format/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/update/update-flash-excel/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased/tasks/update/update-flash-excel/"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleasedfr/tasks/update/update-flash-excel/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleased"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/faq/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/faq/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedfaq/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/get-started/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/get-started/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedget-started/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/release-notes/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/release-notes/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedrelease-notes/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/troubleshooting/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/troubleshooting/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtroubleshooting/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedconcepts/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/automatic-updates/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/automatic-updates/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedconcepts/automatic-updates/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/error-handling/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/error-handling/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedconcepts/error-handling/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/presets/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/presets/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedconcepts/presets/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/steps-and-order/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/concepts/steps-and-order/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedconcepts/steps-and-order/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/command-line/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/command-line/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/command-line/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/computed-functions/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/computed-functions/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/computed-functions/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/data-locations/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/data-locations/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/data-locations/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/file-formats/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/file-formats/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/file-formats/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/glossary/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/glossary/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/glossary/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/preset-file/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/preset-file/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/preset-file/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/settings/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/settings/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/settings/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/steps/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/reference/steps/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedreference/steps/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/automate/create-a-launcher/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/automate/create-a-launcher/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/automate/create-a-launcher/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/automate/remove-a-scheduled-task/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/automate/remove-a-scheduled-task/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/automate/remove-a-scheduled-task/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/automate/run-from-the-command-line/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/automate/run-from-the-command-line/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/automate/run-from-the-command-line/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/automate/schedule-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/automate/schedule-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/automate/schedule-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/files/load-source-files/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/files/load-source-files/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/files/load-source-files/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/add-a-computed-column/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/add-a-computed-column/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/presets/add-a-computed-column/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/add-steps-to-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/add-steps-to-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/presets/add-steps-to-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/create-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/create-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/presets/create-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/delete-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/delete-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/presets/delete-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/export-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/export-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/presets/export-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/filter-rows/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/filter-rows/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/presets/filter-rows/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/use-shared-preset-folders/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/presets/use-shared-preset-folders/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/presets/use-shared-preset-folders/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/run/preview-a-transformation/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/run/preview-a-transformation/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/run/preview-a-transformation/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/run/run-a-preset/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/run/run-a-preset/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/run/run-a-preset/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/run/stop-a-run/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/run/stop-a-run/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/run/stop-a-run/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/settings/change-the-language/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/settings/change-the-language/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/settings/change-the-language/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/settings/change-the-theme/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/settings/change-the-theme/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/settings/change-the-theme/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/settings/set-the-csv-output-format/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/settings/set-the-csv-output-format/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/settings/set-the-csv-output-format/"/>
-    </url>
-    <url>
-        <loc>https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/update/update-flash-excel/</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://neuraaak.github.io/Flash-Excel/unreleased/fr/tasks/update/update-flash-excel/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://neuraaak.github.io/Flash-Excel/unreleasedtasks/update/update-flash-excel/"/>
-    </url>
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/automatic-updates/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/error-handling/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/presets/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/concepts/steps-and-order/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/faq/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/get-started/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/command-line/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/computed-functions/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/data-locations/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/file-formats/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/glossary/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/preset-file/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/settings/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/reference/steps/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/release-notes/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/create-a-launcher/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/remove-a-scheduled-task/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/run-from-the-command-line/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/automate/schedule-a-preset/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/files/load-source-files/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/add-a-computed-column/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/add-steps-to-a-preset/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/create-a-preset/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/delete-a-preset/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/export-a-preset/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/filter-rows/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/presets/use-shared-preset-folders/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/preview-a-transformation/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/run-a-preset/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/run/stop-a-run/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/change-the-language/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/change-the-theme/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/settings/set-the-csv-output-format/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/tasks/update/update-flash-excel/</loc>
+  </url>
+  <url>
+    <loc>https://neuraaak.github.io/Flash-Excel/unreleased/troubleshooting/</loc>
+  </url>
 </urlset>
