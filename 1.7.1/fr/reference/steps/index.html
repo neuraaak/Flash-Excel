@@ -1,0 +1,3668 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Windows desktop app that transforms Excel and CSV files with reusable presets">
+      
+      
+        <meta name="author" content="Neuraaak">
+      
+      
+        <link rel="canonical" href="https://neuraaak.github.io/Flash-Excel/fr/1.7.1/reference/steps/">
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../computed-functions/">
+      
+      
+        
+        
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.ico">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>Étapes - Flash-Excel</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Aller au contenu
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="Flash-Excel" class="md-header__button md-logo" aria-label="Flash-Excel" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="Flash-Excel">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Flash-Excel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Étapes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+  
+    
+    
+  
+  
+  
+  
+  <div class="md-header__option md-i18n" data-md-i18n data-md-i18n-base="../../" data-md-i18n-manifest="../../zensical-i18n.json">
+    <div class="md-select">
+      <button class="md-header__button md-i18n__button" aria-label="Sélectionner la langue (fr)">
+        <span class="md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+        </span>
+        <span class="md-i18n__code" lang="fr">fr</span>
+        <span class="md-i18n__chevron md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
+      <div class="md-select__inner md-i18n__inner">
+        <ul class="md-select__list md-i18n__list">
+          
+            
+            
+              
+            
+            <li class="md-select__item">
+              
+                
+              
+              <a href="..&#x2f;..&#x2f;..&#x2f;reference&#x2f;steps&#x2f;" hreflang="en" lang="en" class="md-select__link md-i18n__link" target="_self" data-md-i18n-locale="en" data-md-i18n-root="..&#x2f;" >
+                <span class="md-i18n__name">English</span>
+                <span class="md-i18n__locale">en</span>
+                <span class="md-i18n__check md-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </a>
+            </li>
+          
+            
+            
+              
+            
+            <li class="md-select__item">
+              
+                
+              
+              <a href=".&#x2f;.&#x2f;" hreflang="fr" lang="fr" class="md-select__link md-i18n__link" target="_self" data-md-i18n-locale="fr" data-md-i18n-root=".&#x2f;" aria-current="true">
+                <span class="md-i18n__name">Français</span>
+                <span class="md-i18n__locale">fr</span>
+                <span class="md-i18n__check md-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </a>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+    <style>
+  .md-i18n .md-i18n__button:not([hidden]) {
+    display: inline-flex;
+    gap: .3rem;
+    align-items: center;
+    padding-inline: .5rem .4rem;
+    border-radius: 1rem;
+    transition: background-color .25s, opacity .25s;
+  }
+  .md-i18n__button:hover,
+  .md-i18n .md-select:focus-within .md-i18n__button {
+    background-color: color-mix(in srgb, currentcolor 8%, transparent);
+  }
+  .md-i18n__code {
+    font-size: .6rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .md-i18n .md-i18n__chevron svg {
+    width: .7rem;
+    height: .7rem;
+    opacity: .7;
+    transition: transform .25s cubic-bezier(.1, .7, .1, 1);
+  }
+  .md-i18n .md-select:hover .md-i18n__chevron svg,
+  .md-i18n .md-select:focus-within .md-i18n__chevron svg {
+    transform: rotate(180deg);
+  }
+  .md-i18n__inner {
+    min-width: 11rem;
+  }
+  .md-i18n__list {
+    padding: .3rem;
+  }
+  .md-i18n .md-i18n__link {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    padding: .2rem .5rem;
+    border-radius: .3rem;
+    line-height: 1.6rem;
+  }
+  .md-i18n .md-i18n__link:is(:hover, :focus) {
+    background-color: var(--md-default-fg-color--lightest);
+  }
+  .md-i18n__name {
+    flex-grow: 1;
+    font-size: .7rem;
+    white-space: nowrap;
+  }
+  .md-i18n__locale {
+    font-size: .55rem;
+    font-weight: 700;
+    color: var(--md-default-fg-color--light);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .md-i18n .md-i18n__check svg {
+    width: .8rem;
+    height: .8rem;
+    color: var(--md-accent-fg-color);
+    visibility: hidden;
+  }
+  .md-i18n__link[aria-current] .md-i18n__name {
+    font-weight: 700;
+  }
+  .md-i18n__link[aria-current] .md-i18n__check svg {
+    visibility: visible;
+  }
+  .md-i18n__link[data-md-i18n-missing] .md-i18n__name {
+    color: var(--md-default-fg-color--light);
+  }
+  .md-typeset .md-i18n-notice {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+    padding: .6rem .8rem;
+    margin: 0 0 1.5em;
+    font-size: .7rem;
+    color: var(--md-default-fg-color--light);
+    background-color: color-mix(in srgb, var(--md-accent-fg-color) 6%, transparent);
+    border: .05rem solid color-mix(in srgb, var(--md-accent-fg-color) 25%, transparent);
+    border-radius: .4rem;
+  }
+  .md-typeset .md-i18n-notice p {
+    margin: 0;
+  }
+  .md-i18n-notice .md-icon svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: .1rem;
+    color: var(--md-accent-fg-color);
+  }
+  @media screen and (max-width: 59.984375em) {
+    [dir=rtl] .md-i18n .md-select__inner {
+      left: 0;
+      transform: translate3d(0, .3rem, 0);
+    }
+    [dir=rtl] .md-i18n .md-select:is(:hover, :focus-within) .md-select__inner {
+      transform: translate3d(0, 0, 0);
+    }
+    [dir=rtl] .md-i18n .md-select__inner::after {
+      right: auto;
+      left: 1rem;
+    }
+  }
+  @media print {
+    .md-typeset .md-i18n-notice {
+      display: none;
+    }
+  }
+</style>
+    <script>
+  (function () {
+    var root = document.currentScript.parentElement
+    var base = new URL(root.dataset.mdI18nBase, location.href)
+    var links = root.querySelectorAll("[data-md-i18n-locale]")
+    var pages = null
+
+    /* Decode a path segment by segment, so encoded slashes and hashes are
+       compared correctly with the paths in the manifest */
+    function decode(path) {
+      return path.split("/").map(function (segment) {
+        try {
+          return decodeURIComponent(segment)
+        } catch (err) {
+          return segment
+        }
+      }).join("/")
+    }
+
+    /* Compute encoded path of current page, relative to the language root */
+    function current() {
+      var path = location.pathname
+      return path.startsWith(base.pathname)
+        ? path.slice(base.pathname.length)
+        : ""
+    }
+
+    /* Link languages to the current page, or their home pages */
+    function update() {
+      if (!pages) return
+      var path = current()
+      var page = decode(path)
+
+      /* Index pages are listed as folders or index.html, depending on the
+         use_directory_urls setting, while either form can be visited */
+      var alias = /(^|\/)$/.test(page)
+        ? page + "index.html"
+        : page.replace(/index\.html$/, "")
+      links.forEach(function (link) {
+        var locale = link.dataset.mdI18nLocale
+        var home = new URL(link.dataset.mdI18nRoot, base)
+
+        /* Leave links to other sites and other protocols untouched */
+        if (home.origin !== base.origin || !/^https?:$/.test(home.protocol))
+          return
+
+        /* Link to the current page, if the language has it */
+        var known = Object.hasOwn(pages, locale) ? pages[locale] : []
+        var exists = known.includes(page) || known.includes(alias)
+        link.href = exists
+          ? new URL(path, home).href + location.hash
+          : home.href
+        link.toggleAttribute("data-md-i18n-missing", !exists)
+      })
+    }
+
+    /* Load manifest, and update links on interaction */
+    fetch(root.dataset.mdI18nManifest)
+      .then(function (res) { return res.ok ? res.json() : {} })
+      .then(function (data) {
+        pages = data.pages && typeof data.pages === "object" ? data.pages : null
+        update()
+      })
+      .catch(function () {})
+    root.addEventListener("pointerenter", update)
+    root.addEventListener("focusin", update)
+
+    /* Update links on instant navigation, once the theme is loaded */
+    function observe() {
+      if (window.document$)
+        window.document$.subscribe(update)
+    }
+    if (document.readyState === "loading")
+      document.addEventListener("DOMContentLoaded", observe)
+    else
+      observe()
+
+    /* Close selector on escape */
+    root.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && root.contains(document.activeElement))
+        document.activeElement.blur()
+    })
+  })()
+</script>
+  </div>
+
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Recherche</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Recherche">
+  <button type="button" class="md-search__button">
+    Recherche
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/neuraaak/Flash-Excel" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    neuraaak/Flash-Excel
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../get-started/" class="md-tabs__link">
+        
+  
+  Prise en main
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tasks/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Référence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  Dépannage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../release-notes/" class="md-tabs__link">
+        
+  
+  Notes de version
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Flash-Excel" class="md-nav__button md-logo" aria-label="Flash-Excel" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="Flash-Excel">
+
+    </a>
+    Flash-Excel
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/neuraaak/Flash-Excel" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    neuraaak/Flash-Excel
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Accueil
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prise en main
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tasks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fichiers
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Fichiers
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/files/load-source-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Charger des fichiers sources
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Préréglages
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Préréglages
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/presets/create-a-preset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Créer un préréglage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/presets/add-steps-to-a-preset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ajouter des étapes à un préréglage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/presets/add-a-computed-column/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ajouter une colonne calculée
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/presets/filter-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Filtrer des lignes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/presets/export-a-preset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporter un préréglage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/presets/delete-a-preset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supprimer un préréglage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/presets/use-shared-preset-folders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Utiliser des dossiers de préréglages partagés
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exécution
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Exécution
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/run/preview-a-transformation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prévisualiser une transformation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/run/run-a-preset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lancer un préréglage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/run/stop-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Arrêter une exécution
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automatisation
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Automatisation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/automate/schedule-a-preset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Planifier un préréglage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/automate/remove-a-scheduled-task/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Désactiver ou supprimer une tâche planifiée
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/automate/create-a-launcher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Créer un lanceur
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/automate/run-from-the-command-line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lancer en ligne de commande
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Paramètres
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Paramètres
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/settings/change-the-theme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changer le thème
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/settings/change-the-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changer la langue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/settings/set-the-csv-output-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Régler le format de sortie CSV
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mise à jour
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Mise à jour
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/update/update-flash-excel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mettre à jour Flash-Excel
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Concepts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/presets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Préréglages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/steps-and-order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Étapes et ordre
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/error-handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestion des erreurs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/automatic-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mises à jour automatiques
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Référence
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Référence
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Étapes
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Étapes
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Résumé
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rename-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Renommer les colonnes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sélectionner les colonnes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drop-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Supprimer des colonnes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cast-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convertir les types
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replace-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remplacer les valeurs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clean-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Nettoyer le texte
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fill-empty-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remplir les cellules vides
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-computed-column" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ajouter une colonne calculée
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filter-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filtrer les lignes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deduplicate-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dédupliquer les lignes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sort-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trier les lignes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reorder-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Réordonner les colonnes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computed-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fonctions des colonnes calculées
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preset-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fichier de préréglage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command-line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ligne de commande
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Paramètres
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Formats de fichier
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-locations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Emplacements des données
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Glossaire
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dépannage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FAQ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notes de version
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Résumé
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rename-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Renommer les colonnes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sélectionner les colonnes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drop-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Supprimer des colonnes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cast-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convertir les types
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replace-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remplacer les valeurs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clean-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Nettoyer le texte
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fill-empty-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remplir les cellules vides
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-computed-column" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ajouter une colonne calculée
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filter-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filtrer les lignes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deduplicate-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dédupliquer les lignes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sort-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trier les lignes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reorder-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Réordonner les colonnes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Accueil
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Référence
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+  
+  
+
+
+<h1 id="etapes">Étapes<a class="headerlink" href="#etapes" title="Anchor link to this section">&para;</a></h1>
+<p>Flash-Excel propose 12 types d'étapes. Chaque section ci-dessous donne le nom de l'étape dans l'application, son <strong>nom d'action</strong> dans un fichier de préréglage, ses options et son comportement. Pour l'enchaînement des étapes, consultez <a href="../../concepts/steps-and-order/">Étapes et ordre</a>. Pour la syntaxe du fichier, consultez <a href="../../reference/preset-file/">Fichier de préréglage</a>.</p>
+<p>Les noms de colonnes sont partout sensibles à la casse. Une étape qui nomme une colonne absente à ce stade de la chaîne échoue, et le fichier est traité selon le choix <strong>En cas d'erreur</strong> (consultez <a href="../../concepts/error-handling/">Gestion des erreurs</a>).</p>
+<p>Les noms d'actions et d'options d'un fichier de préréglage sont en anglais, quelle que soit la langue de l'interface. Les messages d'erreur du moteur de transformation sont eux aussi en anglais.</p>
+<h2 id="summary">Résumé<a class="headerlink" href="#summary" title="Anchor link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Étape (dans l'application)</th>
+<th style="text-align: left;">Nom d'action</th>
+<th style="text-align: left;">Options principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Renommer les colonnes</strong></td>
+<td style="text-align: left;"><code>rename_columns</code></td>
+<td style="text-align: left;"><code>mapping</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sélectionner les colonnes</strong></td>
+<td style="text-align: left;"><code>select_columns</code></td>
+<td style="text-align: left;"><code>columns</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Supprimer des colonnes</strong></td>
+<td style="text-align: left;"><code>drop_columns</code></td>
+<td style="text-align: left;"><code>columns</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Convertir les types</strong></td>
+<td style="text-align: left;"><code>cast_types</code></td>
+<td style="text-align: left;"><code>casts</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Remplacer les valeurs</strong></td>
+<td style="text-align: left;"><code>replace_values</code></td>
+<td style="text-align: left;"><code>column</code>, <code>mapping</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nettoyer le texte</strong></td>
+<td style="text-align: left;"><code>clean_text</code></td>
+<td style="text-align: left;"><code>columns</code>, <code>ops</code>, <code>case</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Remplir les cellules vides</strong></td>
+<td style="text-align: left;"><code>fill_nulls</code></td>
+<td style="text-align: left;"><code>columns</code>, <code>strategy</code>, <code>value</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ajouter une colonne calculée</strong></td>
+<td style="text-align: left;"><code>add_computed_column</code></td>
+<td style="text-align: left;"><code>target</code>, <code>expression</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Filtrer les lignes</strong></td>
+<td style="text-align: left;"><code>filter_rows</code></td>
+<td style="text-align: left;"><code>combine</code>, <code>conditions</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dédupliquer les lignes</strong></td>
+<td style="text-align: left;"><code>deduplicate_rows</code></td>
+<td style="text-align: left;"><code>subset</code>, <code>keep</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Trier les lignes</strong></td>
+<td style="text-align: left;"><code>sort_rows</code></td>
+<td style="text-align: left;"><code>by</code>, <code>descending</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Réordonner les colonnes</strong></td>
+<td style="text-align: left;"><code>reorder_columns</code></td>
+<td style="text-align: left;"><code>columns</code></td>
+</tr>
+</tbody>
+</table>
+<p>Dans les tableaux ci-dessous, <em>liste</em> désigne un tableau TOML comme <code>["a", "b"]</code>, et <em>table</em> une table TOML de paires <code>clé = valeur</code> comme <code>{ "ancien" = "nouveau" }</code>.</p>
+<h2 id="rename-columns">Renommer les colonnes<a class="headerlink" href="#rename-columns" title="Anchor link to this section">&para;</a></h2>
+<p><code>rename_columns</code> — donne un nouveau nom à une ou plusieurs colonnes. Dans l'application : <strong>Mapping des colonnes</strong>, une règle par colonne avec <strong>Colonne source</strong> et <strong>Nouveau nom</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>mapping</code></td>
+<td style="text-align: left;">table (texte → texte)</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une paire <code>"nom actuel" = "nouveau nom"</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque nom actuel doit exister. Les étapes suivantes voient les nouveaux noms.</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rename_columns"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Nom"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Prénom"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"prenom"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="select-columns">Sélectionner les colonnes<a class="headerlink" href="#select-columns" title="Anchor link to this section">&para;</a></h2>
+<p><code>select_columns</code> — garde uniquement les colonnes listées, dans l'ordre de la liste, et retire toutes les autres. Dans l'application : <strong>Colonnes à conserver</strong> ; les colonnes désactivées sont exclues du fichier de sortie.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>columns</code></td>
+<td style="text-align: left;">liste de texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une colonne existante</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"select_columns"</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"id"</span><span class="p">,</span><span class="w"> </span><span class="s2">"nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"montant"</span><span class="p">]</span>
+</span></code></pre></div>
+<h2 id="drop-columns">Supprimer des colonnes<a class="headerlink" href="#drop-columns" title="Anchor link to this section">&para;</a></h2>
+<p><code>drop_columns</code> — retire les colonnes listées et garde toutes les autres. Dans l'application : <strong>Colonnes à supprimer</strong>. À préférer à <strong>Sélectionner les colonnes</strong> quand seules quelques colonnes sont à écarter.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>columns</code></td>
+<td style="text-align: left;">liste de texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une colonne existante</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"drop_columns"</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ID interne"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tmp"</span><span class="p">]</span>
+</span></code></pre></div>
+<h2 id="cast-types">Convertir les types<a class="headerlink" href="#cast-types" title="Anchor link to this section">&para;</a></h2>
+<p><code>cast_types</code> — convertit des colonnes vers un autre type de données. Dans l'application : <strong>Conversion de types</strong>, une règle par colonne avec <strong>Colonne</strong> et <strong>Type</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>casts</code></td>
+<td style="text-align: left;">table (colonne → type)</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une paire ; le type est l'une des valeurs ci-dessous</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Valeur de type</th>
+<th style="text-align: left;">Nom dans l'application</th>
+<th style="text-align: left;">Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>string</code></td>
+<td style="text-align: left;"><strong>Texte</strong></td>
+<td style="text-align: left;">Toute valeur peut devenir du texte.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><strong>Nombre entier</strong></td>
+<td style="text-align: left;">Le texte doit être un nombre entier (<code>12</code>, pas <code>1.5</code> ni <code>12 kg</code>). Les nombres décimaux sont tronqués.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><strong>Nombre décimal</strong></td>
+<td style="text-align: left;">Le texte doit utiliser un point comme séparateur décimal (<code>1.5</code>, pas <code>1,5</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><strong>Booléen (Vrai/Faux)</strong></td>
+<td style="text-align: left;">Fonctionne à partir de nombres (<code>0</code> vaut faux, les autres valeurs vrai). Le texte ne peut pas être converti en booléen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date</code></td>
+<td style="text-align: left;"><strong>Date</strong></td>
+<td style="text-align: left;">Le texte doit être de la forme <code>AAAA-MM-JJ</code>, par exemple <code>2024-03-05</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>datetime</code></td>
+<td style="text-align: left;"><strong>Date et heure</strong></td>
+<td style="text-align: left;">Le texte doit être de la forme <code>AAAA-MM-JJTHH:MM:SS</code>, par exemple <code>2024-03-05T10:00:00</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Une seule valeur non convertible fait échouer l'étape, avec un message du type <code>conversion from str to i64 failed in column 'amount' for 1 out of 1 values: ["abc"]</code>. Nettoyez ou remplacez ces valeurs dans des étapes précédentes.</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cast_types"</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">casts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">salaire</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"float"</span><span class="p">,</span><span class="w"> </span><span class="n">date_embauche</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"date"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="replace-values">Remplacer les valeurs<a class="headerlink" href="#replace-values" title="Anchor link to this section">&para;</a></h2>
+<p><code>replace_values</code> — remplace des valeurs de cellules exactes dans une colonne. Les valeurs non listées restent inchangées. Dans l'application : <strong>Remplacements</strong>, une règle par valeur avec <strong>Colonne</strong>, <strong>Rechercher</strong> et <strong>Remplacer par</strong> ; les règles portant sur la même colonne sont regroupées en une étape par colonne.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>column</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Une colonne existante</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mapping</code></td>
+<td style="text-align: left;">table (valeur → valeur)</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une paire <code>"recherché" = remplacement</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>La correspondance porte sur la <strong>cellule entière</strong> et respecte la casse : <code>"OUI"</code> ne correspond ni à <code>"oui"</code> ni à <code>"OUI merci"</code>.</li>
+<li>Les remplacements peuvent être du texte, des nombres ou <code>true</code> / <code>false</code>. Le remplacement doit convenir au type de la colonne : remplacer un nombre par du texte dans une colonne numérique échoue. Convertissez d'abord la colonne en <strong>Texte</strong>.</li>
+<li>Un remplacement ne peut pas être vide (null) : un fichier de préréglage ne sait pas le stocker, et l'enregistrement d'un tel préréglage échoue avec <em>holds a value that cannot be saved to TOML</em>.</li>
+</ul>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"replace_values"</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"statut"</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"A"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Actif"</span><span class="p">,</span><span class="w"> </span><span class="s2">"I"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Inactif"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="clean-text">Nettoyer le texte<a class="headerlink" href="#clean-text" title="Anchor link to this section">&para;</a></h2>
+<p><code>clean_text</code> — met en ordre le texte d'une ou plusieurs colonnes. Dans l'application : <strong>Ajouter une action de nettoyage</strong>, puis choisissez <strong>Colonnes cibles</strong>, <strong>Opérations</strong> et <strong>Casse</strong>. Chaque action de nettoyage est enregistrée comme une étape à part.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>columns</code></td>
+<td style="text-align: left;">liste de texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une colonne <strong>texte</strong> existante</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ops</code></td>
+<td style="text-align: left;">liste de texte</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: left;">Parmi <code>trim</code>, <code>collapse</code>, <code>accents</code>, <code>special</code></td>
+<td style="text-align: left;"><code>[]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>case</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: left;"><code>none</code>, <code>lower</code>, <code>upper</code>, <code>title</code></td>
+<td style="text-align: left;"><code>none</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Valeur</th>
+<th style="text-align: left;">Nom dans l'application</th>
+<th style="text-align: left;">Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>trim</code></td>
+<td style="text-align: left;"><strong>Supprimer les espaces</strong></td>
+<td style="text-align: left;">Retire les espaces en début et en fin.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>collapse</code></td>
+<td style="text-align: left;"><strong>Réduire les espaces multiples</strong></td>
+<td style="text-align: left;">Remplace chaque suite d'espaces, de tabulations ou de sauts de ligne par une seule espace.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>accents</code></td>
+<td style="text-align: left;"><strong>Supprimer les accents</strong></td>
+<td style="text-align: left;"><code>é</code> devient <code>e</code>, <code>ç</code> devient <code>c</code>. Les caractères sans équivalent en lettre simple sont retirés.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>special</code></td>
+<td style="text-align: left;"><strong>Supprimer les caractères spéciaux</strong></td>
+<td style="text-align: left;">Ne garde que les lettres, chiffres, tirets bas et espaces ; retire la ponctuation et les symboles.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lower</code></td>
+<td style="text-align: left;"><strong>minuscules</strong></td>
+<td style="text-align: left;">Tout en minuscules.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>upper</code></td>
+<td style="text-align: left;"><strong>MAJUSCULES</strong></td>
+<td style="text-align: left;">Tout en majuscules.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;"><strong>Titre</strong></td>
+<td style="text-align: left;">Première lettre de chaque mot en majuscule.</td>
+</tr>
+</tbody>
+</table>
+<p>Les opérations s'appliquent toujours dans cet ordre, quel que soit l'ordre de la liste : trim, collapse, accents, special, puis la casse. Supprimer les caractères spéciaux peut donc laisser des doubles espaces. Les colonnes doivent contenir du texte : convertissez d'abord une colonne numérique en <strong>Texte</strong>, sinon l'étape échoue avec <code>expected String</code>.</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"clean_text"</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"prenom"</span><span class="p">]</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">ops</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"trim"</span><span class="p">,</span><span class="w"> </span><span class="s2">"collapse"</span><span class="p">]</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">case</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"title"</span>
+</span></code></pre></div>
+<h2 id="fill-empty-cells">Remplir les cellules vides<a class="headerlink" href="#fill-empty-cells" title="Anchor link to this section">&para;</a></h2>
+<p><code>fill_nulls</code> — remplit les cellules vides d'une ou plusieurs colonnes. Dans l'application : <strong>Colonnes à traiter</strong>, puis <strong>Remplir les cellules vides avec</strong> et, pour une valeur, <strong>Valeur de remplacement</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>columns</code></td>
+<td style="text-align: left;">liste de texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une colonne existante</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>strategy</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: left;"><code>value</code>, <code>forward</code>, <code>backward</code></td>
+<td style="text-align: left;"><code>value</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>value</code></td>
+<td style="text-align: left;">texte, nombre ou <code>true</code>/<code>false</code></td>
+<td style="text-align: center;">Quand <code>strategy = "value"</code></td>
+<td style="text-align: left;">N'importe quelle valeur</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Stratégie</th>
+<th style="text-align: left;">Nom dans l'application</th>
+<th style="text-align: left;">Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>value</code></td>
+<td style="text-align: left;"><strong>Une valeur</strong></td>
+<td style="text-align: left;">Met <code>value</code> dans chaque cellule vide.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>forward</code></td>
+<td style="text-align: left;"><strong>Valeur au-dessus</strong></td>
+<td style="text-align: left;">Recopie la plus proche valeur non vide au-dessus de la cellule.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>backward</code></td>
+<td style="text-align: left;"><strong>Valeur en dessous</strong></td>
+<td style="text-align: left;">Recopie la plus proche valeur non vide en dessous de la cellule.</td>
+</tr>
+</tbody>
+</table>
+<p>Une cellule est vide quand elle ne contient aucune valeur. Une cellule qui contient des espaces ou un texte vide n'est pas vide. Avec <code>forward</code>, les cellules vides tout en haut restent vides ; avec <code>backward</code>, celles tout en bas.</p>
+<p>La valeur de remplacement saisie dans l'application est du texte. Remplir une colonne numérique avec elle transforme toute la colonne en texte ; dans un fichier de préréglage, écrivez un nombre sans guillemets (<code>value = 0</code>) pour garder la colonne numérique.</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"fill_nulls"</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">]</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"value"</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Inconnu"</span>
+</span></code></pre></div>
+<h2 id="add-computed-column">Ajouter une colonne calculée<a class="headerlink" href="#add-computed-column" title="Anchor link to this section">&para;</a></h2>
+<p><code>add_computed_column</code> — crée une colonne, ou écrase une colonne existante, à partir d'une formule. Dans l'application : <strong>Ajouter une colonne calculée</strong>, avec <strong>Nom de la nouvelle colonne</strong> et une expression construite à partir de <strong>Colonnes</strong>, <strong>Fonctions</strong> et <strong>Séparateurs</strong>. Chaque colonne calculée est enregistrée comme une étape à part, et les suivantes peuvent utiliser les précédentes.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>target</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Nom de la colonne à créer. Un nom existant est écrasé.</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>expression</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Une formule, consultez <a href="../computed-functions/">Fonctions des colonnes calculées</a></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"add_computed_column"</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"nom_complet"</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">expression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'CONCATENER(prenom, " ", MAJUSCULE(nom))'</span>
+</span></code></pre></div>
+<h2 id="filter-rows">Filtrer les lignes<a class="headerlink" href="#filter-rows" title="Anchor link to this section">&para;</a></h2>
+<p><code>filter_rows</code> — garde uniquement les lignes qui remplissent des conditions et retire les autres. Dans l'application : <strong>Conserver les lignes correspondant à</strong> <strong>Toutes les conditions</strong> ou <strong>N'importe quelle condition</strong>, puis une règle par condition avec <strong>Colonne</strong>, <strong>Opérateur</strong> et <strong>Valeur</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>combine</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: left;"><code>AND</code> (toutes les conditions), <code>OR</code> (n'importe laquelle)</td>
+<td style="text-align: left;"><code>AND</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>conditions</code></td>
+<td style="text-align: left;">liste de conditions</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une condition</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque condition a trois options :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>column</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Une colonne existante</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>operator</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Consultez le tableau des opérateurs ci-dessous</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>value</code></td>
+<td style="text-align: left;">texte, nombre ou <code>true</code>/<code>false</code></td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">La valeur de comparaison</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Opérateur</th>
+<th style="text-align: left;">Dans l'application</th>
+<th style="text-align: left;">Garde les lignes dont la cellule…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>eq</code></td>
+<td style="text-align: left;"><strong>=</strong></td>
+<td style="text-align: left;">est égale à la valeur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>neq</code></td>
+<td style="text-align: left;"><strong>≠</strong></td>
+<td style="text-align: left;">diffère de la valeur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gt</code></td>
+<td style="text-align: left;"><strong>&gt;</strong></td>
+<td style="text-align: left;">est supérieure à la valeur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gte</code></td>
+<td style="text-align: left;"><strong>≥</strong></td>
+<td style="text-align: left;">est supérieure ou égale à la valeur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lt</code></td>
+<td style="text-align: left;"><strong>&lt;</strong></td>
+<td style="text-align: left;">est inférieure à la valeur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lte</code></td>
+<td style="text-align: left;"><strong>≤</strong></td>
+<td style="text-align: left;">est inférieure ou égale à la valeur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contains</code></td>
+<td style="text-align: left;"><strong>contient</strong></td>
+<td style="text-align: left;">contient la valeur comme texte simple</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>startswith</code></td>
+<td style="text-align: left;"><strong>commence par</strong></td>
+<td style="text-align: left;">commence par la valeur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>endswith</code></td>
+<td style="text-align: left;"><strong>se termine par</strong></td>
+<td style="text-align: left;">se termine par la valeur</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Les comparaisons de texte respectent la casse. <strong>contient</strong>, <strong>commence par</strong> et <strong>se termine par</strong> traitent la valeur comme du texte simple (<code>C++</code> ne correspond qu'à <code>C++</code>) et fonctionnent sur n'importe quelle colonne en la lisant comme du texte.</li>
+<li>Sur une colonne numérique, une valeur saisie comme texte est convertie en nombre. Une valeur qui n'est pas un nombre fait échouer l'étape avec <em>'…' is not a number, but the column holds numbers (…). Enter a numeric value.</em></li>
+<li>Sur une colonne vrai/faux, les valeurs <code>true</code>, <code>1</code> et <code>yes</code> (quelle que soit la casse) valent vrai ; tout autre texte vaut faux.</li>
+<li>Les cellules vides ne remplissent jamais une condition : les lignes ayant une cellule vide dans une colonne filtrée sont donc retirées.</li>
+</ul>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filter_rows"</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">combine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AND"</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">[[steps.conditions]]</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"statut"</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">operator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"eq"</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Actif"</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="k">[[steps.conditions]]</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"salaire"</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="n">operator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"gte"</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30000</span>
+</span></code></pre></div>
+<h2 id="deduplicate-rows">Dédupliquer les lignes<a class="headerlink" href="#deduplicate-rows" title="Anchor link to this section">&para;</a></h2>
+<p><code>deduplicate_rows</code> — retire les lignes en double. Deux lignes sont des doublons quand toutes les colonnes clés correspondent. Dans l'application : <strong>Clés de déduplication</strong> et <strong>En cas de doublon, conserver</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>subset</code></td>
+<td style="text-align: left;">liste de texte</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: left;">Des colonnes existantes</td>
+<td style="text-align: left;"><code>[]</code> (comparer toutes les colonnes)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>keep</code></td>
+<td style="text-align: left;">texte</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: left;"><code>first</code>, <code>last</code>, <code>none</code></td>
+<td style="text-align: left;"><code>first</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Valeur</th>
+<th style="text-align: left;">Dans l'application</th>
+<th style="text-align: left;">Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>first</code></td>
+<td style="text-align: left;"><strong>La première ligne</strong></td>
+<td style="text-align: left;">Garde la première ligne de chaque groupe de doublons.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>last</code></td>
+<td style="text-align: left;"><strong>La dernière ligne</strong></td>
+<td style="text-align: left;">Garde la dernière ligne de chaque groupe de doublons.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>none</code></td>
+<td style="text-align: left;"><em>(fichier uniquement)</em></td>
+<td style="text-align: left;">Retire toutes les lignes qui ont un doublon, sans en garder aucune.</td>
+</tr>
+</tbody>
+</table>
+<p>L'ordre des lignes restantes n'est pas garanti. Ajoutez une étape <strong>Trier les lignes</strong> si l'ordre compte.</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"deduplicate_rows"</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">subset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">keep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"first"</span>
+</span></code></pre></div>
+<h2 id="sort-rows">Trier les lignes<a class="headerlink" href="#sort-rows" title="Anchor link to this section">&para;</a></h2>
+<p><code>sort_rows</code> — ordonne les lignes par une ou plusieurs colonnes. Dans l'application : <strong>Clés de tri</strong>, une règle par colonne avec <strong>Colonne</strong> et <strong>Direction</strong> (<strong>Croissant</strong> ou <strong>Décroissant</strong>). Les clés s'appliquent de haut en bas : la première est le tri principal.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>by</code></td>
+<td style="text-align: left;">liste de texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une colonne existante</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>descending</code></td>
+<td style="text-align: left;"><code>true</code>/<code>false</code>, ou une liste de ceux-ci</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: left;">Une valeur pour toutes les clés, ou une par clé dans l'ordre de <code>by</code></td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p>Quand <code>descending</code> est une liste, elle doit avoir exactement autant d'entrées que <code>by</code>, sinon le préréglage est refusé avec <em>sort_rows descending list length must match 'by' length</em>.</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sort_rows"</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"salaire"</span><span class="p">]</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">descending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">]</span>
+</span></code></pre></div>
+<h2 id="reorder-columns">Réordonner les colonnes<a class="headerlink" href="#reorder-columns" title="Anchor link to this section">&para;</a></h2>
+<p><code>reorder_columns</code> — place les colonnes listées en premier, dans l'ordre de la liste. Dans l'application : <strong>Ordre des colonnes</strong>, où vous faites glisser les colonnes à leur place.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Obligatoire</th>
+<th style="text-align: left;">Valeurs autorisées</th>
+<th style="text-align: left;">Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>columns</code></td>
+<td style="text-align: left;">liste de texte</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: left;">Au moins une colonne existante</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Les colonnes absentes de la liste sont conservées et placées après les colonnes listées, dans leur ordre actuel.</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"reorder_columns"</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"nom_complet"</span><span class="p">]</span>
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Référence">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Référence
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../computed-functions/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Fonctions des colonnes calculées">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Fonctions des colonnes calculées
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Neuraaak - <a href="https://github.com/neuraaak/Flash-Excel/blob/main/LICENSE">MIT License</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/neuraaak/Flash-Excel" target="_blank" rel="noopener" title="GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+    
+  </body>
+</html>
