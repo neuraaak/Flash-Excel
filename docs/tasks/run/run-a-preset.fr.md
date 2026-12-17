@@ -27,9 +27,9 @@ Appliquez un préréglage à un ou plusieurs fichiers sources et écrivez les fi
 
 ## ✅ Résultat
 
-Les fichiers sont traités l'un après l'autre. Chaque ligne affiche sa progression et son statut : **En attente**, **En cours**, **Terminé**, **Erreur** ou **Ignoré**. En bas du panneau, **Progression** couvre tout le lot, avec les compteurs **Lignes sorties**, **Erreurs**, **Avertissements** et **Durée**.
+Les fichiers sont traités l'un après l'autre. Chaque ligne affiche sa progression et son statut : **En attente**, **En cours**, **Terminé**, **Erreur** ou **Ignoré**. En bas du panneau, **Progression** couvre tout le lot, avec les compteurs **Fichiers traités**, **Lignes sorties**, **Erreurs**, **Avertissements** et **Durée**. Le pied de page affiche l'état du traitement : **Traitement…** avec le temps écoulé, puis **Terminé**, **Terminé avec des erreurs** ou **Arrêté**.
 
-La **Console** journalise chaque étape avec ses nombres de lignes, puis une ligne du type `Terminé en 0.42s → <chemin de sortie>` pour chaque fichier écrit. Utilisez les filtres **All**, **Info**, **Step**, **Warn** et **Err** pour restreindre le journal.
+La **Console** journalise chaque étape avec ses nombres de lignes, puis une ligne du type `Terminé en 0.42s → <chemin de sortie>` pour chaque fichier écrit. Utilisez les filtres **All**, **Info**, **Step**, **Warn** et **Err** pour restreindre le journal, et **Copier le journal** pour copier les lignes affichées.
 
 Avec les réglages par défaut, `C:\Data\ventes.xlsx` donne `Documents\flash-excel\output\ventes_clean.xlsx`.
 

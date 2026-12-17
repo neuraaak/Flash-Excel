@@ -27,9 +27,9 @@ Apply a preset to one or several source files and write the transformed files. Y
 
 ## ✅ Result
 
-The files are processed one after the other. Each row shows its progress and its status: **Pending**, **Running**, **Done**, **Error** or **Skipped**. At the bottom of the panel, **Progress** covers the whole batch, with the counters **Rows out**, **Errors**, **Warnings** and **Elapsed**.
+The files are processed one after the other. Each row shows its progress and its status: **Pending**, **Running**, **Done**, **Error** or **Skipped**. At the bottom of the panel, **Progress** covers the whole batch, with the counters **Files done**, **Rows out**, **Errors**, **Warnings** and **Elapsed**. The footer shows the run status: **Processing…** with the time elapsed, then **Done**, **Finished with errors** or **Stopped**.
 
-The **Console** logs each step with its row counts, then a line such as `Done in 0.42s → <output path>` for each written file. Use the **All**, **Info**, **Step**, **Warn** and **Err** filters to narrow the log.
+The **Console** logs each step with its row counts, then a line such as `Done in 0.42s → <output path>` for each written file. Use the **All**, **Info**, **Step**, **Warn** and **Err** filters to narrow the log, and **Copy log** to copy the lines shown.
 
 With the default settings, `C:\Data\sales.xlsx` gives `Documents\flash-excel\output\sales_clean.xlsx`.
 

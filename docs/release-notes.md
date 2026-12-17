@@ -2,6 +2,15 @@
 
 What changed for you in each version of Flash-Excel, newest first. Installers for every version are on the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases). To install the latest one, see [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
+## Unreleased
+
+### New
+
+- On the **Processing** page, each file of the list has a button to remove it without clearing the others.
+- The **Console** colours messages by level, highlights output paths and names, and has a **Copy log** button.
+- The footer shows the run status: **Idle**, **Processing…** with the time elapsed, **Done**, **Finished with errors** or **Stopped**.
+- The run panel counts **Files done** for the batch.
+
 ## 1.6.1 — 2026-12-16
 
 ### New

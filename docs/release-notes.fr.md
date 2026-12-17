@@ -2,9 +2,18 @@
 
 Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récente à la plus ancienne. Les installateurs de chaque version sont sur la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases). Pour installer la dernière, consultez [Mettre à jour Flash-Excel](tasks/update/update-flash-excel.md).
 
-## 1.6.1 — 2026-12-16 {#161-2026-12-16}
+## Non publiée {#unreleased}
 
 ### Nouveautés {#new}
+
+- Sur la page **Traitement**, chaque fichier de la liste a un bouton pour le retirer sans effacer les autres.
+- La **Console** colore les messages selon leur niveau, met en évidence les chemins de sortie et les noms, et propose un bouton **Copier le journal**.
+- Le pied de page affiche l'état du traitement : **Prêt**, **Traitement…** avec le temps écoulé, **Terminé**, **Terminé avec des erreurs** ou **Arrêté**.
+- Le panneau d'exécution compte les **Fichiers traités** du lot.
+
+## 1.6.1 — 2026-12-16 {#161-2026-12-16}
+
+### Nouveautés {#new_1}
 
 - `Flash-Excel.exe update` vérifie les mises à jour manuellement, affiche la progression du téléchargement et ouvre l'installateur natif. Ajoutez `--debug` pour diagnostiquer les erreurs de réseau, de proxy ou de certificat dans la console.
 - Quand le serveur de mise à jour est injoignable, le pied de page l'indique au lieu de ne rien afficher. Survolez le message pour voir l'erreur.
