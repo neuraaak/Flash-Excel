@@ -212,8 +212,8 @@
 
 /* ── Dropzone / File Loader ──────────────────────── */
 .dropzone {
-  height: 86px;
-  border: 1px solid var(--surface_floating);
+  height: 84px;
+  border: 1.5px dashed var(--surface_floating);
   border-radius: var(--r-lg);
   background: var(--surface_base);
   display: flex;
@@ -1144,12 +1144,13 @@
   background: var(--surface_raised);
   border: 1px solid var(--border_subtle);
   border-radius: var(--r-xl);
-  width: 440px;
+  width: 520px;
   max-width: calc(100vw - 40px);
-  max-height: calc(100vh - 40px);
+  max-height: calc(100vh - 80px);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, .45);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
   animation: modal-in .18s ease-out;
 }
 
@@ -1169,24 +1170,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px 13px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--border_subtle);
 }
 
 .settings-head-title {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: var(--fs-md);
+  gap: 8px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text_primary);
 }
 
 .settings-body {
-  padding: 18px 16px 20px;
+  padding: 6px 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
   min-height: 0;
   overflow-y: auto;
 }
@@ -1194,7 +1194,13 @@
 .settings-section {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface_overlay);
+}
+
+.settings-section:last-child {
+  border-bottom: 0;
 }
 
 .settings-section-label {
@@ -1208,24 +1214,25 @@
 .settings-field {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
 .settings-field-label {
   font-size: var(--fs-sm);
-  color: var(--text_secondary);
+  font-weight: 600;
+  color: var(--text_primary);
 }
 
 /* Explanatory line under a settings group */
 .settings-hint {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   color: var(--text_secondary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .preset-sources-empty {
   padding: 12px;
-  border: 1px dashed var(--border_subtle);
+  border: 1.5px dashed var(--border_subtle);
   border-radius: var(--r-md);
   color: var(--text_secondary);
   font-size: var(--fs-sm);
@@ -1290,10 +1297,7 @@
 }
 
 .preset-source-add {
-  justify-content: center;
-  border-style: dashed;
-  border-color: var(--border_subtle);
-  background: transparent;
+  align-self: flex-start;
 }
 
 .source-dialog,
@@ -1337,19 +1341,19 @@
 /* Grille de cartes palette */
 .palette-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .palette-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 10px 11px;
+  gap: 8px;
+  padding: 10px;
   background: var(--surface_base);
   border: 2px solid var(--border_subtle);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   cursor: pointer;
   text-align: left;
   transition: border-color .12s, background .12s;
@@ -1370,25 +1374,30 @@
 }
 
 .palette-card-swatch {
-  width: 13px;
-  height: 13px;
-  border-radius: 3px;
-  outline: 1px solid rgba(255, 255, 255, .08);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border_subtle);
 }
 
 .palette-card-name {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text_primary);
 }
 
 .palette-card-check {
   position: absolute;
-  top: 7px;
+  top: 8px;
   right: 8px;
-  color: var(--accent_brand);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent_brand);
+  color: var(--text_on_accent);
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 /* Segmented mode (reuses .seg at a reduced size) */

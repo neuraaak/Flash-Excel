@@ -118,6 +118,7 @@
         for (const key of THEME_TOKENS) {
           if (tokens[key]) root.style.setProperty(`--${key}`, tokens[key]);
         }
+        root.style.colorScheme = mode === 'light' ? 'light' : 'dark';
       } catch (e) { console.warn('[theme] init failed, using CSS defaults:', e); }
     }
 

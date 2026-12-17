@@ -3,6 +3,10 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body { height: 100%; }
+/* Native popups (select lists, scrollbars) follow the theme; index.html and
+   the settings switch it to light with the mode. */
+:root { color-scheme: dark; }
+select option { background: var(--surface_raised); color: var(--text_primary); }
 body {
   font-family: var(--font);
   font-size: var(--fs-md);
@@ -145,6 +149,15 @@ svg { display: block; }
 .btn-ghost:hover { background: var(--surface_floating); border-color: var(--surface_floating); }
 .btn-danger { background: color-mix(in srgb, var(--semantic_error) 18%, transparent); border-color: var(--semantic_error); color: var(--semantic_error); }
 .btn-icon-only { width: var(--ctl-h); padding: 0; justify-content: center; }
+/* Small bordered icon button: dialog close, source edit and remove */
+.btn-icon {
+  width: 30px; height: 30px; border-radius: var(--r-sm); flex: 0 0 auto;
+  border: 1px solid var(--border_subtle); background: var(--surface_base); color: var(--text_secondary);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.btn-icon:hover:not(:disabled) { color: var(--text_primary); border-color: var(--text_secondary); background: var(--surface_overlay); }
+.btn-icon:disabled { opacity: .4; cursor: not-allowed; }
 
 .icon-btn {
   width: var(--ctl-h); height: var(--ctl-h); border-radius: var(--r-md);
