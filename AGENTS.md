@@ -323,16 +323,16 @@ uv run poe security        # Bandit on the code, then pip-audit on the locked de
 uv run poe pre-commit      # Every pre-commit hook on the whole tree
 uv run poe lint-js         # ESLint on the web UI JS (lint-js-fix to auto-fix)
 uv run poe test-js         # Node tests of the web UI JS (tests/**/*.test.mjs)
-uv run poe docs            # Serve the user docs locally (MkDocs Material)
+uv run poe docs            # Serve the user docs locally (Zensical; --lang fr for French)
 uv run poe docs-build      # Strict docs build — what the 04-docs workflow runs on PRs
 ```
 
-The user documentation lives in `docs/` (MkDocs Material, configured by
+The user documentation lives in `docs/` (Zensical, configured by
 `mkdocs.yml`, product-style pages for end users — no API or architecture pages)
 and is deployed to GitHub Pages by `.github/workflows/04-docs.yml`, called from
 `02-tag-sync`. A behaviour change visible to users updates the matching page
 **in both languages**: each `x.md` (English, the source) has a French `x.fr.md`
-beside it, built under `/fr/` by `mkdocs-static-i18n`. The French pages quote
+beside it, built under `/fr/` by `zensical-i18n`. The French pages quote
 the UI labels of `fr.js` exactly, and keep the English heading anchors
 (`{#anchor}`) so cross-page links resolve in both languages. A missing
 translation falls back to English silently, so the build does not catch a

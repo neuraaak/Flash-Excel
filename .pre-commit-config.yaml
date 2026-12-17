@@ -105,9 +105,9 @@ repos:
       # Step 6 — strict docs build (poe docs-build)
       # Only triggered by a docs change: catches a broken page or nav entry
       # before the push instead of in the 04-docs workflow.
-      - id: mkdocs-build
-        name: "MkDocs — strict build"
+      - id: docs-build
+        name: "Zensical — strict build"
         language: system
-        entry: uv run --no-sync mkdocs build --strict
+        entry: uv run --no-sync poe docs-build
         files: ^(docs/|mkdocs\.yml$)
         pass_filenames: false

@@ -9,7 +9,7 @@ order. The number sorts them in the file tree and documents the cascade.
                    (quality covers both toolchains: ruff and ESLint)
 02-tag-sync      ← orchestrator: CI gate → tag_action (create|skip|preview)
                    └─→ 04-docs (via uses:)
-04-docs          ← PR: mkdocs build --strict │ cascade: mike deploy to gh-pages
+04-docs          ← PR: zensical-i18n build --strict │ cascade: mike deploy to gh-pages
 ```
 
 Number `03` is deliberately unused: it is the publish stage in sibling
@@ -36,7 +36,7 @@ resolves a three-state `tag_action`:
 `04-docs` runs in two modes:
 
 - **Pull request** touching `docs/`, `mkdocs.yml`, `pyproject.toml` or
-  `uv.lock` → `build` job: `poe docs-build` (`mkdocs build --strict`), read-only.
+  `uv.lock` → `build` job: `poe docs-build` (`zensical-i18n build --strict`), read-only.
 - **Cascade from `02-tag-sync`**, keyed on `tag_action`:
 
 | `tag_action` | Effect                                                           |
@@ -50,6 +50,16 @@ numbered releases and `latest` are kept. Once it has been published, the job
 removes the legacy `dev` version from mike, so the version selector has a
 single unreleased entry. This cleanup is idempotent and never runs on
 `preview`.
+
+mike is the Zensical fork (`squidfunk/mike`, git source pinned in
+`uv.lock`). It builds each version with a hard-coded `zensical build`, which
+would drop the French site, so the deploy job puts `.scripts/docs/zensical`
+first on `PATH`: that stand-in routes `build` to `zensical-i18n`. To run a
+deploy locally, do the same:
+
+```bash
+PATH="$PWD/.scripts/docs:$PWD/.venv/bin:$PATH" mike deploy <version> latest   # add --push to deploy
+```
 
 mike writes the versioned site to the `gh-pages` branch. GitHub Pages must be
 enabled **once, by hand**, in the repository settings (source: `gh-pages`

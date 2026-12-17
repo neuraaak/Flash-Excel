@@ -1,5 +1,5 @@
 # ///////////////////////////////////////////////////////////////
-# MKDOCS CONFIGURATION
+# ZENSICAL CONFIGURATION (mkdocs.yml format, read natively by Zensical)
 # ///////////////////////////////////////////////////////////////
 
 site_name: Flash-Excel
@@ -118,16 +118,18 @@ nav:
 # PLUGINS
 # ///////////////////////////////////////////////////////////////
 
+# search and section-index are built into Zensical. `i18n` is read by
+# zensical-i18n (Zensical itself ignores it): it builds each language in its
+# own Zensical run and merges them, with English at the root.
 plugins:
-  - search
   # Each page `x.md` (English, default, served at the root) may have a French
   # `x.fr.md` beside it, served under /fr/. A missing translation falls back to
   # the English page instead of breaking the build.
   - i18n:
       docs_structure: suffix
       fallback_to_default: true
-      reconfigure_material: true
-      reconfigure_search: true
+      # Each language gets its own theme language and search index.
+      reconfigure_theme: true
       languages:
         - locale: en
           default: true
@@ -180,7 +182,6 @@ plugins:
             Troubleshooting: Dépannage
             FAQ: FAQ
             Release notes: Notes de version
-  - section-index
 
 # ///////////////////////////////////////////////////////////////
 # MARKDOWN EXTENSIONS
@@ -209,8 +210,8 @@ markdown_extensions:
       check_paths: true
       base_path: [".", "docs"]
   - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
   - pymdownx.magiclink:
       repo_url_shorthand: true
       user: neuraaak

@@ -1,9 +1,17 @@
 name: 04 · Docs
 
-# Two jobs, because the mode decides the command (mike is a branch-push tool —
-# it builds and pushes in one go):
+# The site is built by Zensical, which reads mkdocs.yml as is, through
+# zensical-i18n, which runs one Zensical build per language (English at the
+# root, French under /fr/).
 #
-#   build → pull requests only: `mkdocs build --strict`, no write permission.
+# Two jobs, because the mode decides the command (mike is a branch-push tool —
+# it builds and pushes in one go). mike is the Zensical fork (squidfunk/mike,
+# git source pinned in uv.lock); it runs a hard-coded `zensical build` for each
+# version, so the deploy steps put `.scripts/docs/zensical` first on PATH to
+# route that build to zensical-i18n. Transitional until Zensical ships native
+# versioning and i18n.
+#
+#   build → pull requests only: `zensical-i18n build --strict`, no write permission.
 #   docs  → the cascade from 02-tag-sync, keyed on the `tag_action` INPUT:
 #             create  → mike deploy <version> + move `latest` alias
 #             skip    → mike deploy `unreleased` alias (state of main between releases)
@@ -22,6 +30,7 @@ on:
     paths:
       - "docs/**"
       - "mkdocs.yml"
+      - ".scripts/docs/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/04-docs.yml"
@@ -115,24 +124,38 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
+      # mike runs `zensical build` itself: put the stand-in that routes it to
+      # zensical-i18n first on PATH, ahead of the venv, for every mike step.
+      - name: Route mike builds to zensical-i18n
+        run: |
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          echo "$GITHUB_WORKSPACE/.scripts/docs" >> "$GITHUB_PATH"
+
+      # A path added later takes precedence; fail loudly if the venv's own
+      # `zensical` still wins, as mike would then deploy an English-only site.
+      - name: Check the zensical stand-in
+        run: |
+          test "$(command -v zensical)" = "$GITHUB_WORKSPACE/.scripts/docs/zensical"
+          command -v mike
+
       # create → publish the versioned release + move `latest`.
       - name: Deploy release docs (create)
         if: inputs.tag_action == 'create'
         env:
           DOCS_VERSION: ${{ steps.docs_version.outputs.version }}
         run: |
-          uv run --frozen mike deploy --push --update-aliases "$DOCS_VERSION" latest
-          uv run --frozen mike set-default --push latest
+          mike deploy --push --update-aliases "$DOCS_VERSION" latest
+          mike set-default --push latest
 
       # skip → refresh the `unreleased` alias so main stays visible between releases.
       - name: Deploy unreleased docs (skip)
         if: inputs.tag_action == 'skip'
         run: |
-          uv run --no-sync mike deploy --push --update-aliases unreleased
+          mike deploy --push --update-aliases unreleased
           # Retire the old snapshot only after its replacement was published.
-          VERSIONS=$(uv run --no-sync mike list --json)
+          VERSIONS=$(mike list --json)
           if jq -e 'any(.[]; .version == "dev")' <<< "$VERSIONS" >/dev/null; then
-            uv run --no-sync mike delete --push dev
+            mike delete --push dev
           fi
 
       # preview → build the versioned site WITHOUT pushing, to validate config.
@@ -140,4 +163,4 @@ jobs:
         if: inputs.tag_action == 'preview'
         env:
           DOCS_VERSION: ${{ steps.docs_version.outputs.version }}
-        run: uv run --frozen mike deploy --update-aliases "$DOCS_VERSION" latest
+        run: mike deploy --update-aliases "$DOCS_VERSION" latest

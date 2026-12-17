@@ -55,11 +55,11 @@ uv run poe check   # format-check → lint → typecheck → security → import
 
 ## 📚 Documentation
 
-The user documentation is a MkDocs Material site in `docs/`, configured by
+The user documentation is a Zensical site in `docs/`, configured by
 `mkdocs.yml` and published to <https://neuraaak.github.io/Flash-Excel/>.
 
 ```bash
-uv run poe docs         # serve the site locally with live reload
+uv run poe docs         # serve the site locally with live reload (--lang fr for French)
 uv run poe docs-build   # strict build: any broken link or nav entry fails
 ```
 

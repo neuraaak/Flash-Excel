@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stand-in for the `zensical` command, put first on PATH for mike only.
+#
+# mike (Zensical fork) builds each version by running `zensical build --clean
+# --config-file <file>`. Plain Zensical ignores the i18n plugin, so `build` is
+# routed to zensical-i18n, which takes the same options and builds every
+# language. Anything else (mike also runs `zensical --version`) goes to the
+# real Zensical, through its module so this script never calls itself.
+if [ "$1" = "build" ]; then
+    exec zensical-i18n "$@"
+fi
+exec python -m zensical "$@"
