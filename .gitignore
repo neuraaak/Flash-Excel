@@ -293,8 +293,9 @@ docs/superpowers
 # Docs audit working artifacts
 .docs-audit/
 
-# MkDocs build output
+# Docs build output (Zensical) and zensical-i18n staging area
 site/
+.zensical-i18n/
 
 # Local senior review reports
 .senior-review/
