@@ -6,7 +6,16 @@ Flash-Excel se tient à jour depuis l'application. Vous n'avez pas besoin de té
 
 À chaque démarrage, Flash-Excel demande au serveur de mise à jour s'il existe une version plus récente. La vérification se fait en arrière-plan et ne ralentit pas votre travail.
 
-Quand une version plus récente est disponible, le coin inférieur droit de la fenêtre affiche **Mettre à jour vers v*X.Y.Z*** à côté du numéro de version actuel. Rien n'est installé tant que vous ne le sélectionnez pas. Quand aucune mise à jour n'est disponible, ou quand la vérification ne peut pas joindre le serveur (par exemple sans connexion internet), seul le numéro de version est affiché.
+Quand une version plus récente est disponible, le coin inférieur droit de la fenêtre affiche **Mettre à jour vers v*X.Y.Z*** à côté du numéro de version actuel. Rien n'est installé tant que vous ne le sélectionnez pas. Quand aucune mise à jour n'est disponible, seul le numéro de version est affiché.
+
+En même temps, Flash-Excel consulte la dernière version publiée sur [GitHub](https://github.com/neuraaak/Flash-Excel/releases) et compare son numéro au vôtre. Cette seconde vérification couvre le cas où le serveur de mise à jour est injoignable :
+
+| Serveur de mise à jour | GitHub | Le coin inférieur droit affiche |
+| :--------------------- | :----- | :------------------------------ |
+| A une version plus récente | — | **Mettre à jour vers v*X.Y.Z*** : l'installe |
+| Injoignable | Version plus récente | **v*X.Y.Z* disponible** : ouvre la page de la version, pour télécharger l'installateur vous-même |
+| Injoignable | Même version que la vôtre | Seulement le numéro de version : vous êtes à jour |
+| Injoignable | Injoignable aussi | **Serveur de mise à jour injoignable**. Survolez-le pour voir l'erreur |
 
 ## Comment une mise à jour est installée
 

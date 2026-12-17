@@ -6,7 +6,16 @@ Flash-Excel keeps itself up to date from inside the application. You do not need
 
 Each time Flash-Excel starts, it asks the update server whether a newer version exists. The check runs in the background and does not slow down your work.
 
-When a newer version is available, the bottom-right corner of the window shows **Update to v*X.Y.Z*** next to the current version number. Nothing is installed until you select it. When no update is available, or when the check cannot reach the server (for example without an internet connection), only the version number is shown.
+When a newer version is available, the bottom-right corner of the window shows **Update to v*X.Y.Z*** next to the current version number. Nothing is installed until you select it. When no update is available, only the version number is shown.
+
+At the same time, Flash-Excel looks up the latest release published on [GitHub](https://github.com/neuraaak/Flash-Excel/releases) and compares its number with yours. This second check covers the case where the update server cannot be reached:
+
+| Update server | GitHub | Bottom-right corner shows |
+| :------------ | :----- | :------------------------ |
+| Has a newer version | — | **Update to v*X.Y.Z***: installs it |
+| Unreachable | Newer release | **v*X.Y.Z* available**: opens the release page, to download the installer yourself |
+| Unreachable | Same version as yours | Only the version number: you are up to date |
+| Unreachable | Unreachable too | **Update server unreachable**. Hover it to see the error |
 
 ## How an update is installed
 

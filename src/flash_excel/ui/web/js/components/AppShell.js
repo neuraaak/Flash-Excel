@@ -2,6 +2,7 @@ import SettingsModal from "./SettingsModal.js";
 import LucideIcon from "./LucideIcon.js";
 import { api } from "../api.js";
 import { createRunStatus, runStatusLabel } from "../run-status.js";
+import { updateNotice } from "../update-notice.js";
 
 export default {
   name: "AppShell",
@@ -21,7 +22,9 @@ export default {
       _windowWide: false,
       version: "",
       update: { available: false, version: null, error: null },
+      release: null,
       updating: false,
+      updateChecked: false,
       now: Date.now(),
     };
   },
@@ -67,6 +70,7 @@ export default {
   },
 
   computed: {
+    notice() { return this.updateChecked ? updateNotice(this.update, this.release) : null; },
     t() {
       return this.i18n.t;
     },
@@ -93,12 +97,17 @@ export default {
       } catch (e) {
         console.debug("getVersion failed", e);
       }
-      try {
-        this.update = await api.checkUpdate();
-      } catch (e) {
-        console.debug("checkUpdate failed", e);
-        this.update = { available: false, version: null, error: String(e?.message || e) };
+      // Both checks run together; the footer waits for the pair so it never
+      // flashes "unreachable" before GitHub has had its say.
+      const [update, release] = await Promise.allSettled([api.checkUpdate(), api.checkRelease()]);
+      if (update.status === "fulfilled") this.update = update.value;
+      else {
+        console.debug("checkUpdate failed", update.reason);
+        this.update = { available: false, version: null, error: String(update.reason?.message || update.reason) };
       }
+      if (release.status === "fulfilled") this.release = release.value;
+      else console.debug("checkRelease failed", release.reason);
+      this.updateChecked = true;
     },
 
     async applyUpdate() {
@@ -189,11 +198,15 @@ export default {
           <span class="dot"></span><span>{{ runStatusText }}</span>
         </div>
         <div class="footer-version">
-          <a v-if="update.available" class="update-link" href="#" @click.prevent="applyUpdate"
-             :title="t('update.to') + ' v' + update.version">
-            {{ updating ? t('update.updating') : t('update.to') + ' v' + update.version }}
+          <a v-if="notice?.kind === 'apply'" class="update-link" href="#" @click.prevent="applyUpdate"
+             :title="t('update.to') + ' v' + notice.version">
+            {{ updating ? t('update.updating') : t('update.to') + ' v' + notice.version }}
           </a>
-          <span v-else-if="update.error" class="update-error" :title="update.error">
+          <a v-else-if="notice?.kind === 'release'" class="update-link" :href="notice.url" target="_blank" rel="noopener"
+             :title="notice.reason ? t('update.release_manual') + ' (' + notice.reason + ')' : t('update.release_title')">
+            {{ t('update.release', { version: notice.version }) }}
+          </a>
+          <span v-else-if="notice?.kind === 'unreachable'" class="update-error" :title="notice.reason">
             {{ t('update.unreachable') }}
           </span>
           <span>v{{ version || '—' }}</span>

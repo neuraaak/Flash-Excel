@@ -11,6 +11,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 - The footer shows the run status: **Idle**, **Processing…** with the time elapsed, **Done**, **Finished with errors** or **Stopped**.
 - The run panel counts **Files done** for the batch.
 - Computed column functions have English names too (`IF`, `CONCAT`, `LEFT`…). The editor shows them in the interface language, and presets keep working in both. See [Computed column functions](reference/computed-functions.md).
+- When the update server can't be reached, Flash-Excel checks the latest release on GitHub and, when it is newer, links to its page.
 - Dragging files over the window shows where to drop them, and the list fills in at once.
 
 ### Fixed

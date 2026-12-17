@@ -38,6 +38,7 @@ from flash_excel.io.models import FileLoaderResult
 from flash_excel.logs import log
 from flash_excel.paths import BIN_DIR, DEFAULT_OUTPUT_DIR, PRESETS_DIR
 from flash_excel.presets import delete_preset, list_presets, load_preset, save_preset
+from flash_excel.ui.release_check import check_latest_release
 
 _step_adapter: TypeAdapter[Step] = TypeAdapter(Step)
 
@@ -139,6 +140,24 @@ class FlashExcelAPI:
         except Exception as exc:  # noqa: BLE001 - a failed check is not fatal
             log("ERROR", f"update check FAILED: {exc!r}\n{traceback.format_exc()}")
             return _ok({"available": False, "version": None, "error": str(exc)})
+
+    def check_release(self) -> dict:
+        """Compare the running version with the latest GitHub release.
+
+        Complements :meth:`check_update`: it works in dev and when the eztuf
+        server is unreachable, but only points to the release page, since
+        installing still goes through eztuf. Returns ``{"newer": bool,
+        "version": str | None, "url": str | None, "error": str | None}``.
+        """
+        result = check_latest_release()
+        if result["error"]:
+            log("WARNING", f"release check failed: {result['error']}")
+        else:
+            log(
+                "INFO",
+                f"release check ok: current={__version__} latest={result['version']!r}",
+            )
+        return _ok(result)
 
     def apply_update(self) -> dict:
         """Download and apply the available update via eztuf, then quit.

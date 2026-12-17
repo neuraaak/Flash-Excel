@@ -59,6 +59,9 @@ export default {
   'update.to': 'Update to',
   'update.updating': 'Updating…',
   'update.unreachable': 'Update server unreachable',
+  'update.release': 'v{version} available',
+  'update.release_title': 'Open the release page on GitHub',
+  'update.release_manual': 'Automatic update unavailable: download it from GitHub',
 
   // FileLoader
   'file.load': 'Load a file',

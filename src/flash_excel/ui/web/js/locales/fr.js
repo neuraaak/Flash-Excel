@@ -59,6 +59,9 @@ export default {
   'update.to': 'Mettre à jour vers',
   'update.updating': 'Mise à jour…',
   'update.unreachable': 'Serveur de mise à jour injoignable',
+  'update.release': 'v{version} disponible',
+  'update.release_title': 'Ouvrir la page de la version sur GitHub',
+  'update.release_manual': 'Mise à jour automatique indisponible : téléchargez-la sur GitHub',
 
   // FileLoader
   'file.load': 'Charger un fichier',

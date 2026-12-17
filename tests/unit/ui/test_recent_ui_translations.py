@@ -28,6 +28,7 @@ def _translations(locale):
                 "settings.preset_source",
                 "footer.status_",
                 "proc.console_cop",
+                "update.release",
                 "drop.",
             )
         )

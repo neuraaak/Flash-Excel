@@ -11,6 +11,7 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 - Le pied de page affiche l'état du traitement : **Prêt**, **Traitement…** avec le temps écoulé, **Terminé**, **Terminé avec des erreurs** ou **Arrêté**.
 - Le panneau d'exécution compte les **Fichiers traités** du lot.
 - Les fonctions des colonnes calculées ont aussi un nom anglais (`IF`, `CONCAT`, `LEFT`…). L'éditeur les affiche dans la langue de l'interface, et les presets fonctionnent dans les deux. Voir [Fonctions des colonnes calculées](reference/computed-functions.md).
+- Quand le serveur de mise à jour est injoignable, Flash-Excel consulte la dernière version publiée sur GitHub et, si elle est plus récente, propose un lien vers sa page.
 - Faire glisser des fichiers sur la fenêtre indique où les déposer, et la liste se remplit tout de suite.
 
 ### Corrections {#fixed}
