@@ -130,26 +130,51 @@ def _make_namespace(df: pl.DataFrame) -> dict:
     return namespace
 
 
-# Allowed identifier names (updated at eval time from namespace keys)
-_STATIC_ALLOWED = {
-    "CONCATENER",
-    "MAJUSCULE",
-    "MINUSCULE",
-    "GAUCHE",
-    "DROITE",
-    "NBCAR",
-    "SUPPRESPACE",
-    "ARRONDI",
-    "ABS",
-    "MULTIPLIER",
-    "AJOUTER",
-    "ANNEE",
-    "MOIS",
-    "JOUR",
-    "AUJOURD_HUI",
-    "SI",
-    "col",
+# Canonical (French) name -> English name, after the two language versions of
+# Excel. Presets store the French names; the English ones are accepted too, so
+# a formula typed in the English interface runs as it is. Mirrored by
+# web/js/formula-i18n.js, which shows the names in the interface language.
+FUNCTION_NAMES: dict[str, str] = {
+    "CONCATENER": "CONCAT",
+    "MAJUSCULE": "UPPER",
+    "MINUSCULE": "LOWER",
+    "GAUCHE": "LEFT",
+    "DROITE": "RIGHT",
+    "NBCAR": "LEN",
+    "SUPPRESPACE": "TRIM",
+    "ARRONDI": "ROUND",
+    "ABS": "ABS",
+    "MULTIPLIER": "MULTIPLY",
+    "AJOUTER": "ADD",
+    "ANNEE": "YEAR",
+    "MOIS": "MONTH",
+    "JOUR": "DAY",
+    "AUJOURD_HUI": "TODAY",
+    "SI": "IF",
 }
+
+_ENGLISH_TO_CANONICAL = {en: fr for fr, en in FUNCTION_NAMES.items()}
+
+# Allowed identifier names (updated at eval time from namespace keys)
+_STATIC_ALLOWED = set(FUNCTION_NAMES) | {"col"}
+
+
+class _EnglishCallNames(ast.NodeTransformer):
+    """Rename English function calls to their canonical French name.
+
+    Only a name in call position is renamed, so a column that happens to be
+    called ``YEAR`` or ``LEFT`` is still read as a column everywhere else.
+    """
+
+    def visit_Call(self, node: ast.Call) -> ast.Call:
+        self.generic_visit(node)
+        if isinstance(node.func, ast.Name) and node.func.id in _ENGLISH_TO_CANONICAL:
+            node.func = ast.copy_location(
+                ast.Name(id=_ENGLISH_TO_CANONICAL[node.func.id], ctx=ast.Load()),
+                node.func,
+            )
+        return node
+
 
 # ///////////////////////////////////////////////////////////////
 # AST VALIDATOR
@@ -281,7 +306,8 @@ def add_computed_column(
 
     Available functions: CONCATENER, MAJUSCULE, MINUSCULE, GAUCHE, DROITE,
     NBCAR, SUPPRESPACE, ARRONDI, ABS, MULTIPLIER, AJOUTER, ANNEE, MOIS,
-    JOUR, AUJOURD_HUI, SI. Column names are accessible directly by name, or
+    JOUR, AUJOURD_HUI, SI, or their English names from ``FUNCTION_NAMES``
+    (CONCAT, UPPER, IF…). Column names are accessible directly by name, or
     wrapped in brackets (``[Column Name]``) when they aren't valid Python
     identifiers (spaces, leading digits, symbols…).
 
@@ -300,6 +326,8 @@ def add_computed_column(
         parsed = ast.parse(expression, mode="eval")
     except SyntaxError as exc:
         raise ValueError(f"Invalid syntax: {exc}") from exc
+
+    parsed = _EnglishCallNames().visit(parsed)
 
     try:
         _SafeVisitor(allowed_names).visit(parsed)
@@ -324,4 +352,4 @@ def add_computed_column(
     return df.with_columns(expr.alias(target))
 
 
-__all__ = ["add_computed_column"]
+__all__ = ["FUNCTION_NAMES", "add_computed_column"]

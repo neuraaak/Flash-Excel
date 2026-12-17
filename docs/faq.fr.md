@@ -40,9 +40,9 @@ Oui. **Aperçu** sur la page **Traitement** affiche le résultat sur les 100 pre
 
 Pas dans l'éditeur : il exécute les étapes configurées dans un ordre fixe, conçu pour que chaque étape trouve les colonnes dont elle a besoin. Un fichier de préréglage écrit à la main exécute ses étapes dans l'ordre du fichier. Consultez [Étapes et ordre](concepts/steps-and-order.md).
 
-## Pourquoi les fonctions des colonnes calculées sont-elles en français ? {#why-are-the-computed-column-functions-in-french}
+## Dans quelle langue sont les fonctions des colonnes calculées ? {#why-are-the-computed-column-functions-in-french}
 
-Elles reprennent les noms de fonctions de la version française d'Excel (`SI`, `CONCATENER`, `ARRONDI`…). Elles restent les mêmes dans toutes les langues de l'interface, pour que les préréglages fonctionnent pour tout le monde. Consultez [Fonctions des colonnes calculées](reference/computed-functions.md).
+Les deux, comme Excel : l'éditeur affiche `SI`, `CONCATENER`, `ARRONDI`… en français et `IF`, `CONCAT`, `ROUND`… en anglais, et accepte les uns comme les autres. Les préréglages enregistrent les noms français, pour fonctionner chez tout le monde quelle que soit la langue de l'interface. Consultez [Fonctions des colonnes calculées](reference/computed-functions.md).
 
 ## Comment partager des préréglages avec des collègues ? {#how-do-i-share-presets-with-colleagues}
 

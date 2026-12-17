@@ -40,9 +40,9 @@ Yes. **Preview** on the **Processing** page shows the result on the first 100 ro
 
 Not in the editor: it runs the configured steps in a fixed order designed so each step finds the columns it needs. A preset file written by hand runs its steps in the order of the file. See [Steps and their order](concepts/steps-and-order.md).
 
-## Why are the computed column functions in French?
+## Which language are the computed column functions in?
 
-They follow the function names of the French version of Excel (`SI`, `CONCATENER`, `ARRONDI`…). They stay the same in every interface language so that presets work for everyone. See [Computed column functions](reference/computed-functions.md).
+Both, like Excel: the editor shows `IF`, `CONCAT`, `ROUND`… in English and `SI`, `CONCATENER`, `ARRONDI`… in French, and accepts either. Presets store the French names, so they work for everyone whatever the interface language. See [Computed column functions](reference/computed-functions.md).
 
 ## How do I share presets with colleagues?
 

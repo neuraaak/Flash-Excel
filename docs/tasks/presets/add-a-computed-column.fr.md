@@ -31,8 +31,8 @@ Exemples d'expressions :
 !!! tip "Noms de colonnes avec espaces ou symboles"
     Écrivez entre crochets une colonne dont le nom contient des espaces, commence par un chiffre ou comporte des symboles, par exemple `[Date de commande]`. Sélectionner la colonne sous **Colonnes** l'insère sous la bonne forme.
 
-!!! note "Les noms de fonctions sont en français"
-    Les noms de fonctions (`CONCATENER`, `MAJUSCULE`, `SI`…) suivent Excel en français et restent les mêmes quelle que soit la langue de l'interface. Les valeurs texte se mettent entre guillemets droits doubles.
+!!! note "Les noms de fonctions suivent la langue de l'interface"
+    L'éditeur affiche les noms de fonctions dans la langue de l'interface, comme Excel : `SI`, `CONCATENER`, `MAJUSCULE` en français, `IF`, `CONCAT`, `UPPER` en anglais. Vous pouvez saisir l'un ou l'autre ; le préréglage enregistre les noms français. Les valeurs texte se mettent entre guillemets droits doubles.
 
 ## ✅ Résultat
 

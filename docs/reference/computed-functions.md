@@ -2,7 +2,7 @@
 
 The **Add computed column** step builds a new column from a formula, called an *expression*. The expression is computed for every row. This page lists everything an expression can contain.
 
-Function names are in French, after the French version of Excel (`CONCATENER` for `CONCAT`, `SI` for `IF`). Type them exactly as shown, in upper case.
+Every function has a French name, after the French version of Excel, and an English name: `SI` or `IF`, `CONCATENER` or `CONCAT`. The editor shows them in the interface language, and you can type either. Presets store the French names, so a preset reads the same whatever the language of whoever opens it. Type the names in upper case.
 
 ## Writing an expression
 
@@ -53,6 +53,29 @@ An expression must use at least one column or function. A literal on its own, su
 - Dividing by zero gives an infinite value, not an error.
 
 ## Functions
+
+This page writes the functions with their French names. The English name of each one:
+
+| French | English |
+| :----- | :------ |
+| `CONCATENER` | `CONCAT` |
+| `MAJUSCULE` | `UPPER` |
+| `MINUSCULE` | `LOWER` |
+| `GAUCHE` | `LEFT` |
+| `DROITE` | `RIGHT` |
+| `NBCAR` | `LEN` |
+| `SUPPRESPACE` | `TRIM` |
+| `ARRONDI` | `ROUND` |
+| `ABS` | `ABS` |
+| `MULTIPLIER` | `MULTIPLY` |
+| `AJOUTER` | `ADD` |
+| `ANNEE` | `YEAR` |
+| `MOIS` | `MONTH` |
+| `JOUR` | `DAY` |
+| `AUJOURD_HUI` | `TODAY` |
+| `SI` | `IF` |
+
+A name is read as a function only when an opening parenthesis follows it, so a column called `YEAR` or `LEFT` can still be used bare.
 
 | Function       | Category | Signature                                  | Returns                                                                                |
 | :------------- | :------- | :----------------------------------------- | :------------------------------------------------------------------------------------- |

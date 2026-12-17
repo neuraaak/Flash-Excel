@@ -1,24 +1,9 @@
-// Function names are the preset expression DSL (French Excel style) and are
-// NOT translatable: renaming one would break every preset already written.
-// Their description and example live in the locale files, keyed by name.
-const FUNCTIONS = [
-  { name: "CONCATENER", cat: "text", hint: "CONCATENER(col1, col2, …)" },
-  { name: "MAJUSCULE", cat: "text", hint: "MAJUSCULE(col)" },
-  { name: "MINUSCULE", cat: "text", hint: "MINUSCULE(col)" },
-  { name: "GAUCHE", cat: "text", hint: "GAUCHE(col, n)" },
-  { name: "DROITE", cat: "text", hint: "DROITE(col, n)" },
-  { name: "NBCAR", cat: "text", hint: "NBCAR(col)" },
-  { name: "SUPPRESPACE", cat: "text", hint: "SUPPRESPACE(col)" },
-  { name: "ARRONDI", cat: "math", hint: "ARRONDI(col, n)" },
-  { name: "ABS", cat: "math", hint: "ABS(col)" },
-  { name: "MULTIPLIER", cat: "math", hint: "MULTIPLIER(col, n)" },
-  { name: "AJOUTER", cat: "math", hint: "AJOUTER(col1, col2)" },
-  { name: "ANNEE", cat: "date", hint: "ANNEE(col)" },
-  { name: "MOIS", cat: "date", hint: "MOIS(col)" },
-  { name: "JOUR", cat: "date", hint: "JOUR(col)" },
-  { name: "AUJOURD_HUI", cat: "date", hint: "AUJOURD_HUI()", label: "AUJOURD'HUI" },
-  { name: "SI", cat: "logic", hint: "SI(cond, alors, sinon)" },
-];
+// Presets store the French function names; the editor shows and accepts them
+// in the interface language (see formula-i18n.js). Their description and
+// example live in the locale files, keyed by the French name.
+import {
+  FUNCTIONS, canonicalFormula, fnHint, fnLabel, fnName, localizeFormula,
+} from '../../formula-i18n.js';
 
 const FN_CATS = ["text", "math", "date", "logic"];
 
@@ -47,11 +32,23 @@ export default {
 
   computed: {
     t() { return this.i18n.t; },
+    locale() { return this.i18n.locale.value === 'fr' ? 'fr' : 'en'; },
+    exprPlaceholder() { return localizeFormula('MAJUSCULE(CONCATENER(prenom, " ", nom))', this.locale); },
     items() { return this.payload.items || []; },
     visibleFns() { return this.functions.filter(f => f.cat === this.fnCat); },
   },
 
+  watch: {
+    // Switching language with the editor open rewrites the draft, so it never
+    // mixes the two sets of names.
+    locale(next) { this.draft.expression = localizeFormula(this.draft.expression, next); },
+  },
+
   methods: {
+    shown(expression) { return localizeFormula(expression, this.locale); },
+    label(fn) { return fnLabel(fn, this.locale); },
+    hint(fn) { return fnHint(fn, this.locale); },
+
     openAdd() {
       this.editIndex = null;
       this.draft = { target: '', expression: '' };
@@ -61,7 +58,7 @@ export default {
     openEdit(idx) {
       this.editIndex = idx;
       const item = this.items[idx];
-      this.draft = { target: item.target, expression: item.expression };
+      this.draft = { target: item.target, expression: this.shown(item.expression) };
       this.hintText = '';
       this.showModal = true;
     },
@@ -77,8 +74,8 @@ export default {
       this.focusExpr();
     },
     insertFn(fn) {
-      this.draft.expression += (this.draft.expression.trim() ? ' ' : '') + fn.name + '(';
-      this.hintText = fn.hint;
+      this.draft.expression += (this.draft.expression.trim() ? ' ' : '') + fnName(fn, this.locale) + '(';
+      this.hintText = this.hint(fn);
       this.focusExpr();
     },
     focusExpr() {
@@ -102,7 +99,7 @@ export default {
     save() {
       if (!this.draft.target.trim() || !this.draft.expression.trim()) return;
       const updated = [...this.items];
-      const entry = { target: this.draft.target.trim(), expression: this.draft.expression.trim() };
+      const entry = { target: this.draft.target.trim(), expression: canonicalFormula(this.draft.expression.trim()) };
       if (this.editIndex === null) updated.push(entry);
       else updated[this.editIndex] = entry;
       this.emit(updated);
@@ -133,7 +130,7 @@ export default {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
             </button>
           </div>
-          <div class="panel-hint" style="margin-top:0;font-family:var(--mono);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.expression }}</div>
+          <div class="panel-hint" style="margin-top:0;font-family:var(--mono);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ shown(item.expression) }}</div>
         </div>
       </div>
 
@@ -170,7 +167,7 @@ export default {
                 <div class="field">
                   <span class="field-label">{{ t('table.expression') }}</span>
                   <textarea ref="exprInput" class="textarea" v-model="draft.expression"
-                    placeholder='MAJUSCULE(CONCATENER(prenom, " ", nom))'
+                    :placeholder="exprPlaceholder"
                     style="font-family:var(--mono);font-size:12px;min-height:72px"></textarea>
                   <div v-if="hintText" style="font-family:var(--mono);font-size:11px;color:var(--accent_brand);margin-top:3px">{{ hintText }}</div>
                 </div>
@@ -197,7 +194,7 @@ export default {
                     </div>
                   </div>
                   <div class="chips">
-                    <span v-for="fn in visibleFns" :key="fn.name" class="chip" :title="fn.hint" @click="insertFn(fn)">{{ fn.label || fn.name }}</span>
+                    <span v-for="fn in visibleFns" :key="fn.name" class="chip" :title="hint(fn)" @click="insertFn(fn)">{{ label(fn) }}</span>
                   </div>
                 </div>
 
@@ -235,7 +232,7 @@ export default {
                   @click="insertFn(fn)"
                   style="display:flex;align-items:center;justify-content:space-between;padding:7px 14px;cursor:pointer;transition:.1s;gap:6px"
                   :style="hoveredFn && hoveredFn.name === fn.name ? 'background:var(--surface_overlay)' : ''">
-                  <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--text_primary)">{{ fn.label || fn.name }}</span>
+                  <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--text_primary)">{{ label(fn) }}</span>
                   <span style="font-size:10px;color:var(--text_secondary);opacity:.7">?</span>
                 </div>
               </div>
@@ -248,10 +245,10 @@ export default {
           <teleport to="body">
             <div v-if="hoveredFn" :style="popoverStyle"
               style="position:fixed;z-index:9999;width:240px;padding:12px 14px;background:var(--surface_floating);border:1px solid var(--border_subtle);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.35);pointer-events:none">
-              <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent_brand);margin-bottom:6px">{{ hoveredFn.hint }}</div>
+              <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent_brand);margin-bottom:6px">{{ hint(hoveredFn) }}</div>
               <div style="font-size:12px;color:var(--text_primary);margin-bottom:8px;line-height:1.5">{{ t('fn.' + hoveredFn.name + '.desc') }}</div>
               <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text_secondary);margin-bottom:4px">{{ t('computed.example') }}</div>
-              <div style="font-family:var(--mono);font-size:11px;color:var(--text_primary);background:var(--surface_sunken);padding:5px 8px;border-radius:4px">{{ t('fn.' + hoveredFn.name + '.example') }}</div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text_primary);background:var(--surface_sunken);padding:5px 8px;border-radius:4px">{{ shown(t('fn.' + hoveredFn.name + '.example')) }}</div>
             </div>
           </teleport>
 

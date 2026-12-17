@@ -3,7 +3,7 @@ import datetime
 import polars as pl
 import pytest
 
-from flash_excel.core.steps.computed import add_computed_column
+from flash_excel.core.steps.computed import FUNCTION_NAMES, add_computed_column
 
 
 def test_bracket_syntax_allows_column_with_space():
@@ -184,3 +184,69 @@ def test_droite_with_zero_returns_empty_string():
     df = pl.DataFrame({"nom": ["Alice"]})
     out = add_computed_column(df, "test", "DROITE(nom, 0)")
     assert out["test"].to_list() == [""]
+
+
+# ///////////////////////////////////////////////////////////////
+# ENGLISH FUNCTION NAMES
+# ///////////////////////////////////////////////////////////////
+
+# One call per function, written with its French name; every case is run again
+# with the English name to show both spellings give the same column.
+_BILINGUAL_CASES = [
+    ("CONCATENER(a, b, sep='-')", {"a": ["x"], "b": ["y"]}),
+    ("MAJUSCULE(a)", {"a": ["ab"]}),
+    ("MINUSCULE(a)", {"a": ["AB"]}),
+    ("GAUCHE(a, 2)", {"a": ["abcd"]}),
+    ("DROITE(a, 2)", {"a": ["abcd"]}),
+    ("NBCAR(a)", {"a": ["abcd"]}),
+    ("SUPPRESPACE(a)", {"a": ["  ab  "]}),
+    ("ARRONDI(n, 1)", {"n": [1.26]}),
+    ("ABS(n)", {"n": [-3]}),
+    ("MULTIPLIER(n, 2)", {"n": [4]}),
+    ("AJOUTER(n, m)", {"n": [1], "m": [2]}),
+    ("ANNEE(d)", {"d": [datetime.date(2024, 5, 17)]}),
+    ("MOIS(d)", {"d": [datetime.date(2024, 5, 17)]}),
+    ("JOUR(d)", {"d": [datetime.date(2024, 5, 17)]}),
+    ("AUJOURD_HUI()", {"n": [1]}),
+    ("SI(n > 0, 'pos', 'neg')", {"n": [1]}),
+]
+
+
+def _english(expression: str) -> str:
+    name = expression.split("(", 1)[0]
+    return FUNCTION_NAMES[name] + expression[len(name) :]
+
+
+def test_every_catalog_function_has_a_bilingual_case():
+    assert {case.split("(", 1)[0] for case, _ in _BILINGUAL_CASES} == set(
+        FUNCTION_NAMES
+    )
+
+
+@pytest.mark.parametrize(("expression", "data"), _BILINGUAL_CASES)
+def test_english_name_gives_the_same_result(expression, data):
+    df = pl.DataFrame(data)
+    french = add_computed_column(df, "out", expression)["out"]
+    english = add_computed_column(df, "out", _english(expression))["out"]
+    assert english.to_list() == french.to_list()
+
+
+def test_english_names_nest_and_mix_with_french_ones():
+    df = pl.DataFrame({"prenom": ["ada"], "nom": ["lovelace"]})
+    out = add_computed_column(df, "out", 'UPPER(CONCATENER(prenom, " ", LEFT(nom, 4)))')
+    assert out["out"].to_list() == ["ADA LOVE"]
+
+
+def test_column_named_like_an_english_function_is_still_a_column():
+    df = pl.DataFrame({"YEAR": [2024], "LEFT": ["abc"]})
+    out = add_computed_column(df, "out", "CONCATENER(YEAR, LEFT, LEFT(LEFT, 1))")
+    assert out["out"].to_list() == ["2024abca"]
+
+
+def test_english_names_are_unique_and_distinct_from_other_french_names():
+    english = list(FUNCTION_NAMES.values())
+    assert len(english) == len(set(english))
+    # An English name may only equal its own French name (ABS); anything else
+    # would make a formula mean two different things.
+    for fr, en in FUNCTION_NAMES.items():
+        assert en == fr or en not in FUNCTION_NAMES

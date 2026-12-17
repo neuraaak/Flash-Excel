@@ -10,6 +10,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 - The **Console** colours messages by level, highlights output paths and names, and has a **Copy log** button.
 - The footer shows the run status: **Idle**, **Processing…** with the time elapsed, **Done**, **Finished with errors** or **Stopped**.
 - The run panel counts **Files done** for the batch.
+- Computed column functions have English names too (`IF`, `CONCAT`, `LEFT`…). The editor shows them in the interface language, and presets keep working in both. See [Computed column functions](reference/computed-functions.md).
 
 ## 1.6.1 — 2026-12-16
 

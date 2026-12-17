@@ -10,6 +10,7 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 - La **Console** colore les messages selon leur niveau, met en évidence les chemins de sortie et les noms, et propose un bouton **Copier le journal**.
 - Le pied de page affiche l'état du traitement : **Prêt**, **Traitement…** avec le temps écoulé, **Terminé**, **Terminé avec des erreurs** ou **Arrêté**.
 - Le panneau d'exécution compte les **Fichiers traités** du lot.
+- Les fonctions des colonnes calculées ont aussi un nom anglais (`IF`, `CONCAT`, `LEFT`…). L'éditeur les affiche dans la langue de l'interface, et les presets fonctionnent dans les deux. Voir [Fonctions des colonnes calculées](reference/computed-functions.md).
 
 ## 1.6.1 — 2026-12-16 {#161-2026-12-16}
 
