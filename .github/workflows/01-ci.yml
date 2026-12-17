@@ -100,22 +100,27 @@ jobs:
       # tuf >= 7. Full note next to [tool.poe.tasks.security] in pyproject.toml.
       - run: uv run --frozen poe security
 
+  # Ubuntu is the baseline; Windows is the platform Flash-Excel ships on, so
+  # its paths, settings and Task Scheduler boundaries (the `win32`-only tests)
+  # only run there. No `python-version` input: uv reads `.python-version`, so
+  # both platforms run the pinned 3.14 and the pin has a single source.
+  # Interactive WebView validation stays manual: a hosted runner has no
+  # desktop session, so the suite mocks pywebview on both platforms.
   test:
-    name: Tests (Python ${{ matrix.python }})
+    name: Tests (${{ matrix.os }})
     needs: [quality, type-check]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.14"]
+        os: [ubuntu-24.04, windows-2025]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: ${{ matrix.python }}
           enable-cache: true
       - run: uv sync --frozen --group test
       # `poe test-ci` carries the coverage threshold, which is deliberately
@@ -124,7 +129,7 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: coverage-report
+          name: coverage-report-${{ matrix.os }}
           path: |
             coverage.xml
             htmlcov/
