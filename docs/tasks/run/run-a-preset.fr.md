@@ -19,17 +19,17 @@ Appliquez un préréglage à un ou plusieurs fichiers sources et écrivez les fi
     | **Dossier de destination** | Le dossier où les fichiers sont écrits. Saisissez un chemin, ou sélectionnez l'icône dossier pour en choisir un. | `Documents\flash-excel\output` |
     | **Modèle de nom**          | Le nom du fichier de sortie, sans extension. `{name}` représente le nom du fichier source.                       | `{name}_clean`                 |
 
-4. Sous **En cas d'erreur**, choisissez ce qui se passe quand un fichier échoue :
-    - **Passer le fichier** (continuer la file) : le fichier en échec n'est pas écrit et l'exécution continue avec le fichier suivant ;
-    - **Tout arrêter** (stopper à la première erreur) : l'exécution s'arrête au premier fichier en échec ;
+4. Sous **En cas d'erreur**, choisissez ce qui se passe quand un fichier échoue. Une ligne sous le choix en résume l'effet :
+    - **Passer** (continuer la file) : le fichier en échec n'est pas écrit et l'exécution continue avec le fichier suivant ;
+    - **Arrêter** (stopper à la première erreur) : l'exécution s'arrête au premier fichier en échec ;
     - **Ignorer** (écrire partiellement) : l'étape en échec est sautée, les autres étapes s'appliquent quand même et le fichier est écrit.
 5. Sélectionnez **Lancer le preset**.
 
 ## ✅ Résultat
 
-Les fichiers sont traités l'un après l'autre. Chaque ligne affiche sa progression et son statut : **En attente**, **En cours**, **Terminé**, **Erreur** ou **Ignoré**. En bas du panneau, **Progression** couvre tout le lot, avec les compteurs **Lignes sorties**, **Erreurs**, **Avertissements** et **Durée**.
+Les fichiers sont traités l'un après l'autre. Chaque ligne affiche sa progression et son statut : **En attente**, **En cours**, **Terminé**, **Erreur** ou **Ignoré**. En bas du panneau, un compteur du type **2 / 5 fichiers** et une barre couvrent tout le lot, avec les compteurs **Lignes**, **Erreurs**, **Alertes** et **Durée**. À côté de **Lancer le preset**, le bouton en forme d'œil ouvre l'aperçu et le bouton carré arrête l'exécution. À droite du pied de page, une icône et un libellé indiquent l'état du traitement : **Traitement…** avec le temps écoulé, puis **Terminé**, **Terminé avec des erreurs** ou **Arrêté**.
 
-La **Console** journalise chaque étape avec ses nombres de lignes, puis une ligne du type `Terminé en 0.42s → <chemin de sortie>` pour chaque fichier écrit. Utilisez les filtres **All**, **Info**, **Step**, **Warn** et **Err** pour restreindre le journal.
+La **Console** journalise chaque étape avec ses nombres de lignes, puis une ligne du type `Terminé en 0.42s → <chemin de sortie>` pour chaque fichier écrit. Utilisez les filtres **All**, **Info**, **Step**, **Warn** et **Err** pour restreindre le journal, et **Copier le journal** pour copier les lignes affichées.
 
 Avec les réglages par défaut, `C:\Data\ventes.xlsx` donne `Documents\flash-excel\output\ventes_clean.xlsx`.
 

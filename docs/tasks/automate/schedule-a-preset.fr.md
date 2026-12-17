@@ -9,7 +9,7 @@ Lancez un préréglage sur les mêmes fichiers chaque jour à heure fixe, sans o
 
 ## 📝 Étapes
 
-1. Sur la page **Traitement**, sous **Exécution planifiée ou manuelle**, sélectionnez **Configurer une exécution**. La fenêtre **Planifier ou créer un lanceur** s'ouvre.
+1. Sur la page **Traitement**, en bas des réglages du panneau d'exécution, sélectionnez **Planifier ou créer un lanceur**. La fenêtre **Planifier ou créer un lanceur** s'ouvre.
 2. Vérifiez les réglages :
     - **Nom de l'exécution** : le nom de la tâche. Par défaut, `flash-excel` suivi du nom du fichier de préréglage.
     - **Heure quotidienne (tâche planifiée)** : l'heure de l'exécution quotidienne. Par défaut, `08:00`.

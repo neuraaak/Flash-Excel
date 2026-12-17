@@ -9,7 +9,7 @@ Enregistrez un fichier `.cmd` qui lance un préréglage sur les mêmes fichiers 
 
 ## 📝 Étapes
 
-1. Sur la page **Traitement**, sous **Exécution planifiée ou manuelle**, sélectionnez **Configurer une exécution**. La fenêtre **Planifier ou créer un lanceur** s'ouvre.
+1. Sur la page **Traitement**, en bas des réglages du panneau d'exécution, sélectionnez **Planifier ou créer un lanceur**. La fenêtre **Planifier ou créer un lanceur** s'ouvre.
 2. Vérifiez le **Nom de l'exécution**, les **Fichiers sources** et les réglages de sortie : **Dossier de destination**, **Format** et **Modèle de nom**.
 3. Sélectionnez **Créer un lanceur .cmd**.
 4. Dans la boîte de dialogue d'enregistrement, choisissez où enregistrer le lanceur. Son nom par défaut est le **Nom de l'exécution**, avec l'extension `.cmd`. Gardez cette extension.

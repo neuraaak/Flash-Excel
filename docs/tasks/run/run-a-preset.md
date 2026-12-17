@@ -19,7 +19,7 @@ Apply a preset to one or several source files and write the transformed files. Y
     | **Destination folder** | The folder where the files are written. Type a path, or select the folder icon to pick one.                           | `Documents\flash-excel\output`  |
     | **Naming pattern**     | The output file name, without extension. `{name}` stands for the name of the source file.                             | `{name}_clean`                  |
 
-4. Under **On error**, choose what happens when a file fails:
+4. Under **On error**, choose what happens when a file fails. A line under the choice sums up its effect:
     - **Skip file** (continue queue): the failing file is not written and the run goes on with the next file;
     - **Stop all** (halt on first error): the run stops at the first failing file;
     - **Ignore** (write partial): the failing step is skipped, the other steps still apply and the file is written.
@@ -27,9 +27,9 @@ Apply a preset to one or several source files and write the transformed files. Y
 
 ## ✅ Result
 
-The files are processed one after the other. Each row shows its progress and its status: **Pending**, **Running**, **Done**, **Error** or **Skipped**. At the bottom of the panel, **Progress** covers the whole batch, with the counters **Rows out**, **Errors**, **Warnings** and **Elapsed**.
+The files are processed one after the other. Each row shows its progress and its status: **Pending**, **Running**, **Done**, **Error** or **Skipped**. At the bottom of the panel, a counter such as **2 / 5 files** and a bar cover the whole batch, with the counters **Rows**, **Errors**, **Warnings** and **Time**. Next to **Run preset**, the eye button opens the preview and the square button stops the run. On the right of the footer, an icon and a label show the run status: **Processing…** with the time elapsed, then **Done**, **Finished with errors** or **Stopped**.
 
-The **Console** logs each step with its row counts, then a line such as `Done in 0.42s → <output path>` for each written file. Use the **All**, **Info**, **Step**, **Warn** and **Err** filters to narrow the log.
+The **Console** logs each step with its row counts, then a line such as `Done in 0.42s → <output path>` for each written file. Use the **All**, **Info**, **Step**, **Warn** and **Err** filters to narrow the log, and **Copy log** to copy the lines shown.
 
 With the default settings, `C:\Data\sales.xlsx` gives `Documents\flash-excel\output\sales_clean.xlsx`.
 

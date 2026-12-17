@@ -15,7 +15,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "Flash-Excel"
-version = "1.6.1"
+version = "1.7.0"
 description = "Desktop utility that transforms Excel/CSV files through declarative presets."
 readme = "README.md"
 license = "MIT"
@@ -52,7 +52,7 @@ dependencies = [
     "pyyaml>=6.0.2,<7",
     "tomli-w>=1.2,<2",
     "xlsxwriter>=3.3,<4",
-    "eztuf>=0.2,<0.3",
+    "eztuf>=0.3,<0.4",
 ]
 
 # /////////////////////////////////////////////////////////////////////

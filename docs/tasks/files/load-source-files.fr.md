@@ -18,11 +18,13 @@ Chargez les fichiers Excel ou CSV à transformer sur la page **Traitement**. Vou
 === "Glisser-déposer"
 
     1. Dans la barre latérale, sélectionnez **Traitement**.
-    2. Faites glisser un ou plusieurs fichiers depuis l'Explorateur Windows et déposez-les sur la fenêtre.
+    2. Faites glisser un ou plusieurs fichiers depuis l'Explorateur Windows au-dessus de la fenêtre : elle affiche **Déposez vos fichiers pour les charger**. Déposez-les n'importe où.
+
+    Les fichiers apparaissent tout de suite dans la liste ; le nombre de colonnes du premier suit un instant après.
 
     Les fichiers que Flash-Excel ne sait pas lire sont écartés de la liste.
 
-Pour remplacer la liste, sélectionnez **Charger un fichier** au-dessus de la liste et choisissez d'autres fichiers : la nouvelle sélection remplace la précédente. Pour vider la liste, sélectionnez **Effacer**. Ces deux boutons sont indisponibles pendant une exécution.
+Pour ajouter d'autres fichiers, sélectionnez **Ajouter des fichiers** au-dessus de la liste, ou déposez-les sur la fenêtre : ils rejoignent la liste, même s'ils viennent de dossiers différents. Un fichier déjà présent n'est pas ajouté deux fois, et une courte note au-dessus de la liste indique combien de fichiers ont été ajoutés. Pour retirer un fichier, sélectionnez **×** sur sa ligne. Pour vider la liste, sélectionnez **Effacer**. Ces actions sont indisponibles pendant une exécution.
 
 ## ✅ Résultat
 

@@ -9,7 +9,7 @@ Run a preset on the same files every day at a set time, without opening Flash-Ex
 
 ## 📝 Steps
 
-1. On the **Processing** page, under **Scheduled and manual execution**, select **Configure execution**. The **Schedule or create a launcher** window opens.
+1. On the **Processing** page, at the bottom of the run panel's settings, select **Schedule or create a launcher**. The **Schedule or create a launcher** window opens.
 2. Check the settings:
     - **Execution name**: the name of the task. It defaults to `flash-excel` followed by the preset file name.
     - **Daily time (scheduled task)**: the time of the daily run. It defaults to `08:00`.

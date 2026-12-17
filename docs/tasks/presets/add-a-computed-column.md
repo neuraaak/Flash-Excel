@@ -31,8 +31,8 @@ Examples of expressions:
 !!! tip "Column names with spaces or symbols"
     Write a column whose name contains spaces, starts with a digit or holds symbols between square brackets, for example `[Order date]`. Selecting the column under **Columns** inserts it in the right form.
 
-!!! note "Function names are in French"
-    The function names (`CONCATENER`, `MAJUSCULE`, `SI`…) follow French Excel and stay the same whatever the interface language. Text values go between double quotes.
+!!! note "Function names follow the interface language"
+    The editor shows the function names in the interface language, like Excel: `IF`, `CONCAT`, `UPPER` in English, `SI`, `CONCATENER`, `MAJUSCULE` in French. You can type either; the preset stores the French names. Text values go between double quotes.
 
 ## ✅ Result
 

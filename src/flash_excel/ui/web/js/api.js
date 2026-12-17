@@ -55,5 +55,6 @@ export const api = {
   // Version & auto-update
   getVersion:   ()                   => call('get_version'),
   checkUpdate:  ()                   => call('check_update'),
+  checkRelease: ()                   => call('check_release'),
   applyUpdate:  ()                   => call('apply_update'),
 };

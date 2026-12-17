@@ -40,9 +40,9 @@ Yes. **Preview** on the **Processing** page shows the result on the first 100 ro
 
 Not in the editor: it runs the configured steps in a fixed order designed so each step finds the columns it needs. A preset file written by hand runs its steps in the order of the file. See [Steps and their order](concepts/steps-and-order.md).
 
-## Why are the computed column functions in French?
+## Which language are the computed column functions in?
 
-They follow the function names of the French version of Excel (`SI`, `CONCATENER`, `ARRONDI`…). They stay the same in every interface language so that presets work for everyone. See [Computed column functions](reference/computed-functions.md).
+Both, like Excel: the editor shows `IF`, `CONCAT`, `ROUND`… in English and `SI`, `CONCATENER`, `ARRONDI`… in French, and accepts either. Presets store the French names, so they work for everyone whatever the interface language. See [Computed column functions](reference/computed-functions.md).
 
 ## How do I share presets with colleagues?
 
@@ -54,11 +54,11 @@ Yes. A preset is a plain-text `.toml` file, so it can be stored in Git or any ve
 
 ## Can a preset run automatically every day?
 
-Yes. **Configure execution** on the **Processing** page creates a Windows scheduled task, or a `.cmd` launcher you double-click. Flash-Excel does not need to be open, but your Windows session does. See [Schedule a preset](tasks/automate/schedule-a-preset.md).
+Yes. **Schedule or create a launcher** on the **Processing** page creates a Windows scheduled task, or a `.cmd` launcher you double-click. Flash-Excel does not need to be open, but your Windows session does. See [Schedule a preset](tasks/automate/schedule-a-preset.md).
 
 ## Why doesn't Flash-Excel run the schedule itself?
 
-Windows Task Scheduler does it better: a task survives a restart, runs without Flash-Excel being open and records each run's result. **Configure execution** creates that task for you. See [Schedule a preset](tasks/automate/schedule-a-preset.md).
+Windows Task Scheduler does it better: a task survives a restart, runs without Flash-Excel being open and records each run's result. **Schedule or create a launcher** creates that task for you. See [Schedule a preset](tasks/automate/schedule-a-preset.md).
 
 ## Can I run a preset from a script?
 

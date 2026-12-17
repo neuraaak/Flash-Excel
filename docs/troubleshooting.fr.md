@@ -94,7 +94,7 @@ Pour ouvrir un fichier existant sans relancer, utilisez **Données** › **À pa
 
 **Cause** — Le fichier de sortie (ou, plus rarement, le fichier source) est ouvert dans Excel ou un autre programme, qui le verrouille.
 
-**Solution** — Fermez le fichier dans Excel, puis relancez. Avec **Passer le fichier**, les autres fichiers de l'exécution sont traités quand même ; seul le fichier verrouillé doit être relancé.
+**Solution** — Fermez le fichier dans Excel, puis relancez. Avec **Passer**, les autres fichiers de l'exécution sont traités quand même ; seul le fichier verrouillé doit être relancé.
 
 ## Une étape ne trouve pas une colonne {#column-not-found}
 
@@ -242,7 +242,7 @@ Consultez [Fichier de préréglage](reference/preset-file.md#validation-errors).
 
 1. Ouvrez le **Planificateur de tâches**, puis **Bibliothèque du Planificateur de tâches** › **Flash-Excel**, et sélectionnez la tâche. Vérifiez **Heure de la dernière exécution** et **Résultat de la dernière exécution**.
 2. Ouvrez le fichier journal et cherchez à cette heure les lignes qui se terminent par *FAILED*.
-3. Si des chemins ont changé, recréez la tâche depuis **Configurer une exécution** sur la page **Traitement**.
+3. Si des chemins ont changé, recréez la tâche depuis **Planifier ou créer un lanceur** sur la page **Traitement**.
 
 Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
 

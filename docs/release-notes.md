@@ -2,6 +2,25 @@
 
 What changed for you in each version of Flash-Excel, newest first. Installers for every version are on the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases). To install the latest one, see [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
+## 1.7.0 — 2026-12-17
+
+### New
+
+- On the **Processing** page, each file of the list has a button to remove it without clearing the others.
+- The **Console** colours messages by level, highlights output paths and names, and has a **Copy log** button.
+- On the right of the footer, an icon and a label show the run status: **Idle**, **Processing…** with the time elapsed, **Done**, **Finished with errors** or **Stopped**.
+- **Add files** and drops now add to the list instead of replacing it, so you can gather files from several folders. A file already in the list is not added twice.
+- The run panel is laid out in three numbered cards (preset, output, on error). The output card previews the name of the first output file, the error choice explains its effect, and the footer of the panel shows the files done with compact counters.
+- Computed column functions have English names too (`IF`, `CONCAT`, `LEFT`…). The editor shows them in the interface language, and presets keep working in both. See [Computed column functions](reference/computed-functions.md).
+- When the update server can't be reached, Flash-Excel checks the latest release on GitHub and, when it is newer, links to its page.
+- Dragging files over the window shows where to drop them, and the list fills in at once.
+- After an update installs, Flash-Excel restarts on its own after a 3-second countdown. Close the updater window to skip the restart.
+
+### Fixed
+
+- Dragging a file over the window no longer makes it stutter.
+- A file dropped while the **Presets** page is open now loads into the preset editor too; only the **Processing** list used to get it.
+
 ## 1.6.1 — 2026-12-16
 
 ### New

@@ -240,7 +240,7 @@ See [Preset file format](reference/preset-file.md#validation-errors).
 
 1. Open **Task Scheduler**, then **Task Scheduler Library** › **Flash-Excel**, and select the task. Check **Last Run Time** and **Last Run Result**.
 2. Open the log file and look for lines ending in *FAILED* at that time.
-3. If paths changed, create the task again from **Configure execution** on the **Processing** page.
+3. If paths changed, create the task again from **Schedule or create a launcher** on the **Processing** page.
 
 See [Schedule a preset](tasks/automate/schedule-a-preset.md).
 

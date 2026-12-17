@@ -592,7 +592,7 @@ wheels = [
 
 [[package]]
 name = "ezcompiler"
-version = "5.0.0"
+version = "5.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ezplog" },
@@ -604,9 +604,9 @@ dependencies = [
     { name = "tomli-w" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/69/42/4f7f820fb2b98381ab2fce06dd53feb149cbfc0db21325dd54a6393e6739/ezcompiler-5.0.0.tar.gz", hash = "sha256:2f2013a7dbd0157c08d47d5e780e5ce44f92f3adea95cefed50bd3ebf2279d27", size = 305595, upload-time = "2026-12-16T18:05:32.797Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/85/f7/f19b7b53690722c56000a271c1130aedee2590b18017b9c2392efab86892/ezcompiler-5.2.0.tar.gz", hash = "sha256:ec6361cd7c107f76e7fea5660214ff2339116ec109e345afc6b3e6daf7fdb296", size = 318959, upload-time = "2026-12-17T19:11:26.234Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/48/de/12696fb2b04a441d6882fcea60bf72d886d69c425e0638edb99d5cf07389/ezcompiler-5.0.0-py3-none-any.whl", hash = "sha256:ed758e927c8a3290213609b448bb151805e1e2105ca15e7c21debfa26a190447", size = 198644, upload-time = "2026-12-16T18:05:31.247Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/9d/251558654faa02db513ff85f34852c724d2e116ef577a28c174c1e27a0ff/ezcompiler-5.2.0-py3-none-any.whl", hash = "sha256:5840e0dddc263b1e3fa5364c0e8cbba3693e81ca135fb31d9988269f41a3a347", size = 213270, upload-time = "2026-12-17T19:11:24.597Z" },
 ]
 
 [package.optional-dependencies]
@@ -636,7 +636,7 @@ wheels = [
 
 [[package]]
 name = "eztuf"
-version = "0.2.1"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bsdiff4" },
@@ -645,9 +645,9 @@ dependencies = [
     { name = "tuf" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/82/6d/94340f368bf738d7bcf9eac26a7b01f151767c38ec96d89fd82dad099296/eztuf-0.2.1.tar.gz", hash = "sha256:2b7d368c6f5f947fff16cd11a3076c2ba544bd430d32c34ee393c200a11eaeb1", size = 6674963, upload-time = "2026-12-16T17:49:11.091Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/30/b3240bb6cd63ec73e7eda9262af169cabbe63aaf126410477d0b78fe087f/eztuf-0.3.0.tar.gz", hash = "sha256:6de6dc2816fdfbcef08b30b49b45ffbbee0916923379b9362e1c570e7b7c638c", size = 6552563, upload-time = "2026-12-17T14:29:42.511Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6c/fd/e2e1a5152d7e484071f605e831e9fb4846f1afd31317dc659d5acf74bc40/eztuf-0.2.1-py3-none-any.whl", hash = "sha256:9ae945a477f05df460c5f3947b41fb077090601f3a52f1cf9c59ecd127d52e66", size = 6570508, upload-time = "2026-12-16T17:49:09.072Z" },
+    { url = "https://files.pythonhosted.org/packages/30/c3/779c6b03522dccda880f42f70138e64844a23935a66b62ba6a4f41105e67/eztuf-0.3.0-py3-none-any.whl", hash = "sha256:ce9762b340945118800107a3f105d7160b268a3769a76ac8411d0ac8acfa9d90", size = 6450632, upload-time = "2026-12-17T14:29:40.818Z" },
 ]
 
 [[package]]
@@ -691,7 +691,7 @@ wheels = [
 
 [[package]]
 name = "flash-excel"
-version = "1.6.1"
+version = "1.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "ezplog" },
@@ -751,7 +751,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "ezplog", specifier = ">=2.5.0,<3" },
-    { name = "eztuf", specifier = ">=0.2,<0.3" },
+    { name = "eztuf", specifier = ">=0.3,<0.4" },
     { name = "fastexcel", specifier = ">=0.21,<0.23" },
     { name = "polars", specifier = ">=2.0,<3" },
     { name = "pydantic", specifier = ">=2.12,<3" },

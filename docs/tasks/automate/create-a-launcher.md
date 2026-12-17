@@ -9,7 +9,7 @@ Save a `.cmd` file that runs a preset on the same files when you double-click it
 
 ## 📝 Steps
 
-1. On the **Processing** page, under **Scheduled and manual execution**, select **Configure execution**. The **Schedule or create a launcher** window opens.
+1. On the **Processing** page, at the bottom of the run panel's settings, select **Schedule or create a launcher**. The **Schedule or create a launcher** window opens.
 2. Check the **Execution name**, the **Input files** and the output settings: **Destination folder**, **Format** and **Naming pattern**.
 3. Select **Create a .cmd launcher**.
 4. In the save dialog, choose where to save the launcher. Its name defaults to the **Execution name**, with the `.cmd` extension. Keep that extension.

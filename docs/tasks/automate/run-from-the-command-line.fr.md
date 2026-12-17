@@ -5,7 +5,7 @@ Lancez un préréglage sur un ou plusieurs fichiers depuis une invite de command
 ## 🔧 Prérequis
 
 - Flash-Excel installé. Consultez la [prise en main](../../get-started.md).
-- Le chemin de l'exécutable Flash-Excel. Pour le trouver, ouvrez **Configurer une exécution** sur la page **Traitement** : la fenêtre affiche **Utilise l'application installée :** suivi du chemin.
+- Le chemin de l'exécutable Flash-Excel. Pour le trouver, ouvrez **Planifier ou créer un lanceur** sur la page **Traitement** : la fenêtre affiche **Utilise l'application installée :** suivi du chemin.
 - Un fichier de préréglage. Vos préréglages se trouvent dans `Documents\flash-excel\presets`, un fichier `.toml` par préréglage.
 
 ## 📝 Étapes

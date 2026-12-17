@@ -18,7 +18,7 @@ Flash-Excel laisse l'étape en cours se terminer, puis s'arrête avant l'étape 
 - Le fichier en cours de traitement n'est pas écrit s'il lui restait des étapes à appliquer, et il est marqué **Ignoré**.
 - Les fichiers pas encore atteints sont marqués **Ignoré**.
 
-Pour traiter les fichiers restants, sélectionnez **Charger un fichier**, choisissez uniquement ces fichiers, puis sélectionnez **Lancer le preset**. Consultez [Charger des fichiers sources](../files/load-source-files.md).
+Pour traiter les fichiers restants, sélectionnez **Effacer**, puis **Ajouter des fichiers**, choisissez uniquement ces fichiers, puis sélectionnez **Lancer le preset**. Consultez [Charger des fichiers sources](../files/load-source-files.md).
 
 ## ➡️ Étapes suivantes
 

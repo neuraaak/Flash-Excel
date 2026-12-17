@@ -2,7 +2,7 @@
 
 L'étape **Ajouter une colonne calculée** crée une nouvelle colonne à partir d'une formule, appelée *expression*. L'expression est calculée pour chaque ligne. Cette page liste tout ce qu'une expression peut contenir.
 
-Les noms de fonctions sont en français, d'après la version française d'Excel (`CONCATENER` pour `CONCAT`, `SI` pour `IF`). Saisissez-les exactement comme indiqué, en majuscules.
+Chaque fonction a un nom français, d'après la version française d'Excel, et un nom anglais : `SI` ou `IF`, `CONCATENER` ou `CONCAT`. L'éditeur les affiche dans la langue de l'interface, et vous pouvez saisir l'un ou l'autre. Les préréglages enregistrent les noms français, si bien qu'un préréglage se lit de la même façon quelle que soit la langue de la personne qui l'ouvre. Saisissez les noms en majuscules.
 
 ## Écrire une expression {#writing-an-expression}
 
@@ -56,6 +56,29 @@ Une expression doit utiliser au moins une colonne ou une fonction. Un littéral 
 - Une division par zéro donne une valeur infinie, pas une erreur.
 
 ## Fonctions {#functions}
+
+Cette page écrit les fonctions avec leur nom français. Le nom anglais de chacune :
+
+| Français | Anglais |
+| :------- | :------ |
+| `CONCATENER` | `CONCAT` |
+| `MAJUSCULE` | `UPPER` |
+| `MINUSCULE` | `LOWER` |
+| `GAUCHE` | `LEFT` |
+| `DROITE` | `RIGHT` |
+| `NBCAR` | `LEN` |
+| `SUPPRESPACE` | `TRIM` |
+| `ARRONDI` | `ROUND` |
+| `ABS` | `ABS` |
+| `MULTIPLIER` | `MULTIPLY` |
+| `AJOUTER` | `ADD` |
+| `ANNEE` | `YEAR` |
+| `MOIS` | `MONTH` |
+| `JOUR` | `DAY` |
+| `AUJOURD_HUI` | `TODAY` |
+| `SI` | `IF` |
+
+Un nom n'est lu comme une fonction que s'il est suivi d'une parenthèse ouvrante : une colonne appelée `YEAR` ou `LEFT` reste utilisable telle quelle.
 
 | Fonction      | Catégorie | Signature                                 | Résultat                                                |
 | :------------ | :-------- | :---------------------------------------- | :------------------------------------------------------ |

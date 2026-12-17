@@ -174,6 +174,7 @@ export default {
       for (const key of THEME_TOKENS) {
         if (tokens[key]) root.style.setProperty(`--${key}`, tokens[key]);
       }
+      root.style.colorScheme = this.mode === 'light' ? 'light' : 'dark';
     },
   },
 

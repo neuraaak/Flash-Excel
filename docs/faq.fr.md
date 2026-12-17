@@ -40,9 +40,9 @@ Oui. **Aperçu** sur la page **Traitement** affiche le résultat sur les 100 pre
 
 Pas dans l'éditeur : il exécute les étapes configurées dans un ordre fixe, conçu pour que chaque étape trouve les colonnes dont elle a besoin. Un fichier de préréglage écrit à la main exécute ses étapes dans l'ordre du fichier. Consultez [Étapes et ordre](concepts/steps-and-order.md).
 
-## Pourquoi les fonctions des colonnes calculées sont-elles en français ? {#why-are-the-computed-column-functions-in-french}
+## Dans quelle langue sont les fonctions des colonnes calculées ? {#why-are-the-computed-column-functions-in-french}
 
-Elles reprennent les noms de fonctions de la version française d'Excel (`SI`, `CONCATENER`, `ARRONDI`…). Elles restent les mêmes dans toutes les langues de l'interface, pour que les préréglages fonctionnent pour tout le monde. Consultez [Fonctions des colonnes calculées](reference/computed-functions.md).
+Les deux, comme Excel : l'éditeur affiche `SI`, `CONCATENER`, `ARRONDI`… en français et `IF`, `CONCAT`, `ROUND`… en anglais, et accepte les uns comme les autres. Les préréglages enregistrent les noms français, pour fonctionner chez tout le monde quelle que soit la langue de l'interface. Consultez [Fonctions des colonnes calculées](reference/computed-functions.md).
 
 ## Comment partager des préréglages avec des collègues ? {#how-do-i-share-presets-with-colleagues}
 
@@ -54,11 +54,11 @@ Oui. Un préréglage est un fichier texte `.toml` : il peut être stocké dans G
 
 ## Un préréglage peut-il s'exécuter automatiquement chaque jour ? {#can-a-preset-run-automatically-every-day}
 
-Oui. **Configurer une exécution** sur la page **Traitement** crée une tâche planifiée Windows, ou un lanceur `.cmd` à ouvrir d'un double-clic. Flash-Excel n'a pas besoin d'être ouvert, mais votre session Windows, si. Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
+Oui. **Planifier ou créer un lanceur** sur la page **Traitement** crée une tâche planifiée Windows, ou un lanceur `.cmd` à ouvrir d'un double-clic. Flash-Excel n'a pas besoin d'être ouvert, mais votre session Windows, si. Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
 
 ## Pourquoi Flash-Excel ne gère-t-il pas lui-même la planification ? {#why-doesnt-flash-excel-run-the-schedule-itself}
 
-Le Planificateur de tâches Windows le fait mieux : une tâche survit à un redémarrage, s'exécute sans que Flash-Excel soit ouvert et enregistre le résultat de chaque exécution. **Configurer une exécution** crée cette tâche pour vous. Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
+Le Planificateur de tâches Windows le fait mieux : une tâche survit à un redémarrage, s'exécute sans que Flash-Excel soit ouvert et enregistre le résultat de chaque exécution. **Planifier ou créer un lanceur** crée cette tâche pour vous. Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
 
 ## Puis-je lancer un préréglage depuis un script ? {#can-i-run-a-preset-from-a-script}
 
