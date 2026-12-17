@@ -533,7 +533,7 @@ export default {
         <div style="position:relative">
           <select style="appearance:none;-webkit-appearance:none;width:100%;height:34px;background:var(--surface_sunken);border:2px solid var(--border_subtle);border-radius:5px;color:var(--text_primary);font-family:inherit;font-size:13px;padding:0 30px 0 11px;cursor:pointer;outline:none;transition:border-color .12s"
             v-model="selectedPresetPath" @change="onPresetChange" :aria-label="i18n.t('proc.preset')">
-            <option value="" disabled>{{ i18n.t('proc.preset_ph') }}</option>
+            <option value="">{{ i18n.t('proc.preset_ph') }}</option>
             <option v-for="p in presets" :key="p.path" :value="p.path">
               {{ p.name }} — {{ p.label }} — {{ p.step_count }} {{ i18n.t('proc.actions') }}
             </option>
