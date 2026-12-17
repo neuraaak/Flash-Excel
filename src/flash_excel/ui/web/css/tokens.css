@@ -50,8 +50,3 @@
   --text-md: var(--fs-md);
   --text-lg: var(--fs-lg);
 }
-
-[data-density="compact"] {
-  --ctl-h: 30px; --row-h: 28px; --gap: 10px; --pad-x: 16px; --fs-md: 12px;
-  --col-presets: 220px;
-}
