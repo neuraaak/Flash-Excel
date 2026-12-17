@@ -495,6 +495,10 @@ class FlashExcelAPI:
         the application cannot read are skipped rather than failing the whole
         drop, since a user dragging a folder's contents catches stray ones.
 
+        Sends ``files_dropped`` with the queue rows at once, then
+        ``file_schema`` once the first readable file's columns are known, and
+        ``file_rejected`` for each file found unreadable on the way.
+
         Args:
             event: The DOM drop event relayed by pywebview.
         """
@@ -509,19 +513,28 @@ class FlashExcelAPI:
         files: list[dict] = []
         for path in paths:
             try:
-                if files:
-                    files.append(self._file_summary(Path(path)))
-                    continue
-                # The first one the application can read is the file the step
-                # editors take their columns from, so it is loaded in full.
-                loaded = self._load_file_path(path)
-                if loaded["ok"]:
-                    files.append(loaded["data"])
+                files.append(self._file_summary(Path(path)))
             except Exception as exc:
                 log("WARNING", f"dropped file ignored: {Path(path).name}: {exc}")
+        if not files:
+            return
 
-        if files:
-            self._push("files_dropped", {"files": files})
+        # The queue rows go out first: they need only each file's name and
+        # size, while reading the columns of a large workbook takes seconds.
+        self._push("files_dropped", {"files": files})
+
+        # The first file the application can read is the one the step editors
+        # take their columns from, so it is loaded in full.
+        for file in files:
+            loaded = self._load_file_path(file["path"])
+            if loaded["ok"]:
+                self._push("file_schema", {"file": loaded["data"]})
+                return
+            log(
+                "WARNING",
+                f"dropped file ignored: {file['file_name']}: {loaded['error']}",
+            )
+            self._push("file_rejected", {"path": file["path"]})
 
     @staticmethod
     def _file_summary(path: Path) -> dict:

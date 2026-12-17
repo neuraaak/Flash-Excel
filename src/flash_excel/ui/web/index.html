@@ -49,6 +49,34 @@
 </head>
 
 <body>
+  <!-- Full-window drop target, shown only while files are dragged over the
+       window. Python binds its drop handler here (see ui/app.py): it must stay
+       outside #app and keep the same id. -->
+  <div id="drop-overlay" class="drop-overlay" aria-hidden="true">
+    <div class="drop-card">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+      <span class="drop-label">Drop your files</span>
+    </div>
+  </div>
+  <script>
+    // Drag feedback stays in the page: no call to Python until the drop itself.
+    (() => {
+      const overlay = document.getElementById('drop-overlay');
+      const carriesFiles = e => Array.from(e.dataTransfer?.types || []).includes('Files');
+      const hide = () => overlay.classList.remove('active');
+      document.addEventListener('dragenter', e => { if (carriesFiles(e)) overlay.classList.add('active'); });
+      document.addEventListener('dragover', e => {
+        if (!carriesFiles(e)) return;
+        e.preventDefault();  // otherwise the browser opens the file instead of dropping it
+        e.dataTransfer.dropEffect = 'copy';
+      });
+      // The overlay's children ignore the pointer, so leaving the overlay means
+      // leaving the window.
+      overlay.addEventListener('dragleave', hide);
+      document.addEventListener('drop', e => { if (carriesFiles(e)) e.preventDefault(); hide(); });
+    })();
+  </script>
+
   <div id="app">
     <div style="display:flex;align-items:center;justify-content:center;height:100%;color:#7a869e;font-size:13px;">
       Loading…
@@ -56,7 +84,7 @@
   </div>
 
   <script type="module">
-    import { createApp } from './js/vendor/vue.esm-browser.prod.js';
+    import { createApp, watchEffect } from './js/vendor/vue.esm-browser.prod.js';
     import AppShell from './js/components/AppShell.js';
     import PresetsPage from './js/pages/Presets.js';
     import ProcessingPage from './js/pages/Processing.js';
@@ -128,6 +156,9 @@
       ]);
     }
     await initTheme();
+    // The overlay lives outside the Vue app; only its label follows the language.
+    const dropLabel = document.querySelector('#drop-overlay .drop-label');
+    watchEffect(() => { dropLabel.textContent = i18n.t('drop.overlay'); });
     createApp(App).mount('#app');
   </script>
 </body>

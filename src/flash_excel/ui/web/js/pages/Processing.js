@@ -267,6 +267,12 @@ export default {
     },
 
     onFlashEvent(type, data) {
+      // Queue events come from a drop, not from a run: they must not mark a
+      // row as running.
+      if (type === 'files_dropped') { this.handleDroppedFilesEvent(data); return; }
+      if (type === 'file_schema') { this.handleFileSchemaEvent(data); return; }
+      if (type === 'file_rejected') { this.handleFileRejectedEvent(data); return; }
+
       // Every backend event carries the file it belongs to, so a batch
       // updates its own queue row and never the one before it.
       const file = this.fileStates[data.file_index];
@@ -277,7 +283,6 @@ export default {
         case 'done': this.handleDoneEvent(data, file); break;
         case 'batch_done': this.handleBatchDoneEvent(data); break;
         case 'error': this.handleErrorEvent(data, file); break;
-        case 'files_dropped': this.handleDroppedFilesEvent(data); break;
         case 'log': this.handleLogEvent(data); break;
       }
     },
@@ -320,6 +325,20 @@ export default {
         this.files = data.files;
         this.resetRun();
       }
+    },
+
+    // The columns of the first readable file arrive after its row.
+    handleFileSchemaEvent(data) {
+      const index = this.files.findIndex(f => f.path === data.file.path);
+      if (index !== -1) this.files.splice(index, 1, data.file);
+    },
+
+    handleFileRejectedEvent(data) {
+      if (this.runState === 'running') return;
+      const index = this.files.findIndex(f => f.path === data.path);
+      if (index === -1) return;
+      this.files.splice(index, 1);
+      this.fileStates.splice(index, 1);
     },
 
     handleLogEvent(data) {
@@ -404,7 +423,7 @@ export default {
               <span class="file-name">{{ file.file_name }}</span>
               <span class="file-size">{{ fileSizeLabel(file.size_bytes) }}</span>
             </div>
-            <div v-if="i === 0" class="file-sub">{{ file.columns?.length ?? 0 }} {{ i18n.t('proc.columns') }}</div>
+            <div v-if="i === 0" class="file-sub">{{ file.columns?.length ? file.columns.length + ' ' + i18n.t('proc.columns') : '…' }}</div>
             <div class="file-prog"><i :style="{ width: (fileStates[i]?.progress ?? 0) + '%' }"></i></div>
           </div>
           <div class="file-right">

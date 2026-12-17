@@ -55,6 +55,7 @@ export default {
   'footer.status_done': 'Terminé · {elapsed}s',
   'footer.status_error': 'Terminé avec des erreurs · {elapsed}s',
   'footer.status_stopped': 'Arrêté',
+  'drop.overlay': 'Déposez vos fichiers pour les charger',
   'update.to': 'Mettre à jour vers',
   'update.updating': 'Mise à jour…',
   'update.unreachable': 'Serveur de mise à jour injoignable',

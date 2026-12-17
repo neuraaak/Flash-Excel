@@ -268,12 +268,46 @@ def test_on_file_drop_loads_the_real_paths(monkeypatch, tmp_path):
         }
     )
 
-    assert events[0][0] == "files_dropped"
+    assert [event for event, _ in events] == ["files_dropped", "file_schema"]
     files = events[0][1]["files"]
     assert [f["file_name"] for f in files] == ["a.csv", "b.csv"]
-    # Only the first is read in full: it feeds the step editors.
-    assert files[0]["columns"] == ["name", "value"]
-    assert files[1]["columns"] == []
+    # The rows go out before any file is read, so the queue shows at once.
+    assert [f["columns"] for f in files] == [[], []]
+    # Then only the first is read in full: it feeds the step editors.
+    loaded = events[1][1]["file"]
+    assert loaded["path"] == files[0]["path"]
+    assert loaded["columns"] == ["name", "value"]
+
+
+def test_on_file_drop_rejects_an_unreadable_first_file(monkeypatch, tmp_path):
+    """A file that fails to read gives its place to the next one."""
+    broken = tmp_path / "broken.xlsx"
+    broken.write_bytes(b"not a workbook")
+    good = tmp_path / "b.csv"
+    good.write_text("name\nAda\n", encoding="utf-8")
+
+    api = FlashExcelAPI()
+    events: list[tuple[str, dict]] = []
+    monkeypatch.setattr(api, "_push", lambda event, data: events.append((event, data)))
+
+    api.on_file_drop(
+        {
+            "dataTransfer": {
+                "files": [
+                    {"name": "broken.xlsx", "pywebviewFullPath": str(broken)},
+                    {"name": "b.csv", "pywebviewFullPath": str(good)},
+                ]
+            }
+        }
+    )
+
+    assert [event for event, _ in events] == [
+        "files_dropped",
+        "file_rejected",
+        "file_schema",
+    ]
+    assert events[1][1]["path"] == str(broken)
+    assert events[2][1]["file"]["file_name"] == "b.csv"
 
 
 def test_on_file_drop_skips_what_it_cannot_read(monkeypatch, tmp_path):

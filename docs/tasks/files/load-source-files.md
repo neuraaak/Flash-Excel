@@ -18,7 +18,9 @@ Load the Excel or CSV files you want to transform on the **Processing** page. Yo
 === "Drag and drop"
 
     1. In the sidebar, select **Processing**.
-    2. Drag one or several files from the Windows Explorer and drop them onto the window.
+    2. Drag one or several files from the Windows Explorer over the window: it shows **Drop your files to load them**. Drop them anywhere.
+
+    The files appear in the list at once; the number of columns of the first one follows a moment later.
 
     Files Flash-Excel cannot read are left out of the list.
 

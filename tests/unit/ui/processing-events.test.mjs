@@ -117,3 +117,28 @@ test('the run state reaches the footer status', () => {
   Processing.watch.runState.call(instance, 'done');
   assert.deepEqual([instance.runStatus.state, instance.runStatus.elapsed], ['done', 1.5]);
 });
+
+test('a drop never marks a queue row as running', () => {
+  const instance = page();
+  instance.runState = 'idle';
+  instance.onFlashEvent('files_dropped', { file_index: 0, files: [{ path: 'a.csv', columns: [] }, { path: 'b.csv', columns: [] }] });
+  instance.onFlashEvent('file_schema', { file_index: 0, file: { path: 'a.csv', columns: ['x'] } });
+  assert.deepEqual(instance.fileStates.map(f => f.status), ['pending', 'pending']);
+});
+
+test('the schema read after a drop fills in its own row', () => {
+  const instance = page();
+  instance.runState = 'idle';
+  instance.onFlashEvent('files_dropped', { files: [{ path: 'a.csv', columns: [] }, { path: 'b.csv', columns: [] }] });
+  instance.onFlashEvent('file_schema', { file: { path: 'b.csv', columns: ['x', 'y'] } });
+  assert.deepEqual(instance.files.map(f => f.columns), [[], ['x', 'y']]);
+});
+
+test('a dropped file found unreadable leaves the queue', () => {
+  const instance = page();
+  instance.runState = 'idle';
+  instance.onFlashEvent('files_dropped', { files: [{ path: 'bad.xlsx' }, { path: 'b.csv' }] });
+  instance.onFlashEvent('file_rejected', { path: 'bad.xlsx' });
+  assert.deepEqual(instance.files.map(f => f.path), ['b.csv']);
+  assert.equal(instance.fileStates.length, 1);
+});

@@ -55,6 +55,7 @@ export default {
   'footer.status_done': 'Done · {elapsed}s',
   'footer.status_error': 'Finished with errors · {elapsed}s',
   'footer.status_stopped': 'Stopped',
+  'drop.overlay': 'Drop your files to load them',
   'update.to': 'Update to',
   'update.updating': 'Updating…',
   'update.unreachable': 'Update server unreachable',

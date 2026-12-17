@@ -150,7 +150,8 @@ export default {
     // too. Without a listener here the Python side would still have swapped
     // the loaded file, with nothing on screen saying so.
     window.flashEvent = (type, data) => {
-      if (type === 'files_dropped' && data.files?.length) this.acceptFile(data.files[0]);
+      // The columns come with file_schema, once the first readable file is read.
+      if (type === 'file_schema') this.acceptFile(data.file);
     };
   },
 

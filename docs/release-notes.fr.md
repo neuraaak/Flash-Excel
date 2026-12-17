@@ -11,6 +11,11 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 - Le pied de page affiche l'état du traitement : **Prêt**, **Traitement…** avec le temps écoulé, **Terminé**, **Terminé avec des erreurs** ou **Arrêté**.
 - Le panneau d'exécution compte les **Fichiers traités** du lot.
 - Les fonctions des colonnes calculées ont aussi un nom anglais (`IF`, `CONCAT`, `LEFT`…). L'éditeur les affiche dans la langue de l'interface, et les presets fonctionnent dans les deux. Voir [Fonctions des colonnes calculées](reference/computed-functions.md).
+- Faire glisser des fichiers sur la fenêtre indique où les déposer, et la liste se remplit tout de suite.
+
+### Corrections {#fixed}
+
+- Faire glisser un fichier sur la fenêtre ne la fait plus saccader.
 
 ## 1.6.1 — 2026-12-16 {#161-2026-12-16}
 
@@ -19,7 +24,7 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 - `Flash-Excel.exe update` vérifie les mises à jour manuellement, affiche la progression du téléchargement et ouvre l'installateur natif. Ajoutez `--debug` pour diagnostiquer les erreurs de réseau, de proxy ou de certificat dans la console.
 - Quand le serveur de mise à jour est injoignable, le pied de page l'indique au lieu de ne rien afficher. Survolez le message pour voir l'erreur.
 
-### Corrections {#fixed}
+### Corrections {#fixed_1}
 
 - **Réordonner les colonnes** synchronise désormais sa liste et son compteur avec les colonnes disponibles après les actions précédentes. Les nouvelles colonnes apparaissent à la fin, tandis que l'ordre choisi pour les autres est conservé.
 - Les préréglages dont l'ordre des colonnes est partiel affichent la liste complète à l'ouverture et la conservent au prochain clic sur **Enregistrer**.

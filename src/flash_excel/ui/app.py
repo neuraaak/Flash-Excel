@@ -47,18 +47,21 @@ def run() -> None:
     if window is None:
         raise RuntimeError("pywebview could not create the main window")
 
-    # Bound to the body rather than the drop zone: pywebview resolves "body"
-    # through document.body on every call, so the handler survives the Vue
-    # re-render that replaces the zone once files are loaded. dragover must
-    # preventDefault, or the browser navigates to the file instead of
-    # emitting a drop.
+    # Bound to the static #drop-overlay of index.html rather than to the body.
+    # pywebview serialises the whole event, DOM target included, before
+    # relaying it, so on the body every drop copied the entire page. The
+    # overlay sits outside the Vue app, so the binding survives re-renders, and
+    # it holds a single icon and label. dragover is handled in index.html in
+    # plain JS: through pywebview it cost one serialised round trip to Python
+    # every few milliseconds while a file hovered, which made the window stutter.
     def _bind_drop() -> None:
+        overlay = window.dom.get_element("#drop-overlay")
+        if overlay is None:
+            log("ERROR", "drop overlay missing from index.html; drag and drop is off")
+            return
         # ty: Event.__iadd__ only declares a plain Callable, not the
         # DOMEventHandler it also accepts.
-        body = window.dom.body
-        swallow = DOMEventHandler(lambda _event: None, prevent_default=True)
-        body.events.dragover += swallow  # ty: ignore[unsupported-operator]
-        body.events.drop += DOMEventHandler(  # ty: ignore[unsupported-operator]
+        overlay.events.drop += DOMEventHandler(  # ty: ignore[unsupported-operator]
             api.on_file_drop, prevent_default=True
         )
 

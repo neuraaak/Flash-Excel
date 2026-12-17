@@ -191,3 +191,20 @@ svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .toast { animation: none; }
 }
+
+/* Drop overlay (index.html): only the overlay itself takes the pointer, so its
+   dragleave fires when the file leaves the window, not when it crosses a child. */
+.drop-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  display: none; align-items: center; justify-content: center;
+  padding: 18px;
+  background: color-mix(in srgb, var(--surface_sunken) 72%, transparent);
+}
+.drop-overlay.active { display: flex; }
+.drop-overlay * { pointer-events: none; }
+.drop-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 100%;
+  border: 2px dashed var(--accent_brand); border-radius: 14px;
+  color: var(--accent_brand); font-size: 15px; font-weight: 600;
+}
