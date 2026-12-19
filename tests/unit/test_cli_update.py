@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
+from eztuf.exceptions import RepositoryError
 from rich.text import Text
 
 from flash_excel.cli import main
@@ -100,6 +101,16 @@ def test_update_surfaces_network_signature_and_installer_errors(phase, updater, 
     output = capsys.readouterr()
     assert f"{phase}: proxy, certificate or signature error" in output.err
     assert "is up to date" not in output.out
+
+
+def test_repository_error_stops_manual_update(updater, capsys):
+    _generated, client = updater
+    client.check_for_updates.side_effect = RepositoryError("Invalid metadata")
+    assert main(["update"]) == 1
+    output = capsys.readouterr()
+    assert "Invalid metadata" in output.err
+    assert "is up to date" not in output.out
+    client.download_and_apply_update.assert_not_called()
 
 
 @pytest.mark.parametrize("exit_early", [False, True])
