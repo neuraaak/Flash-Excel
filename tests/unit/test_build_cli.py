@@ -69,11 +69,12 @@ def test_v5_generated_updater_exposes_the_bridge_api(
     with pytest.raises(SystemExit):
         check_and_apply(skip_confirmation=True)
     client.download_and_apply_update.assert_called_once_with(
+        confirm=updater["_confirm"],
         skip_confirmation=True,
         gui=True,
         gui_theme=settings.GUI_THEME,
         gui_accent=settings.GUI_ACCENT,
-        restart_command=[sys.executable],
+        restart_command=None,
     )
     assert (client_dir / "root.json").read_text(encoding="utf-8") == "{}"
 

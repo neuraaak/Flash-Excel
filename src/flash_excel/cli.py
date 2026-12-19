@@ -155,7 +155,7 @@ def update_command(
         typer.echo(f"Current version: {update.VERSION}")
         typer.echo(f"Checking update repository: {update.UPDATE_URL}")
         typer.echo(f"Native updater: {binary.name}")
-        # Reuse the generated bootstrap and reachability probe. The public
+        # Reuse the generated client with refresh_required=True. The public
         # check_and_apply wrapper does not expose progress or disable fallback.
         client = update._make_client()
         try:
@@ -186,6 +186,7 @@ def update_command(
                 last_percent = percent
 
         try:
+            # Do not replay the update subcommand when the installer restarts us.
             client.download_and_apply_update(
                 skip_confirmation=True,
                 progress_hook=progress,
