@@ -2,12 +2,12 @@
  "signatures": [
   {
    "keyid": "1ad86f04aeab27b0fa72ac0e9744efc449cd2cca56841e7bd531c5a992204eea",
-   "sig": "c249eb6853905519b3a164662f7d71c6618e349508e26e60be8a1ab5ca8850a7f6fea125c43e134040ca98258a447161ba9660ad694eafa0eb6a307485024d08"
+   "sig": "2da5cf9a63accd300e043a091334682acf165c07c1be5351897491a0b932118999356b2ccd9dd7e1b2ddf5cc44e65d84678a31c4ce8f801487ce780d521a6005"
   }
  ],
  "signed": {
   "_type": "targets",
-  "expires": "2027-12-17T23:51:50Z",
+  "expires": "2027-12-19T23:32:10Z",
   "spec_version": "1.0.31",
   "targets": {
    "Flash-Excel-1.5.0.patch": {
@@ -165,6 +165,32 @@
      "sha256": "d1ac726eda36acc9cee7feedc00b57faca0d4a2f80399489b6b8bf0da6814bba"
     },
     "length": 108902715
+   },
+   "Flash-Excel-1.7.2.patch": {
+    "custom": {
+     "tufup": {
+      "tar_hash": "27098a36089218a952086badd6879bebc1648fe6f5057309949981d1fbd6e6b8",
+      "tar_hash_algorithm": "sha256",
+      "tar_size": 280872960
+     },
+     "user": null
+    },
+    "hashes": {
+     "sha256": "b187aa99950edfa457d087d997bf5bd9527b228b5e1615d3bde4b4d529c82c4c"
+    },
+    "length": 606870
+   },
+   "Flash-Excel-1.7.2.tar.gz": {
+    "custom": {
+     "tufup": {
+      "required": false
+     },
+     "user": null
+    },
+    "hashes": {
+     "sha256": "1a74bcc52b21e535b8792371f2eb4c1d4b9de8c3dc72fe62d6c3b54cdb4c4e40"
+    },
+    "length": 108981935
    },
    "flash-excel-1.2.0.tar.gz": {
     "custom": {
@@ -335,6 +361,6 @@
     "length": 96953466
    }
   },
-  "version": 16
+  "version": 17
  }
 }
