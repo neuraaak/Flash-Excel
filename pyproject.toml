@@ -82,7 +82,7 @@ test = [
 docs = [
     # Zensical reads mkdocs.yml as is; search and section indexes are built
     # in. Capped below 0.1 by zensical-i18n, which hooks into its internals.
-    "zensical>=0.0.74,<0.1",
+    "zensical>=0.0.74,<0.2",
     # Bilingual site: Zensical has no i18n yet (zensical/backlog#2), so this
     # wrapper runs one Zensical build per language and merges them, with the
     # mkdocs-static-i18n settings of mkdocs.yml.
