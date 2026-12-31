@@ -18,7 +18,8 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --frozen --group dev
-      - run: uv run --frozen build.py --compiler Nuitka --skip-installer --skip-release
+      - run: choco install innosetup --no-progress -y
+      - run: uv run --frozen build.py --skip-release
         env:
           PYTHONUTF8: "1"
       - name: Compiler log
@@ -27,13 +28,70 @@ jobs:
         run: |
           for f in "$RUNNER_TEMP" "$TEMP" "$TMP"; do ls -t "$f"/ezcompiler-nuitka-*.log 2>/dev/null; done | sort -u | head -1 | xargs -r tail -n 60
           find dist -maxdepth 3 | head -60
-      - name: Smoke test
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: nuitka-dist
+          path: dist
+          retention-days: 3
+
+  upgrade:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [updater, installer]
+    steps:
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install 1.7.2, upgrade it, use it
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ matrix.mode }}
+          PYTHONUTF8: "1"
         run: |
-          $exe = Get-ChildItem dist -Recurse -Include "Flash-Excel.exe", "main.exe" | Select-Object -First 1
-          Write-Host "exe: $($exe.FullName)"
-          "size MB: " + [int]((Get-ChildItem $exe.Directory -Recurse | Measure-Object Length -Sum).Sum / 1MB)
-          foreach ($f in "root.json", "bin/assets", "flash_excel/ui/web/index.html") { "$f : " + (Test-Path (Join-Path $exe.Directory $f)) }
+          gh run download $env:GITHUB_RUN_ID -R $env:GITHUB_REPOSITORY -n nuitka-dist -D new
+          gh release download v1.7.2 -R $env:GITHUB_REPOSITORY -p "*-setup.exe" -D old
+          $silent = "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER"
+          Start-Process (Get-Item old\*.exe).FullName -ArgumentList $silent -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Flash-Excel.exe | Select-Object -First 1
+          $dir = $exe.Directory.FullName
+          function Files($d) { Get-ChildItem $d -Recurse -File | ForEach-Object { [IO.Path]::GetRelativePath($d, $_.FullName) } }
+          "1.7.2 in $dir : $((Files $dir).Count) files"
+          $src = (Get-ChildItem new -Recurse -Filter Flash-Excel.exe | Select-Object -First 1).Directory.FullName
+          $want = @{}
+          foreach ($f in Files $src) { $want[$f] = (Get-FileHash (Join-Path $src $f)).Hash }
+          if ($env:MODE -eq "updater") {
+            # What the installed 1.7.2 does once the archive is downloaded.
+            @'
+          import sys
+          from eztuf.updater import install_gui_update
+          src, dst = sys.argv[1:]
+          install_gui_update(src, dst, app_name="Flash-Excel", current_version="1.7.2",
+                             new_version="1.8.0", auto_start=True, restart_command=[])
+          '@ | Set-Content -Encoding utf8 upgrade.py
+            uv run --no-project --python 3.14 --with eztuf==1.0.0 python upgrade.py $src $dir
+            "updater handoff: exit $LASTEXITCODE"
+            Start-Sleep 60
+            Get-ChildItem $env:TEMP -Filter "eztuf-install-*" | ForEach-Object { Get-ChildItem $_ -File | Where-Object Extension -in ".json", ".log" | ForEach-Object { $_.Name; Get-Content $_ -Tail 15 } }
+          } else {
+            Start-Process (Get-ChildItem new -Recurse -Filter "*-setup.exe" | Select-Object -First 1).FullName -ArgumentList $silent -Wait
+          }
+          $failed = 0
+          $now = Files $dir
+          "missing or different after the upgrade:"
+          $bad = $want.Keys | Where-Object { -not (Test-Path (Join-Path $dir $_)) -or $want[$_] -ne (Get-FileHash (Join-Path $dir $_)).Hash }
+          $bad | Select-Object -First 10; if ($bad) { $failed++ }
+          $stale = $now | Where-Object { -not $want.ContainsKey($_) }
+          "left over from 1.7.2: $($stale.Count) files, MB: " + [int](($stale | ForEach-Object { (Get-Item (Join-Path $dir $_)).Length } | Measure-Object -Sum).Sum / 1MB)
+          $stale | Select-Object -First 60
+          $exe = Get-Item (Join-Path $dir "Flash-Excel.exe")
+          Set-Location (New-Item -ItemType Directory work)
           @("Name;City", " ann ;Paris", "bob;Lyon", "bob;Lyon") | Set-Content -Encoding utf8 in.csv
           @'
           [meta]
@@ -50,7 +108,6 @@ jobs:
           target = "Up"
           expression = "UPPER(City)"
           '@ | Set-Content -Encoding utf8 smoke.toml
-          $failed = 0
           $ErrorActionPreference = "Continue"
           foreach ($a in @(@("--version"), @("--help"), @("--preset", "smoke.toml", "--input", "in.csv", "--output", "$PWD\out", "--format", "xlsx"), @("--preset", "smoke.toml", "--input", "$PWD\out\in_clean.xlsx", "--output", "$PWD\again", "--format", "csv"), @("update", "--debug"))) {
             $p = Start-Process $exe.FullName -ArgumentList $a -PassThru -NoNewWindow -RedirectStandardOutput o.txt -RedirectStandardError e.txt
@@ -77,5 +134,5 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: nuitka-window
-          path: window.png
+          name: window-${{ matrix.mode }}
+          path: work/window.png
