@@ -1,0 +1,7 @@
+# Settings of pnpm; the project has a single package.
+audit:
+  ignore:
+    # @vue/server-renderer < 3.5.42 (XSS when rendering on a server). Installed
+    # with vue, but not reachable: the application ships the browser build,
+    # which does not contain it. Exit: vue >= 3.5.42.
+    - GHSA-g2v6-rqmx-r4w6

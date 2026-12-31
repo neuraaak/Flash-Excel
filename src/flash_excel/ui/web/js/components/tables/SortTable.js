@@ -1,34 +1,57 @@
-export default {
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
+export default defineComponent({
   name: 'SortTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
-  data() { return { rows: [] }; },
+  data() {
+    return { rows: [] };
+  },
   computed: {
-    usedCols() { return new Set(this.rows.map(r => r.col).filter(Boolean)); },
-    availableForNew() { return this.columns.filter(c => !this.usedCols.has(c)); },
+    usedCols() {
+      return new Set(this.rows.map((r) => r.col).filter(Boolean));
+    },
+    availableForNew() {
+      return this.columns.filter((c) => !this.usedCols.has(c));
+    },
   },
   watch: {
     payload: {
-      immediate: true, handler(v) {
+      immediate: true,
+      handler(v) {
         const by = v.by || [];
         const desc = v.descending;
         this.rows = by.map((col, i) => ({ col, desc: Array.isArray(desc) ? !!desc[i] : !!desc }));
-      }
+      },
     },
   },
   methods: {
     emit() {
-      const valid = this.rows.filter(r => r.col);
-      this.$emit('update:payload', { action: 'sort_rows', by: valid.map(r => r.col), descending: valid.map(r => r.desc) });
+      const valid = this.rows.filter((r) => r.col);
+      this.$emit('update:payload', {
+        action: 'sort_rows',
+        by: valid.map((r) => r.col),
+        descending: valid.map((r) => r.desc),
+      });
     },
-    availableForRow(row) { return this.columns.filter(c => c === row.col || !this.usedCols.has(c)); },
-    setDir(i, desc) { this.rows[i].desc = desc; this.emit(); },
+    availableForRow(row) {
+      return this.columns.filter((c) => c === row.col || !this.usedCols.has(c));
+    },
+    setDir(i, desc) {
+      this.rows[i].desc = desc;
+      this.emit();
+    },
     addRow() {
       const next = this.availableForNew[0] || this.columns[0] || '';
       this.rows.push({ col: next, desc: false });
       this.emit();
     },
-    removeRow(i) { this.rows.splice(i, 1); this.emit(); },
+    removeRow(i) {
+      this.rows.splice(i, 1);
+      this.emit();
+    },
   },
   template: `
     <div>
@@ -57,4 +80,4 @@ export default {
       <div class="panel-hint">{{ $t('table.sort_hint') }}</div>
     </div>
   `,
-};
+});

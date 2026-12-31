@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  FUNCTIONS, canonicalFormula, fnHint, fnLabel, localizeFormula,
+  FUNCTIONS,
+  canonicalFormula,
+  fnHint,
+  fnLabel,
+  localizeFormula,
 } from '../../../src/flash_excel/ui/web/js/formula-i18n.js';
 
 test('every function round-trips between the two languages', () => {
@@ -15,8 +19,8 @@ test('every function round-trips between the two languages', () => {
 });
 
 test('English and French names are unique', () => {
-  assert.equal(new Set(FUNCTIONS.map(f => f.name)).size, FUNCTIONS.length);
-  assert.equal(new Set(FUNCTIONS.map(f => f.en)).size, FUNCTIONS.length);
+  assert.equal(new Set(FUNCTIONS.map((f) => f.name)).size, FUNCTIONS.length);
+  assert.equal(new Set(FUNCTIONS.map((f) => f.en)).size, FUNCTIONS.length);
 });
 
 test('nested calls are all translated', () => {
@@ -27,7 +31,10 @@ test('nested calls are all translated', () => {
 });
 
 test('a column named like a function is not a call and stays as it is', () => {
-  assert.equal(localizeFormula('CONCAT(YEAR, LEFT(LEFT, 1))', 'fr'), 'CONCATENER(YEAR, GAUCHE(LEFT, 1))');
+  assert.equal(
+    localizeFormula('CONCAT(YEAR, LEFT(LEFT, 1))', 'fr'),
+    'CONCATENER(YEAR, GAUCHE(LEFT, 1))',
+  );
 });
 
 test('quoted text and bracketed columns are left alone', () => {
@@ -57,13 +64,16 @@ test('empty and missing formulas give an empty text', () => {
 });
 
 test('the stored form is always French', () => {
-  assert.equal(canonicalFormula('IF(TODAY() > d, "late", "ok")'), 'SI(AUJOURD_HUI() > d, "late", "ok")');
+  assert.equal(
+    canonicalFormula('IF(TODAY() > d, "late", "ok")'),
+    'SI(AUJOURD_HUI() > d, "late", "ok")',
+  );
   assert.equal(canonicalFormula('SI(a, 1, 0)'), 'SI(a, 1, 0)');
 });
 
 test('labels and hints follow the locale', () => {
-  const today = FUNCTIONS.find(f => f.name === 'AUJOURD_HUI');
-  const si = FUNCTIONS.find(f => f.name === 'SI');
+  const today = FUNCTIONS.find((f) => f.name === 'AUJOURD_HUI');
+  const si = FUNCTIONS.find((f) => f.name === 'SI');
   assert.equal(fnLabel(today, 'fr'), "AUJOURD'HUI");
   assert.equal(fnLabel(today, 'en'), 'TODAY');
   assert.equal(fnHint(si, 'fr'), 'SI(cond, alors, sinon)');

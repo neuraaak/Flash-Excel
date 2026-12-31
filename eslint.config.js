@@ -4,15 +4,7 @@ const globals = require('globals');
 module.exports = [
   js.configs.recommended,
   {
-    languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: 'module',
-      globals: {
-        ...globals.browser,
-        // Injected by pywebview into the page, not by the browser.
-        pywebview: 'readonly',
-      },
-    },
+    languageOptions: { ecmaVersion: 2022, sourceType: 'module' },
     rules: {
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-var': 'error',
@@ -29,7 +21,34 @@ module.exports = [
     },
   },
   {
-    // Vendored third-party bundles (Vue, Tailwind, Lucide): not ours to lint.
-    ignores: ['src/flash_excel/ui/web/js/vendor/', 'node_modules/'],
+    files: ['src/flash_excel/ui/web/js/**/*.js'],
+    languageOptions: {
+      // `pywebview` is injected into the page by pywebview, not by the browser.
+      globals: { ...globals.browser, pywebview: 'readonly' },
+    },
+  },
+  {
+    files: ['docs/javascripts/**/*.js'],
+    languageOptions: {
+      // Loaded as classic scripts: `document$` is the page stream of Zensical,
+      // `Tablesort` the vendored library.
+      sourceType: 'script',
+      globals: { ...globals.browser, document$: 'readonly', Tablesort: 'readonly' },
+    },
+  },
+  {
+    files: ['tests/**/*.mjs'],
+    // `document` is a stand-in the tests install.
+    languageOptions: { globals: { ...globals.node, document: 'readonly' } },
+  },
+  {
+    // The ESLint configurations themselves.
+    files: ['*.js'],
+    languageOptions: { sourceType: 'commonjs', globals: globals.node },
+  },
+  {
+    // Vendored third-party bundles (Vue, Tailwind, Lucide, tablesort): not
+    // ours to lint. The other folders hold generated files.
+    ignores: ['**/vendor/', '.venv/', 'site/', '.zensical-i18n/', 'build/', 'dist/', 'htmlcov/'],
   },
 ];

@@ -29,12 +29,15 @@ Source code uses a `src/` layout (`src/flash_excel`). Every development command
 is a [Poe the Poet](https://poethepoet.natn.io/) task defined in
 `pyproject.toml`; `uv run poe` lists them all.
 
-The front-end linter and tests need Node 26, pnpm 12.31 or later, and
+The JavaScript checks need Node 26, pnpm 12.31 or later, and
 `pnpm install` once per clone:
 
 ```bash
-uv run poe lint-js       # ESLint on the web UI
-uv run poe lint-js-fix   # same, with auto-fix
+uv run poe check-js      # all of them, as CI does
+uv run poe lint-js       # ESLint (lint-js-fix to auto-fix)
+uv run poe format-js     # Prettier (format-js-check to verify only)
+uv run poe typecheck-js  # TypeScript, on plain JavaScript files
+uv run poe security-js   # ESLint security rules, then pnpm audit
 uv run poe test-js       # web UI tests (node --test, tests/**/*.test.mjs)
 ```
 
@@ -47,11 +50,12 @@ uv run poe test-fast   # parallel, skips tests marked slow
 uv run poe test-ci     # tests + the 70% coverage gate
 ```
 
-Before opening a pull request, run the full local gate — the same sequence CI
+Before opening a pull request, run the full local gates — the same checks CI
 runs:
 
 ```bash
-uv run poe check   # format-check → lint → typecheck → security → imports → test-ci
+uv run poe check      # format-check → lint → typecheck → security → imports → test-ci
+uv run poe check-js   # the same for the JavaScript
 ```
 
 ## 📚 Documentation

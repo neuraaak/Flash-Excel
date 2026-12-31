@@ -14,7 +14,16 @@ test('a running batch shows the time since it started', () => {
 });
 
 test('a finished batch shows the elapsed time it reported', () => {
-  assert.equal(runStatusLabel({ state: 'done', startedAt: 0, elapsed: 4.1 }, 0, t), 'footer.status_done {"elapsed":4.1}');
-  assert.equal(runStatusLabel({ state: 'error', startedAt: 0, elapsed: null }, 0, t), 'footer.status_error {"elapsed":"—"}');
-  assert.equal(runStatusLabel({ state: 'stopped', startedAt: 0, elapsed: 2 }, 0, t), 'footer.status_stopped {}');
+  assert.equal(
+    runStatusLabel({ state: 'done', startedAt: 0, elapsed: 4.1 }, 0, t),
+    'footer.status_done {"elapsed":4.1}',
+  );
+  assert.equal(
+    runStatusLabel({ state: 'error', startedAt: 0, elapsed: null }, 0, t),
+    'footer.status_error {"elapsed":"—"}',
+  );
+  assert.equal(
+    runStatusLabel({ state: 'stopped', startedAt: 0, elapsed: 2 }, 0, t),
+    'footer.status_stopped {}',
+  );
 });

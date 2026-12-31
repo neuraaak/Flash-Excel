@@ -1,20 +1,27 @@
-export default {
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
+export default defineComponent({
   name: 'ReplaceTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
-  data() { return { rows: [] }; },
+  data() {
+    return { rows: [] };
+  },
   watch: {
     payload: {
-      immediate: true, handler(v) {
+      immediate: true,
+      handler(v) {
         if (this._emitting) return;
         const rows = [];
-        for (const item of (v.items || [])) {
+        for (const item of v.items || []) {
           for (const [find, rep] of Object.entries(item.mapping || {})) {
             rows.push({ col: item.column, find, rep: rep ?? '' });
           }
         }
         this.rows = rows;
-      }
+      },
     },
   },
   methods: {
@@ -29,10 +36,18 @@ export default {
       }
       const items = Object.entries(byCol).map(([column, mapping]) => ({ column, mapping }));
       this.$emit('update:payload', items.length ? { action: 'replace_values', items } : {});
-      this.$nextTick(() => { this._emitting = false; });
+      this.$nextTick(() => {
+        this._emitting = false;
+      });
     },
-    addRow() { this.rows.push({ col: this.columns[0] || '', find: '', rep: '' }); this.emit(); },
-    removeRow(i) { this.rows.splice(i, 1); this.emit(); },
+    addRow() {
+      this.rows.push({ col: this.columns[0] || '', find: '', rep: '' });
+      this.emit();
+    },
+    removeRow(i) {
+      this.rows.splice(i, 1);
+      this.emit();
+    },
   },
   template: `
     <div>
@@ -67,4 +82,4 @@ export default {
       </button>
     </div>
   `,
-};
+});

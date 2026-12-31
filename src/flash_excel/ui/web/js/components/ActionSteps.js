@@ -1,3 +1,4 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { STEP_ACTIONS, stepLabel, stepDesc } from '../steps-registry.js';
 import { completeColumnOrder } from '../column-order.js';
 import RenameTable from './tables/RenameTable.js';
@@ -37,20 +38,20 @@ export function applyStepToColumns(action, payload, cols) {
     case 'rename_columns': {
       const mapping = payload.mapping || {};
       if (!Object.keys(mapping).length) return cols;
-      return cols.map(c => mapping[c] ?? c);
+      return cols.map((c) => mapping[c] ?? c);
     }
     case 'select_columns': {
       const kept = payload.columns || [];
       if (!kept.length) return cols;
-      return kept.filter(c => cols.includes(c));
+      return kept.filter((c) => cols.includes(c));
     }
     case 'drop_columns': {
       const removed = new Set(payload.columns || []);
       if (!removed.size) return cols;
-      return cols.filter(c => !removed.has(c));
+      return cols.filter((c) => !removed.has(c));
     }
     case 'add_computed_column': {
-      const newCols = (payload.items || []).map(i => i.target).filter(Boolean);
+      const newCols = (payload.items || []).map((i) => i.target).filter(Boolean);
       return [...cols, ...newCols];
     }
     case 'reorder_columns': {
@@ -95,14 +96,16 @@ export function applyStepToSchema(action, payload, schema) {
     }
     case 'add_computed_column': {
       const newEntries = (payload.items || [])
-        .filter(i => i.target)
-        .map(i => [i.target, 'string']);
+        .filter((i) => i.target)
+        .map((i) => [i.target, 'string']);
       return { ...schema, ...Object.fromEntries(newEntries) };
     }
     case 'reorder_columns': {
       const order = payload.columns || [];
       if (!order.length) return schema;
-      return Object.fromEntries(completeColumnOrder(order, Object.keys(schema)).map(c => [c, schema[c]]));
+      return Object.fromEntries(
+        completeColumnOrder(order, Object.keys(schema)).map((c) => [c, schema[c]]),
+      );
     }
     default:
       return schema;
@@ -122,7 +125,7 @@ function countPayload(p) {
   return 0;
 }
 
-export default {
+export default defineComponent({
   name: 'ActionSteps',
   components: { ...EDITOR_MAP },
   props: {
@@ -131,10 +134,12 @@ export default {
     payloads: { type: Object, default: () => ({}) },
   },
   emits: ['update:payloads'],
-  data() { return { activeAction: null }; },
+  data() {
+    return { activeAction: null };
+  },
   computed: {
     steps() {
-      return STEP_ACTIONS.map(action => ({
+      return STEP_ACTIONS.map((action) => ({
         action,
         label: stepLabel(action, this.$t),
         desc: stepDesc(action, this.$t),
@@ -150,7 +155,11 @@ export default {
         columns = applyStepToColumns(action, this.payloads[action], columns);
       }
       const order = completeColumnOrder(reorder.columns || [], columns);
-      if (order.length === reorder.columns?.length && order.every((c, i) => c === reorder.columns[i])) return this.payloads;
+      if (
+        order.length === reorder.columns?.length &&
+        order.every((c, i) => c === reorder.columns[i])
+      )
+        return this.payloads;
       return { ...this.payloads, reorder_columns: { ...reorder, columns: order } };
     },
 
@@ -176,13 +185,29 @@ export default {
       return result;
     },
 
-    activeEditor() { return this.activeAction ? EDITOR_MAP[this.activeAction] : null; },
-    activePayload() { return this.activeAction ? (this.effectivePayloads[this.activeAction] || {}) : {}; },
-    activeStep() { return this.steps.find(s => s.action === this.activeAction); },
-    activeCount() { return countPayload(this.activePayload); },
-    activeColumnCount() { return this.activeColumns.length || this.activePayload.columns?.length || 0; },
-    activeColumns() { return this.activeAction ? (this.columnsByStep[this.activeAction] || this.columns) : this.columns; },
-    activeSchema() { return this.activeAction ? (this.schemaByStep[this.activeAction] || this.schema) : this.schema; },
+    activeEditor() {
+      return this.activeAction ? EDITOR_MAP[this.activeAction] : null;
+    },
+    activePayload() {
+      return this.activeAction ? this.effectivePayloads[this.activeAction] || {} : {};
+    },
+    activeStep() {
+      return this.steps.find((s) => s.action === this.activeAction);
+    },
+    activeCount() {
+      return countPayload(this.activePayload);
+    },
+    activeColumnCount() {
+      return this.activeColumns.length || this.activePayload.columns?.length || 0;
+    },
+    activeColumns() {
+      return this.activeAction
+        ? this.columnsByStep[this.activeAction] || this.columns
+        : this.columns;
+    },
+    activeSchema() {
+      return this.activeAction ? this.schemaByStep[this.activeAction] || this.schema : this.schema;
+    },
   },
   watch: {
     effectivePayloads: {
@@ -193,7 +218,9 @@ export default {
     },
   },
   methods: {
-    countFor(action) { return countPayload(this.effectivePayloads[action]); },
+    countFor(action) {
+      return countPayload(this.effectivePayloads[action]);
+    },
     onPayload(payload) {
       this.$emit('update:payloads', { ...this.effectivePayloads, [this.activeAction]: payload });
     },
@@ -241,4 +268,4 @@ export default {
 
     </div>
   `,
-};
+});

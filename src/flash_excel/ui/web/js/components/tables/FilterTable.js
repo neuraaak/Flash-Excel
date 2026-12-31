@@ -1,29 +1,43 @@
-import { toRaw } from '../../vendor/vue.esm-browser.prod.js';
+import { defineComponent, toRaw } from '../../vendor/vue.esm-browser.prod.js';
 
 const OPS_BASE = [
-  { value: 'eq', label: '=' }, { value: 'neq', label: '≠' },
-  { value: 'gt', label: '>' }, { value: 'gte', label: '≥' },
-  { value: 'lt', label: '<' }, { value: 'lte', label: '≤' },
+  { value: 'eq', label: '=' },
+  { value: 'neq', label: '≠' },
+  { value: 'gt', label: '>' },
+  { value: 'gte', label: '≥' },
+  { value: 'lt', label: '<' },
+  { value: 'lte', label: '≤' },
   { value: 'contains', labelKey: 'table.op_contains' },
   { value: 'startswith', labelKey: 'table.op_startswith' },
   { value: 'endswith', labelKey: 'table.op_endswith' },
 ];
 
-export default {
+export default defineComponent({
   name: 'FilterTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
   computed: {
-    ops() { return OPS_BASE.map(o => ({ value: o.value, label: o.labelKey ? this.$t(o.labelKey) : o.label })); },
+    ops() {
+      return OPS_BASE.map((o) => ({
+        value: o.value,
+        label: o.labelKey ? this.$t(o.labelKey) : o.label,
+      }));
+    },
   },
-  data() { return { combine: 'AND', conditions: [] }; },
+  data() {
+    return { combine: 'AND', conditions: [] };
+  },
   watch: {
     payload: {
-      immediate: true, handler(v) {
+      immediate: true,
+      handler(v) {
         if (this._emitting) return;
         this.combine = v.combine || 'AND';
-        this.conditions = (v.conditions?.length) ? structuredClone(toRaw(v.conditions)) : [];
-      }
+        this.conditions = v.conditions?.length ? structuredClone(toRaw(v.conditions)) : [];
+      },
     },
   },
   methods: {
@@ -32,13 +46,24 @@ export default {
       this.$emit('update:payload', {
         action: 'filter_rows',
         combine: this.combine,
-        conditions: this.conditions.filter(c => c.column && c.value !== ''),
+        conditions: this.conditions.filter((c) => c.column && c.value !== ''),
       });
-      this.$nextTick(() => { this._emitting = false; });
+      this.$nextTick(() => {
+        this._emitting = false;
+      });
     },
-    setCombine(v) { this.combine = v; this.emit(); },
-    addRow() { this.conditions.push({ column: this.columns[0] || '', operator: 'eq', value: '' }); this.emit(); },
-    removeRow(i) { this.conditions.splice(i, 1); this.emit(); },
+    setCombine(v) {
+      this.combine = v;
+      this.emit();
+    },
+    addRow() {
+      this.conditions.push({ column: this.columns[0] || '', operator: 'eq', value: '' });
+      this.emit();
+    },
+    removeRow(i) {
+      this.conditions.splice(i, 1);
+      this.emit();
+    },
   },
   template: `
     <div>
@@ -78,4 +103,4 @@ export default {
       </button>
     </div>
   `,
-};
+});

@@ -1,17 +1,28 @@
-import { api }      from '../api.js';
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
+import { api } from '../api.js';
 import { setLocale } from '../i18n/index.js';
 import { DEFAULT_LOCALE, LANGUAGES, matchLocale } from '../i18n/languages.js';
-import LucideIcon   from './LucideIcon.js';
+import LucideIcon from './LucideIcon.js';
 
 const THEME_TOKENS = [
-  'surface_sunken', 'surface_base', 'surface_raised',
-  'surface_overlay', 'surface_floating', 'border_subtle',
-  'accent_brand', 'text_primary', 'text_secondary', 'text_on_accent',
+  'surface_sunken',
+  'surface_base',
+  'surface_raised',
+  'surface_overlay',
+  'surface_floating',
+  'border_subtle',
+  'accent_brand',
+  'text_primary',
+  'text_secondary',
+  'text_on_accent',
   'overlay_scrim',
-  'semantic_success', 'semantic_warning', 'semantic_error', 'semantic_info',
+  'semantic_success',
+  'semantic_warning',
+  'semantic_error',
+  'semantic_info',
 ];
 
-export default {
+export default defineComponent({
   name: 'SettingsModal',
   components: { LucideIcon },
   emits: ['close'],
@@ -100,9 +111,8 @@ export default {
     },
     openSourceDialog(index = null) {
       this.sourceDialogIndex = index;
-      this.sourceDraft = index === null
-        ? { label: '', path: '' }
-        : { ...this.presetSources[index] };
+      this.sourceDraft =
+        index === null ? { label: '', path: '' } : { ...this.presetSources[index] };
       this.sourceError = '';
       this.showSourceDialog = true;
     },
@@ -159,10 +169,17 @@ export default {
       }
     },
     persistSettings(sources = this.presetSources) {
-      return api.saveAppConfig(this.palette, this.mode, this.locale, this.csvSeparator, this.csvDecimal, sources);
+      return api.saveAppConfig(
+        this.palette,
+        this.mode,
+        this.locale,
+        this.csvSeparator,
+        this.csvDecimal,
+        sources,
+      );
     },
     saveSettings() {
-      return this.persistSettings().catch(() => { });
+      return this.persistSettings().catch(() => {});
     },
     closeOnOverlay(e) {
       if (e.target === e.currentTarget) this.$emit('close');
@@ -371,4 +388,4 @@ export default {
       </div>
     </teleport>
   `,
-};
+});

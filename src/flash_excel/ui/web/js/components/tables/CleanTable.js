@@ -1,14 +1,11 @@
-import { toRaw } from '../../vendor/vue.esm-browser.prod.js';
+import { defineComponent, toRaw } from '../../vendor/vue.esm-browser.prod.js';
 
 const ALL_OPS = ['trim', 'collapse', 'accents', 'special'];
 
 // Polars dtypes and JS cast types treated as text
-const STRING_TYPES = new Set([
-  'Utf8', 'String', 'LargeUtf8', 'Categorical', 'Enum',
-  'string',
-]);
+const STRING_TYPES = new Set(['Utf8', 'String', 'LargeUtf8', 'Categorical', 'Enum', 'string']);
 
-export default {
+export default defineComponent({
   name: 'CleanTable',
   props: {
     columns: { type: Array, default: () => [] },
@@ -26,32 +23,33 @@ export default {
   },
   computed: {
     effectiveColumns() {
-      const base = this.columns.length ? this.columns : this.items.flatMap(it => it.columns);
+      const base = this.columns.length ? this.columns : this.items.flatMap((it) => it.columns);
       const stringOnly = Object.keys(this.schema).length
-        ? base.filter(c => !this.schema[c] || STRING_TYPES.has(this.schema[c]))
+        ? base.filter((c) => !this.schema[c] || STRING_TYPES.has(this.schema[c]))
         : base;
       // Exclude columns already covered by another rule (except when editing)
       const usedElsewhere = new Set(
-        this.items
-          .filter((_, i) => i !== this.editIdx)
-          .flatMap(it => it.columns)
+        this.items.filter((_, i) => i !== this.editIdx).flatMap((it) => it.columns),
       );
-      return stringOnly.filter(c => !usedElsewhere.has(c));
+      return stringOnly.filter((c) => !usedElsewhere.has(c));
     },
-    canSave() { return this.draft.columns.length > 0; },
+    canSave() {
+      return this.draft.columns.length > 0;
+    },
   },
   watch: {
     payload: {
-      immediate: true, handler(v) {
+      immediate: true,
+      handler(v) {
         if (this._emitting) return;
         this.items = v.items ? structuredClone(toRaw(v.items)) : [];
-      }
+      },
     },
   },
   methods: {
     _dbg(msg) {
       console.debug('[CleanTable]', msg);
-      if (globalThis.pywebview?.api?.debug_log) globalThis.pywebview.api.debug_log(msg);
+      if (globalThis.pywebview?.api?.debug_log) void globalThis.pywebview.api.debug_log(msg);
     },
 
     emit() {
@@ -59,10 +57,13 @@ export default {
       // Clone items so the Vue proxy is not handed to the parent by reference.
       const snapshot = structuredClone(toRaw(this.items));
       this._dbg(`emit: ${snapshot.length} item(s) → ${JSON.stringify(snapshot)}`);
-      this.$emit('update:payload', snapshot.length
-        ? { action: 'clean_text', items: snapshot }
-        : {});
-      this.$nextTick(() => { this._emitting = false; });
+      this.$emit(
+        'update:payload',
+        snapshot.length ? { action: 'clean_text', items: snapshot } : {},
+      );
+      this.$nextTick(() => {
+        this._emitting = false;
+      });
     },
 
     openAdd() {
@@ -82,27 +83,38 @@ export default {
       this.showModal = false;
     },
 
-    deleteItem(i) { this.items.splice(i, 1); this.emit(); },
+    deleteItem(i) {
+      this.items.splice(i, 1);
+      this.emit();
+    },
 
     toggleCol(col) {
       const set = new Set(this.draft.columns);
       set.has(col) ? set.delete(col) : set.add(col);
-      this.draft.columns = this.effectiveColumns.filter(c => set.has(c));
+      this.draft.columns = this.effectiveColumns.filter((c) => set.has(c));
       this._dbg(`toggleCol: ${col} → draft.columns=${JSON.stringify(this.draft.columns)}`);
     },
-    isColOn(col) { return this.draft.columns.includes(col); },
+    isColOn(col) {
+      return this.draft.columns.includes(col);
+    },
 
     toggleOp(op) {
       const set = new Set(this.draft.ops);
       set.has(op) ? set.delete(op) : set.add(op);
-      this.draft.ops = ALL_OPS.filter(o => set.has(o));
+      this.draft.ops = ALL_OPS.filter((o) => set.has(o));
     },
-    isOpOn(op) { return this.draft.ops.includes(op); },
+    isOpOn(op) {
+      return this.draft.ops.includes(op);
+    },
 
-    setCase(c) { this.draft.case = c; },
+    setCase(c) {
+      this.draft.case = c;
+    },
 
     saveModal() {
-      this._dbg(`saveModal: canSave=${this.canSave} editIdx=${this.editIdx} draft=${JSON.stringify(this.draft)}`);
+      this._dbg(
+        `saveModal: canSave=${this.canSave} editIdx=${this.editIdx} draft=${JSON.stringify(this.draft)}`,
+      );
       if (!this.canSave) return;
       const rule = structuredClone(toRaw(this.draft));
       if (this.editIdx === null) this.items.push(rule);
@@ -112,8 +124,12 @@ export default {
       this.emit();
     },
 
-    opLabel(op) { return this.$t('clean.op_' + op); },
-    caseLabel(c) { return this.$t('clean.case_' + c); },
+    opLabel(op) {
+      return this.$t('clean.op_' + op);
+    },
+    caseLabel(c) {
+      return this.$t('clean.case_' + c);
+    },
   },
   template: `
     <div>
@@ -217,4 +233,4 @@ export default {
 
     </div>
   `,
-};
+});

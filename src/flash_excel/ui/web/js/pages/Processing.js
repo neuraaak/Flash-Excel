@@ -1,3 +1,4 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api } from '../api.js';
 import { stepLabel } from '../steps-registry.js';
 import ExecutionModal from '../components/ExecutionModal.js';
@@ -8,7 +9,7 @@ import { outputName } from '../output-name.js';
 
 const LEVEL_LABEL = { info: 'INFO', ok: 'OK', step: 'STEP', warn: 'WARN', err: 'ERROR' };
 
-export default {
+export default defineComponent({
   name: 'ProcessingPage',
   components: { ExecutionModal },
   inject: {
@@ -20,22 +21,22 @@ export default {
   data() {
     return {
       LEVEL_LABEL,
-      addNote: '',          // "+2 added · 1 already listed", shown a moment after a pick
-      schemaPending: null,  // path of the dropped file whose columns are being read
+      addNote: '', // "+2 added · 1 already listed", shown a moment after a pick
+      schemaPending: null, // path of the dropped file whose columns are being read
       presets: [],
       selectedPresetPath: '',
-      selectedPreset: null,   // full preset dict from api.loadPreset
-      files: [],        // [{ path, file_name, size_bytes, columns, ... }]
+      selectedPreset: null, // full preset dict from api.loadPreset
+      files: [], // [{ path, file_name, size_bytes, columns, ... }]
       // Per-file run state, parallel to files[] and indexed by the
       // file_index every backend event carries.
-      fileStates: [],   // [{ status, progress }]
+      fileStates: [], // [{ status, progress }]
       outputConfig: {
         format: 'keep',
         folder: '',
         pattern: '{name}_clean',
         error_mode: 'skip',
       },
-      runState: 'idle',    // 'idle' | 'running' | 'done' | 'error' | 'stopped'
+      runState: 'idle', // 'idle' | 'running' | 'done' | 'error' | 'stopped'
       stats: { rows_out: 0, warnings: 0, errors: 0, elapsed_s: null },
       logs: [],
       consoleCollapsed: false,
@@ -71,18 +72,37 @@ export default {
         { value: 'ignore', label: t('proc.err_ignore'), short: t('proc.err_ignore_short') },
       ];
     },
-    filesDone() { return this.fileStates.filter(f => f.status === 'done').length; },
+    filesDone() {
+      return this.fileStates.filter((f) => f.status === 'done').length;
+    },
     errorHelp() {
       return this.$t('proc.err_help_' + (this.outputConfig.error_mode || 'skip'));
     },
     // The first output file's name, so the pattern can be checked before a run.
     namePreview() {
       const first = this.files[0];
-      return first ? outputName(first.file_name, this.outputConfig.format, this.outputConfig.pattern || '{name}') : '';
+      return first
+        ? outputName(
+            first.file_name,
+            this.outputConfig.format,
+            this.outputConfig.pattern || '{name}',
+          )
+        : '';
     },
-    totalSteps() { return this.selectedPreset?.steps?.length ?? 0; },
-    stepNames() { return this.selectedPreset?.steps?.map(s => s.action) ?? []; },
-    canRun() { return this.files.length > 0 && !!this.selectedPresetPath && this.runState !== 'running' && !this.previewLoading; },
+    totalSteps() {
+      return this.selectedPreset?.steps?.length ?? 0;
+    },
+    stepNames() {
+      return this.selectedPreset?.steps?.map((s) => s.action) ?? [];
+    },
+    canRun() {
+      return (
+        this.files.length > 0 &&
+        !!this.selectedPresetPath &&
+        this.runState !== 'running' &&
+        !this.previewLoading
+      );
+    },
     // The footer bar covers the whole batch, not the file in flight.
     overallProgress() {
       if (!this.fileStates.length) return 0;
@@ -92,10 +112,10 @@ export default {
     filteredLogs() {
       const f = this.consoleFilter;
       if (f === 'all') return this.logs;
-      if (f === 'step') return this.logs.filter(l => l.level === 'step');
-      if (f === 'err') return this.logs.filter(l => l.level === 'err');
-      if (f === 'warn') return this.logs.filter(l => l.level === 'warn' || l.level === 'err');
-      return this.logs.filter(l => ['info', 'ok'].includes(l.level));
+      if (f === 'step') return this.logs.filter((l) => l.level === 'step');
+      if (f === 'err') return this.logs.filter((l) => l.level === 'err');
+      if (f === 'warn') return this.logs.filter((l) => l.level === 'warn' || l.level === 'err');
+      return this.logs.filter((l) => ['info', 'ok'].includes(l.level));
     },
   },
 
@@ -156,7 +176,7 @@ export default {
       if (!this.canRun) return;
       this.executionDraft = {
         presetPath: this.selectedPresetPath,
-        files: this.files.map(file => ({ path: file.path, file_name: file.file_name })),
+        files: this.files.map((file) => ({ path: file.path, file_name: file.file_name })),
         outputConfig: { ...this.outputConfig },
       };
     },
@@ -169,7 +189,7 @@ export default {
       this.previewError = '';
       this.previewOpen = true;
       this.previewLoading = true;
-      this.$nextTick(() => this.$refs.previewClose?.focus());
+      this.$nextTick(() => /** @type {HTMLElement} */ (this.$refs.previewClose)?.focus());
       try {
         this.previewData = await api.previewPreset(this.selectedPresetPath, file.path);
       } catch (e) {
@@ -194,13 +214,15 @@ export default {
       try {
         const res = await api.getDefaultOutputFolder();
         if (!this.outputConfig.folder) this.outputConfig.folder = res.folder;
-      } catch { /* the Python side resolves it anyway on run */ }
+      } catch {
+        /* the Python side resolves it anyway on run */
+      }
     },
 
     async loadPresets() {
       try {
         this.presets = await api.getPresets();
-        const stillExists = this.presets.some(p => p.path === this.selectedPresetPath);
+        const stillExists = this.presets.some((p) => p.path === this.selectedPresetPath);
         if (!stillExists) {
           this.selectedPresetPath = '';
           this.selectedPreset = null;
@@ -211,7 +233,10 @@ export default {
     },
 
     async onPresetChange() {
-      if (!this.selectedPresetPath) { this.selectedPreset = null; return; }
+      if (!this.selectedPresetPath) {
+        this.selectedPreset = null;
+        return;
+      }
       try {
         this.selectedPreset = await api.loadPreset(this.selectedPresetPath);
       } catch (e) {
@@ -240,7 +265,9 @@ export default {
       if (dupes) parts.push(this.$t('proc.files_already_listed', { count: dupes }));
       this.addNote = parts.join(' · ');
       clearTimeout(this.addNoteTimer);
-      this.addNoteTimer = setTimeout(() => { this.addNote = ''; }, 2600);
+      this.addNoteTimer = setTimeout(() => {
+        this.addNote = '';
+      }, 2600);
       return added;
     },
 
@@ -255,7 +282,10 @@ export default {
     },
     async copyLogs() {
       const text = this.filteredLogs
-        .map(log => `${log.time} ${LEVEL_LABEL[log.level] ?? log.level.toUpperCase()} ${log.message}`)
+        .map(
+          (log) =>
+            `${log.time} ${LEVEL_LABEL[log.level] ?? log.level.toUpperCase()} ${log.message}`,
+        )
         .join('\n');
       try {
         await navigator.clipboard.writeText(text);
@@ -274,7 +304,7 @@ export default {
       try {
         await api.runPreset(
           this.selectedPresetPath,
-          this.files.map(f => f.path),
+          this.files.map((f) => f.path),
           this.outputConfig,
         );
       } catch (e) {
@@ -296,9 +326,18 @@ export default {
     onFlashEvent(type, data) {
       // Queue events come from a drop, not from a run: they must not mark a
       // row as running.
-      if (type === 'files_dropped') { this.handleDroppedFilesEvent(data); return; }
-      if (type === 'file_schema') { this.handleFileSchemaEvent(data); return; }
-      if (type === 'file_rejected') { this.handleFileRejectedEvent(data); return; }
+      if (type === 'files_dropped') {
+        this.handleDroppedFilesEvent(data);
+        return;
+      }
+      if (type === 'file_schema') {
+        this.handleFileSchemaEvent(data);
+        return;
+      }
+      if (type === 'file_rejected') {
+        this.handleFileRejectedEvent(data);
+        return;
+      }
 
       // Every backend event carries the file it belongs to, so a batch
       // updates its own queue row and never the one before it.
@@ -306,22 +345,42 @@ export default {
       if (file?.status === 'pending') file.status = 'running';
 
       switch (type) {
-        case 'step': this.handleStepEvent(data, file); break;
-        case 'done': this.handleDoneEvent(data, file); break;
-        case 'batch_done': this.handleBatchDoneEvent(data); break;
-        case 'error': this.handleErrorEvent(data, file); break;
-        case 'log': this.handleLogEvent(data); break;
+        case 'step':
+          this.handleStepEvent(data, file);
+          break;
+        case 'done':
+          this.handleDoneEvent(data, file);
+          break;
+        case 'batch_done':
+          this.handleBatchDoneEvent(data);
+          break;
+        case 'error':
+          this.handleErrorEvent(data, file);
+          break;
+        case 'log':
+          this.handleLogEvent(data);
+          break;
       }
     },
 
     handleStepEvent(data, file) {
       const idx = data.step_index + 1;
-      if (file) file.progress = this.totalSteps > 0 ? Math.round(idx / this.totalSteps * 100) : 0;
-      this.pushLog('step', this.$t('log.step', { step: stepLabel(data.step_name, this.$t), rows_in: data.rows_in, rows_out: data.rows_out }));
+      if (file) file.progress = this.totalSteps > 0 ? Math.round((idx / this.totalSteps) * 100) : 0;
+      this.pushLog(
+        'step',
+        this.$t('log.step', {
+          step: stepLabel(data.step_name, this.$t),
+          rows_in: data.rows_in,
+          rows_out: data.rows_out,
+        }),
+      );
     },
 
     handleDoneEvent(data, file) {
-      if (file) { file.status = 'done'; file.progress = 100; }
+      if (file) {
+        file.status = 'done';
+        file.progress = 100;
+      }
       this.stats.rows_out += data.rows_out;
       this.pushLog('ok', this.$t('log.done', { elapsed: data.elapsed_s, path: data.output_path }));
     },
@@ -343,19 +402,19 @@ export default {
       this.pushLog('err', data.message);
       // data.fatal: the worker gave up before the step loop, so no 'done'
       // will follow for this file whatever the error mode says.
-      if (file) file.status = (data.fatal || em === 'stop') ? 'error' : 'skipped';
+      if (file) file.status = data.fatal || em === 'stop' ? 'error' : 'skipped';
     },
 
     handleDroppedFilesEvent(data) {
       // Python resolved the real paths: the browser's File objects have none.
       if (this.runState === 'running') return;
       const added = this.addFiles(data.files);
-      this.schemaPending = added.find(f => !f.columns?.length)?.path ?? null;
+      this.schemaPending = added.find((f) => !f.columns?.length)?.path ?? null;
     },
 
     // The columns of the first readable file arrive after its row.
     handleFileSchemaEvent(data) {
-      const index = this.files.findIndex(f => f.path === data.file.path);
+      const index = this.files.findIndex((f) => f.path === data.file.path);
       if (index !== -1) this.files.splice(index, 1, data.file);
       this.schemaPending = null;
     },
@@ -363,7 +422,7 @@ export default {
     handleFileRejectedEvent(data) {
       if (this.runState === 'running') return;
       if (this.schemaPending === data.path) this.schemaPending = null;
-      const index = this.files.findIndex(f => f.path === data.path);
+      const index = this.files.findIndex((f) => f.path === data.path);
       if (index === -1) return;
       this.files.splice(index, 1);
       this.fileStates.splice(index, 1);
@@ -377,11 +436,12 @@ export default {
     pushLog(level, message) {
       const d = new Date();
       const time = [d.getHours(), d.getMinutes(), d.getSeconds()]
-        .map(n => String(n).padStart(2, '0')).join(':');
+        .map((n) => String(n).padStart(2, '0'))
+        .join(':');
       this.logs.push({ level, message, time });
       if (this.autoScroll) {
         this.$nextTick(() => {
-          const el = this.$refs.conBody;
+          const el = /** @type {HTMLElement} */ (this.$refs.conBody);
           if (el) el.scrollTop = el.scrollHeight;
         });
       }
@@ -400,9 +460,13 @@ export default {
       return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     },
 
-    fileExt(name) { return name?.split('.').pop().toLowerCase() ?? ''; },
+    fileExt(name) {
+      return name?.split('.').pop().toLowerCase() ?? '';
+    },
 
-    stepDisplay(action) { return stepLabel(action, this.$t); },
+    stepDisplay(action) {
+      return stepLabel(action, this.$t);
+    },
   },
 
   template: `
@@ -680,4 +744,4 @@ export default {
 </teleport>
 </div>
   `,
-};
+});

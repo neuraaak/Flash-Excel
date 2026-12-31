@@ -2,14 +2,16 @@
 // from different folders can be queued together. Paths are compared without
 // case, as Windows does.
 
-const keyOf = file => String(file.path).toLowerCase();
+/** @typedef {{ path: string, columns?: any[] }} QueuedFile */
+
+const keyOf = (file) => String(file.path).toLowerCase();
 
 /**
  * Append the files not already in the list.
  *
- * @param {{path: string}[]} current
- * @param {{path: string}[]} incoming
- * @returns {{ files: object[], added: object[], dupes: number }}
+ * @param {QueuedFile[]} current
+ * @param {QueuedFile[]} incoming
+ * @returns {{ files: QueuedFile[], added: QueuedFile[], dupes: number }}
  */
 export function mergeFiles(current, incoming) {
   const seen = new Set(current.map(keyOf));
@@ -17,7 +19,10 @@ export function mergeFiles(current, incoming) {
   let dupes = 0;
   for (const file of incoming) {
     const key = keyOf(file);
-    if (seen.has(key)) { dupes++; continue; }
+    if (seen.has(key)) {
+      dupes++;
+      continue;
+    }
     seen.add(key);
     added.push(file);
   }

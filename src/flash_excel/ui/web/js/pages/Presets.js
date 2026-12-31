@@ -1,3 +1,4 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api } from '../api.js';
 import { onFlashEvent } from '../flash-events.js';
 import FileLoader from '../components/FileLoader.js';
@@ -47,12 +48,14 @@ function rewriteRefs(payload, spec, fn) {
   let out;
   if (spec.inner) {
     out = items
-      .map(it => ({ ...it, [spec.inner]: it[spec.inner].map(fn).filter(c => c !== null) }))
-      .filter(it => it[spec.inner].length);
+      .map((it) => ({ ...it, [spec.inner]: it[spec.inner].map(fn).filter((c) => c !== null) }))
+      .filter((it) => it[spec.inner].length);
   } else if (spec.key) {
-    out = items.map(it => ({ ...it, [spec.key]: fn(it[spec.key]) })).filter(it => it[spec.key] !== null);
+    out = items
+      .map((it) => ({ ...it, [spec.key]: fn(it[spec.key]) }))
+      .filter((it) => it[spec.key] !== null);
   } else {
-    out = items.map(fn).filter(c => c !== null);
+    out = items.map(fn).filter((c) => c !== null);
   }
   return out.length ? { ...payload, [spec.list]: out } : null;
 }
@@ -63,7 +66,7 @@ function rewriteRefs(payload, spec, fn) {
  */
 function purgePayloads(payloads, missingCols) {
   const missing = new Set(missingCols);
-  const keep = c => (missing.has(c) ? null : c);
+  const keep = (c) => (missing.has(c) ? null : c);
   const p = { ...payloads };
   for (const [action, spec] of Object.entries(COLUMN_REFS)) {
     // Computed expressions are text, not a column list: left untouched.
@@ -74,7 +77,9 @@ function purgePayloads(payloads, missingCols) {
 }
 
 const IDENT_RE = /^[A-Za-z_]\w*$/;
-function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`); }
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+}
 
 /**
  * Replaces every reference to `oldName` with `newName` in an
@@ -98,7 +103,7 @@ function renameInExpression(expr, oldName, newName) {
 function renameColumnDownstream(payloads, fromAction, oldName, newName) {
   if (oldName === newName) return payloads;
   const fromIdx = ACTION_ORDER.indexOf(fromAction);
-  const sub = c => (c === oldName ? newName : c);
+  const sub = (c) => (c === oldName ? newName : c);
   const p = { ...payloads };
   ACTION_ORDER.forEach((action, idx) => {
     const payload = p[action];
@@ -107,7 +112,13 @@ function renameColumnDownstream(payloads, fromAction, oldName, newName) {
     if (!spec) return;
     if (spec.expression) {
       if (payload.items) {
-        p[action] = { ...payload, items: payload.items.map(it => ({ ...it, expression: renameInExpression(it.expression, oldName, newName) })) };
+        p[action] = {
+          ...payload,
+          items: payload.items.map((it) => ({
+            ...it,
+            expression: renameInExpression(it.expression, oldName, newName),
+          })),
+        };
       }
       return;
     }
@@ -117,7 +128,7 @@ function renameColumnDownstream(payloads, fromAction, oldName, newName) {
   return p;
 }
 
-export default {
+export default defineComponent({
   name: 'PresetsPage',
   components: { FileLoader, ActionSteps },
   inject: ['showToast'],
@@ -130,20 +141,28 @@ export default {
       fileInfo: null,
       fileSchema: {},
       presetColumns: [],
-      templateFile: '',     // template file name recorded in the preset
+      templateFile: '', // template file name recorded in the preset
       payloads: {},
       // Mismatch modal state
-      mismatch: null,   // null | { pending, missing, added }
+      mismatch: null, // null | { pending, missing, added }
       // Delete confirmation modal
       showDeleteConfirm: false,
     };
   },
   computed: {
-    hasSelection() { return !!this.selectedPath || this.isNew; },
-    sourceColumns() { return this.fileInfo?.columns || this.presetColumns; },
-    sourceSchema() { return this.fileSchema; },
+    hasSelection() {
+      return !!this.selectedPath || this.isNew;
+    },
+    sourceColumns() {
+      return this.fileInfo?.columns || this.presetColumns;
+    },
+    sourceSchema() {
+      return this.fileSchema;
+    },
   },
-  async created() { await this.loadList(); },
+  async created() {
+    await this.loadList();
+  },
 
   mounted() {
     // A drop reaches both pages. Without a listener here the Python side
@@ -155,12 +174,17 @@ export default {
     });
   },
 
-  beforeUnmount() { this.stopFlashEvents?.(); },
+  beforeUnmount() {
+    this.stopFlashEvents?.();
+  },
 
   methods: {
     async loadList() {
-      try { this.presets = await api.getPresets(); }
-      catch (e) { this.showToast(this.$t('toast.presets_load_failed', { error: e.message }), 'error'); }
+      try {
+        this.presets = await api.getPresets();
+      } catch (e) {
+        this.showToast(this.$t('toast.presets_load_failed', { error: e.message }), 'error');
+      }
     },
 
     async selectPreset(path) {
@@ -174,41 +198,59 @@ export default {
         this.presetColumns = data.source_columns || [];
         // Fallback: when the preset has columns but no source_file yet
         // (saved before the field existed), still show the template state.
-        this.templateFile = data.source_file || (this.presetColumns.length ? this.$t('file.template_unknown') : '');
+        this.templateFile =
+          data.source_file || (this.presetColumns.length ? this.$t('file.template_unknown') : '');
         this.payloads = {};
         for (const step of data.steps) {
           const { action, ...rest } = step;
           this.payloads[action] = { action, ...rest };
         }
-      } catch (e) { this.showToast(this.$t('toast.preset_load_failed', { error: e.message }), 'error'); }
+      } catch (e) {
+        this.showToast(this.$t('toast.preset_load_failed', { error: e.message }), 'error');
+      }
     },
 
     async newPreset() {
       const name = `Preset ${this.presets.length + 1}`;
       try {
         await api.newPreset(name);
-        this.isNew = true; this.selectedPath = null;
-        this.presetName = name; this.fileInfo = null;
-        this.fileSchema = {}; this.presetColumns = []; this.templateFile = ''; this.payloads = {};
-      } catch (e) { this.showToast(this.$t('toast.preset_create_failed', { error: e.message }), 'error'); }
+        this.isNew = true;
+        this.selectedPath = null;
+        this.presetName = name;
+        this.fileInfo = null;
+        this.fileSchema = {};
+        this.presetColumns = [];
+        this.templateFile = '';
+        this.payloads = {};
+      } catch (e) {
+        this.showToast(this.$t('toast.preset_create_failed', { error: e.message }), 'error');
+      }
     },
 
     async savePreset() {
-      if (!this.presetName.trim()) { this.showToast(this.$t('toast.preset_name_empty'), 'error'); return; }
+      if (!this.presetName.trim()) {
+        this.showToast(this.$t('toast.preset_name_empty'), 'error');
+        return;
+      }
       try {
-        const steps = ACTION_ORDER.map(a => this.payloads[a]).filter(p => p && Object.keys(p).length > 1);
+        const steps = ACTION_ORDER.map((a) => this.payloads[a]).filter(
+          (p) => p && Object.keys(p).length > 1,
+        );
         const res = await api.savePreset(this.presetName, steps);
-        this.selectedPath = res.path; this.isNew = false;
+        this.selectedPath = res.path;
+        this.isNew = false;
         await this.loadList();
         // Steps the model refused are absent from the saved file — say so
         // rather than let them vanish.
         if (res.rejected?.length) {
-          const names = res.rejected.map(r => stepLabel(r.action, this.$t)).join(', ');
+          const names = res.rejected.map((r) => stepLabel(r.action, this.$t)).join(', ');
           this.showToast(this.$t('toast.preset_saved_with_rejected', { steps: names }), 'error');
         } else {
           this.showToast(this.$t('toast.preset_saved'));
         }
-      } catch (e) { this.showToast(this.$t('toast.preset_save_failed', { error: e.message }), 'error'); }
+      } catch (e) {
+        this.showToast(this.$t('toast.preset_save_failed', { error: e.message }), 'error');
+      }
     },
 
     deletePreset() {
@@ -219,21 +261,31 @@ export default {
       this.showDeleteConfirm = false;
       try {
         await api.deletePreset(this.selectedPath);
-        this.selectedPath = null; this.isNew = false;
-        this.presetName = ''; this.fileInfo = null;
-        this.fileSchema = {}; this.templateFile = ''; this.payloads = {};
+        this.selectedPath = null;
+        this.isNew = false;
+        this.presetName = '';
+        this.fileInfo = null;
+        this.fileSchema = {};
+        this.templateFile = '';
+        this.payloads = {};
         await this.loadList();
         this.showToast(this.$t('toast.preset_deleted'));
-      } catch (e) { this.showToast(this.$t('toast.preset_delete_failed', { error: e.message }), 'error'); }
+      } catch (e) {
+        this.showToast(this.$t('toast.preset_delete_failed', { error: e.message }), 'error');
+      }
     },
-    cancelDelete() { this.showDeleteConfirm = false; },
+    cancelDelete() {
+      this.showDeleteConfirm = false;
+    },
 
     async exportPreset() {
       if (!this.selectedPath) return;
       try {
         const res = await api.exportPreset(this.selectedPath);
         if (!res?.cancelled) this.showToast(this.$t('toast.preset_exported'));
-      } catch (e) { this.showToast(this.$t('toast.preset_export_failed', { error: e.message }), 'error'); }
+      } catch (e) {
+        this.showToast(this.$t('toast.preset_export_failed', { error: e.message }), 'error');
+      }
     },
 
     async loadFile() {
@@ -241,7 +293,9 @@ export default {
         const res = await api.openFileDialog();
         if (res?.cancelled) return;
         this.acceptFile(res);
-      } catch (e) { this.showToast(this.$t('toast.file_error', { error: e.message }), 'error'); }
+      } catch (e) {
+        this.showToast(this.$t('toast.file_error', { error: e.message }), 'error');
+      }
     },
 
     // Shared by the picker and by a file dropped onto the window.
@@ -249,8 +303,8 @@ export default {
       // Compare against the columns recorded in the preset
       const savedCols = this.presetColumns;
       if (savedCols.length > 0) {
-        const missing = savedCols.filter(c => !res.columns.includes(c));
-        const added = res.columns.filter(c => !savedCols.includes(c));
+        const missing = savedCols.filter((c) => !res.columns.includes(c));
+        const added = res.columns.filter((c) => !savedCols.includes(c));
         if (missing.length > 0 || added.length > 0) {
           // Stocker en attente et afficher le modal
           this.mismatch = { pending: res, missing, added };
@@ -298,7 +352,12 @@ export default {
       const newMapping = newPayloads.rename_columns?.mapping || {};
       for (const src of Object.keys(newMapping)) {
         if (src in oldMapping && oldMapping[src] !== newMapping[src]) {
-          result = renameColumnDownstream(result, 'rename_columns', oldMapping[src], newMapping[src]);
+          result = renameColumnDownstream(
+            result,
+            'rename_columns',
+            oldMapping[src],
+            newMapping[src],
+          );
         }
       }
 
@@ -308,7 +367,12 @@ export default {
       newItems.forEach((item, i) => {
         const oldItem = oldItems[i];
         if (oldItem?.target && item.target && oldItem.target !== item.target) {
-          result = renameColumnDownstream(result, 'add_computed_column', oldItem.target, item.target);
+          result = renameColumnDownstream(
+            result,
+            'add_computed_column',
+            oldItem.target,
+            item.target,
+          );
         }
       });
 
@@ -468,4 +532,4 @@ export default {
 
     </div>
   `,
-};
+});

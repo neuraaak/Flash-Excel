@@ -1,26 +1,27 @@
-import SettingsModal from "./SettingsModal.js";
-import LucideIcon from "./LucideIcon.js";
-import { api } from "../api.js";
-import { createRunStatus, runStatusLabel } from "../run-status.js";
-import { updateNotice } from "../update-notice.js";
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
+import SettingsModal from './SettingsModal.js';
+import LucideIcon from './LucideIcon.js';
+import { api } from '../api.js';
+import { createRunStatus, runStatusLabel } from '../run-status.js';
+import { updateNotice } from '../update-notice.js';
 
-export default {
-  name: "AppShell",
+export default defineComponent({
+  name: 'AppShell',
   components: { SettingsModal, LucideIcon },
   props: {
-    currentPage: { type: String, default: "processing" },
+    currentPage: { type: String, default: 'processing' },
     // Run state of the Processing page, shown in the footer.
     runStatus: { type: Object, default: createRunStatus },
   },
-  emits: ["navigate"],
+  emits: ['navigate'],
 
   data() {
     return {
       showSettings: false,
       sidebarExpanded: false,
       _windowWide: false,
-      version: "",
-      update: { available: false, version: null, error: null },
+      version: '',
+      update: { available: false, version: null, error: null, failed: false },
       release: null,
       updating: false,
       now: Date.now(),
@@ -43,7 +44,7 @@ export default {
     // Version + update check (waits for pywebview to be ready).
     if (globalThis.pywebview?.api) this._initVersion();
     else
-      globalThis.addEventListener("pywebviewready", () => this._initVersion(), {
+      globalThis.addEventListener('pywebviewready', () => this._initVersion(), {
         once: true,
       });
   },
@@ -54,29 +55,33 @@ export default {
   },
   watch: {
     // The elapsed time ticks only while a run is in progress.
-    "runStatus.state": {
+    'runStatus.state': {
       immediate: true,
       handler(state) {
         clearInterval(this._clock);
         this._clock = null;
-        if (state === "running") {
+        if (state === 'running') {
           this.now = Date.now();
-          this._clock = setInterval(() => { this.now = Date.now(); }, 100);
+          this._clock = setInterval(() => {
+            this.now = Date.now();
+          }, 100);
         }
       },
     },
   },
 
   computed: {
-    notice() { return updateNotice(this.update, this.release); },
+    notice() {
+      return updateNotice(this.update, this.release);
+    },
     runStatusText() {
       return runStatusLabel(this.runStatus, this.now, this.$t);
     },
     // Docs of the running version, French under its /fr/. `latest` only
     // stands in until the backend has reported the version.
     docsUrl() {
-      const base = `https://neuraaak.github.io/Flash-Excel/${this.version || "latest"}/`;
-      return this.$i18n.locale === "fr" ? `${base}fr/` : base;
+      const base = `https://neuraaak.github.io/Flash-Excel/${this.version || 'latest'}/`;
+      return this.$i18n.locale === 'fr' ? `${base}fr/` : base;
     },
   },
 
@@ -90,7 +95,7 @@ export default {
         const v = await api.getVersion();
         this.version = v.version;
       } catch (e) {
-        console.debug("getVersion failed", e);
+        console.debug('getVersion failed', e);
       }
       try {
         this.update = await api.checkUpdate();
@@ -101,8 +106,13 @@ export default {
     },
 
     _updateFailed(error) {
-      console.debug("update failed", error);
-      this.update = { available: false, version: null, error: String(error?.message || error) };
+      console.debug('update failed', error);
+      this.update = {
+        available: false,
+        version: null,
+        error: String(error?.message || error),
+        failed: false,
+      };
     },
 
     // Without the update server, GitHub says whether there is a new installer
@@ -111,7 +121,7 @@ export default {
       try {
         this.release = await api.checkRelease();
       } catch (e) {
-        console.debug("checkRelease failed", e);
+        console.debug('checkRelease failed', e);
       }
     },
 
@@ -229,4 +239,4 @@ export default {
 
     </div>
   `,
-};
+});

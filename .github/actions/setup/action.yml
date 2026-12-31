@@ -1,0 +1,41 @@
+name: Set up Python and JavaScript
+description: Install both toolchains and the locked dependencies of each.
+
+# Every job of 01-ci checks its aspect in both languages, so they all start
+# with these steps. Dependabot reads this folder too (see dependabot.yml).
+
+inputs:
+  group:
+    description: Dependency group of pyproject.toml to install.
+    required: true
+  python-version:
+    description: Python version. Without it, uv reads .python-version.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        python-version: ${{ inputs.python-version }}
+        enable-cache: true
+    # pnpm first, so setup-node can key its cache on the lockfile; the pnpm
+    # version itself comes from `packageManager` in package.json.
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    # Wheels only, as building a source distribution runs its code. The three
+    # exceptions publish no wheel.
+    - run: >-
+        uv sync --frozen --group "$GROUP" --no-build
+        --no-binary-package mike
+        --no-binary-package nuitka
+        --no-binary-package proxy-tools
+      shell: bash
+      env:
+        GROUP: ${{ inputs.group }}
+    - run: pnpm install --frozen-lockfile
+      shell: bash

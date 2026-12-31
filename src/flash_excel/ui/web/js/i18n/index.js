@@ -17,7 +17,8 @@ function readJson(url) {
     const request = new XMLHttpRequest();
     request.open('GET', url);
     request.responseType = 'json';
-    request.onload = () => (request.response ? resolve(request.response) : reject(new Error(`invalid JSON: ${url}`)));
+    request.onload = () =>
+      request.response ? resolve(request.response) : reject(new Error(`invalid JSON: ${url}`));
     request.onerror = () => reject(new Error(`cannot read ${url}`));
     request.send();
   });
@@ -28,7 +29,10 @@ const loaded = new Set();
 
 async function loadMessages(locale) {
   if (loaded.has(locale)) return;
-  i18n.global.setLocaleMessage(locale, await readJson(new URL(`./locales/${locale}.json`, import.meta.url)));
+  i18n.global.setLocaleMessage(
+    locale,
+    await readJson(new URL(`./locales/${locale}.json`, import.meta.url)),
+  );
   loaded.add(locale);
 }
 

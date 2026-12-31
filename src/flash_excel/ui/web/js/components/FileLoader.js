@@ -1,9 +1,10 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api } from '../api.js';
 
-export default {
+export default defineComponent({
   name: 'FileLoader',
   props: {
-    fileInfo:     { type: Object, default: null },
+    fileInfo: { type: Object, default: null },
     templateFile: { type: String, default: '' },
   },
   emits: ['load', 'clear'],
@@ -20,7 +21,10 @@ export default {
     },
   },
   methods: {
-    onClear(e) { e.stopPropagation(); this.$emit('clear'); },
+    onClear(e) {
+      e.stopPropagation();
+      this.$emit('clear');
+    },
     sizeLabel(b) {
       if (b < 1024) return `${b} B`;
       if (b < 1048576) return `${(b / 1024).toFixed(1)} KB`;
@@ -69,4 +73,4 @@ export default {
       <span>{{ $t('file.load') }}</span>
     </div>
   `,
-};
+});

@@ -9,11 +9,14 @@ const JS = new URL('../../../src/flash_excel/ui/web/js/', import.meta.url);
 
 // What the import map of index.html does in the page.
 registerHooks({
-  resolve: (name, context, next) => next(name === 'vue' ? new URL('vendor/vue.esm-browser.prod.js', JS).href : name, context),
+  resolve: (name, context, next) =>
+    next(name === 'vue' ? new URL('vendor/vue.esm-browser.prod.js', JS).href : name, context),
 });
 // The page reads its files from disk with XMLHttpRequest.
 globalThis.XMLHttpRequest = class {
-  open(_method, url) { this.url = url; }
+  open(_method, url) {
+    this.url = url;
+  }
   send() {
     this.response = JSON.parse(readFileSync(new URL(this.url), 'utf8'));
     queueMicrotask(() => this.onload());
@@ -21,12 +24,13 @@ globalThis.XMLHttpRequest = class {
 };
 const { i18n, setLocale } = await import(new URL('i18n/index.js', JS));
 const { t } = i18n.global;
-globalThis.document = { documentElement: {} };  // after Vue, which would use it
+globalThis.document = { documentElement: {} }; // after Vue, which would use it
 for (const { code } of LANGUAGES) await setLocale(code);
 
 function keysOf(messages, prefix = '') {
   return Object.entries(messages).flatMap(([key, value]) =>
-    (typeof value === 'string' ? [prefix + key] : keysOf(value, `${prefix}${key}.`)));
+    typeof value === 'string' ? [prefix + key] : keysOf(value, `${prefix}${key}.`),
+  );
 }
 
 test('a language tag picks the closest offered language', () => {
@@ -45,8 +49,14 @@ test('switching language changes the texts and the language of the page', async 
 });
 
 test('plurals follow the rules of the language', () => {
-  const files = [0, 1, 2].map(count => ['en', 'fr'].map(locale => t('proc.n_files', { count }, { locale })));
-  assert.deepEqual(files, [['0 files', '0 fichier'], ['1 file', '1 fichier'], ['2 files', '2 fichiers']]);
+  const files = [0, 1, 2].map((count) =>
+    ['en', 'fr'].map((locale) => t('proc.n_files', { count }, { locale })),
+  );
+  assert.deepEqual(files, [
+    ['0 files', '0 fichier'],
+    ['1 file', '1 fichier'],
+    ['2 files', '2 fichiers'],
+  ]);
 });
 
 test('every message can be displayed in every language', () => {

@@ -1,3 +1,4 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { ICONS } from '../vendor/icons.js';
 
 /**
@@ -9,11 +10,11 @@ import { ICONS } from '../vendor/icons.js';
  *   size   — largeur/hauteur en px (default: 16)
  *   stroke - stroke width (default: 1.7)
  */
-export default {
+export default defineComponent({
   name: 'LucideIcon',
   props: {
-    name:   { type: String, required: true },
-    size:   { type: [Number, String], default: 16 },
+    name: { type: String, required: true },
+    size: { type: [Number, String], default: 16 },
     stroke: { type: [Number, String], default: 1.7 },
   },
   computed: {
@@ -35,4 +36,4 @@ export default {
       aria-hidden="true"
     />
   `,
-};
+});

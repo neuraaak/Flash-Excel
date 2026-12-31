@@ -1,17 +1,26 @@
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 // Presets store the French function names; the editor shows and accepts them
 // in the interface language (see formula-i18n.js). Their description and
 // example live in the locale files, keyed by the French name.
 import {
-  FUNCTIONS, canonicalFormula, fnHint, fnLabel, fnName, localizeFormula,
+  FUNCTIONS,
+  canonicalFormula,
+  fnHint,
+  fnLabel,
+  fnName,
+  localizeFormula,
 } from '../../formula-i18n.js';
 
-const FN_CATS = ["text", "math", "date", "logic"];
+const FN_CATS = ['text', 'math', 'date', 'logic'];
 
 const SEPARATORS = ['_', '-', '/', '.', ' '];
 
-export default {
+export default defineComponent({
   name: 'ComputedTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
 
   data() {
@@ -30,22 +39,38 @@ export default {
   },
 
   computed: {
-    locale() { return this.$i18n.locale === 'fr' ? 'fr' : 'en'; },
-    exprPlaceholder() { return localizeFormula('MAJUSCULE(CONCATENER(prenom, " ", nom))', this.locale); },
-    items() { return this.payload.items || []; },
-    visibleFns() { return this.functions.filter(f => f.cat === this.fnCat); },
+    locale() {
+      return this.$i18n.locale === 'fr' ? 'fr' : 'en';
+    },
+    exprPlaceholder() {
+      return localizeFormula('MAJUSCULE(CONCATENER(prenom, " ", nom))', this.locale);
+    },
+    items() {
+      return this.payload.items || [];
+    },
+    visibleFns() {
+      return this.functions.filter((f) => f.cat === this.fnCat);
+    },
   },
 
   watch: {
     // Switching language with the editor open rewrites the draft, so it never
     // mixes the two sets of names.
-    locale(next) { this.draft.expression = localizeFormula(this.draft.expression, next); },
+    locale(next) {
+      this.draft.expression = localizeFormula(this.draft.expression, next);
+    },
   },
 
   methods: {
-    shown(expression) { return localizeFormula(expression, this.locale); },
-    label(fn) { return fnLabel(fn, this.locale); },
-    hint(fn) { return fnHint(fn, this.locale); },
+    shown(expression) {
+      return localizeFormula(expression, this.locale);
+    },
+    label(fn) {
+      return fnLabel(fn, this.locale);
+    },
+    hint(fn) {
+      return fnHint(fn, this.locale);
+    },
 
     openAdd() {
       this.editIndex = null;
@@ -60,7 +85,10 @@ export default {
       this.hintText = '';
       this.showModal = true;
     },
-    closeModal() { this.showModal = false; this.hoveredFn = null; },
+    closeModal() {
+      this.showModal = false;
+      this.hoveredFn = null;
+    },
 
     insertCol(col) {
       const ref = /^[A-Za-z_]\w*$/.test(col) ? col : `[${col}]`;
@@ -72,14 +100,18 @@ export default {
       this.focusExpr();
     },
     insertFn(fn) {
-      this.draft.expression += (this.draft.expression.trim() ? ' ' : '') + fnName(fn, this.locale) + '(';
+      this.draft.expression +=
+        (this.draft.expression.trim() ? ' ' : '') + fnName(fn, this.locale) + '(';
       this.hintText = this.hint(fn);
       this.focusExpr();
     },
     focusExpr() {
       this.$nextTick(() => {
-        const el = this.$refs.exprInput;
-        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+        const el = /** @type {HTMLInputElement} */ (this.$refs.exprInput);
+        if (el) {
+          el.focus();
+          el.setSelectionRange(el.value.length, el.value.length);
+        }
       });
     },
 
@@ -89,15 +121,20 @@ export default {
       // Position popover to the left of the index panel
       this.popoverStyle = {
         top: rect.top + 'px',
-        right: (window.innerWidth - rect.left + 8) + 'px',
+        right: window.innerWidth - rect.left + 8 + 'px',
       };
     },
-    hidePopover() { this.hoveredFn = null; },
+    hidePopover() {
+      this.hoveredFn = null;
+    },
 
     save() {
       if (!this.draft.target.trim() || !this.draft.expression.trim()) return;
       const updated = [...this.items];
-      const entry = { target: this.draft.target.trim(), expression: canonicalFormula(this.draft.expression.trim()) };
+      const entry = {
+        target: this.draft.target.trim(),
+        expression: canonicalFormula(this.draft.expression.trim()),
+      };
       if (this.editIndex === null) updated.push(entry);
       else updated[this.editIndex] = entry;
       this.emit(updated);
@@ -255,4 +292,4 @@ export default {
 
     </div>
   `,
-};
+});

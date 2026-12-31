@@ -204,18 +204,37 @@ help = "Record the screenshots of the docs walkthrough (needs Chromium)"
 cmd = "uv run --no-sync --with playwright --with pillow python .scripts/dev/record_docs_demo.py"
 executor = { type = "simple" }
 
-# Front-end linting. Requires `pnpm install` once per clone (node_modules is
-# gitignored); deliberately out of the `check` sequence, so a clone without
-# Node still passes the Python gate.
+# JavaScript: the counterpart of each Python check, defined in package.json.
+# Requires `pnpm install` once per clone (node_modules is gitignored);
+# deliberately out of the `check` sequence, so a clone without Node still
+# passes the Python gate.
 # `shell` and not `cmd`: on Windows pnpm is a .cmd shim, which poe's direct
 # spawn cannot find.
 [tool.poe.tasks.lint-js]
-help = "Lint the web UI JavaScript (ESLint)"
+help = "Lint the JavaScript (ESLint)"
 shell = "pnpm run lint"
 
 [tool.poe.tasks.lint-js-fix]
-help = "Lint the web UI JavaScript with auto-fix"
+help = "Lint the JavaScript with auto-fix"
 shell = "pnpm run lint:fix"
+
+[tool.poe.tasks.format-js]
+help = "Format the JavaScript (Prettier)"
+shell = "pnpm run format"
+
+[tool.poe.tasks.format-js-check]
+help = "Check the JavaScript formatting without changing files"
+shell = "pnpm run format:check"
+
+[tool.poe.tasks.typecheck-js]
+help = "Type-check the JavaScript (TypeScript)"
+shell = "pnpm run typecheck"
+
+# ESLint with the rules of eslint.security.config.js, then pnpm audit. The
+# ignored advisories are in pnpm-workspace.yaml.
+[tool.poe.tasks.security-js]
+help = "Scan the JavaScript (ESLint) and audit its locked dependencies (pnpm audit)"
+shell = "pnpm run security"
 
 # Node's built-in test runner over tests/**/*.test.mjs. The UI pages use
 # localStorage, which Node lacks: tests/unit/ui/memory-storage.mjs installs a
@@ -223,6 +242,11 @@ shell = "pnpm run lint:fix"
 [tool.poe.tasks.test-js]
 help = "Run the web UI JavaScript tests (node --test)"
 shell = "pnpm run test"
+
+[tool.poe.tasks.check-js]
+help = "Full local gate of the JavaScript (mirrors CI)"
+sequence = ["format-js-check", "lint-js", "typecheck-js", "security-js", "test-js"]
+default_item_type = "ref"
 
 [tool.poe.tasks.imports]
 help = "Check import-linter layer contracts"

@@ -1,10 +1,15 @@
 name: 01 · CI
 
-# Quality gate: quality/type-check run first and block the test matrix; security
-# runs in parallel and deliberately gates nothing (it reads an external advisory
-# feed, so it can turn red without the code changing). Runs on PRs, and as the
-# release gate via workflow_call from 02-tag-sync (no bare `push` trigger → one
-# CI run per change, no double runs).
+# Quality gate: quality/type-check run first and block the test matrix. Security
+# runs in parallel and blocks merges and releases too, even though it reads
+# external advisory feeds and can turn red without the code changing. `CI result`
+# gathers them all. Runs on PRs, and as the release gate via workflow_call from
+# 02-tag-sync (no bare `push` trigger → one CI run per change, no double runs).
+#
+# Each job checks one aspect of both languages, side by side: its `parallel:`
+# group runs the Python and the JavaScript tools at the same time, each with its
+# own log. A failing step fails the job at the end of the group, so the names
+# required by the branch protection cover both languages.
 #
 # No `paths:` filter: a filtered trigger would hide a break the moment a check
 # grows past src/tests (ruff and import-linter already read the whole tree).
@@ -38,28 +43,23 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: ./.github/actions/setup
         with:
+          group: dev
           python-version: "3.14"
-          enable-cache: true
-      - run: uv sync --frozen --group dev
-      - run: uv run --frozen poe lint
-      - run: uv run --frozen poe format-check
-      # Front-end lint and tests live in the same job: one extra toolchain is cheaper
-      # here than a second runner, and `quality` is the repo-wide lint role.
-      # pnpm first, so setup-node can key its cache on the lockfile; the pnpm
-      # version itself comes from `packageManager` in package.json.
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: uv run --frozen poe lint-js
-      # pnpm directly, not `poe test-js`: the suite needs no Python, and a
-      # bare `uv run` may build sdists (Sonar githubactions:S8541). The script
-      # in package.json stays the single definition, which poe also calls.
-      - run: pnpm run test
+      # `--no-sync --no-build`, here and below: the setup installed everything,
+      # so a check never installs nor builds a package (Sonar
+      # githubactions:S8541). pnpm directly, not the `poe *-js` tasks: they need
+      # no Python, and package.json stays the single definition.
+      - parallel:
+          - name: Python · lint (Ruff)
+            run: uv run --no-sync --no-build poe lint
+          - name: Python · format (Ruff)
+            run: uv run --no-sync --no-build poe format-check
+          - name: JavaScript · lint (ESLint)
+            run: pnpm run lint
+          - name: JavaScript · format (Prettier)
+            run: pnpm run format:check
 
   type-check:
     name: Type check & contracts
@@ -70,13 +70,17 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: ./.github/actions/setup
         with:
+          group: dev
           python-version: "3.14"
-          enable-cache: true
-      - run: uv sync --frozen --group dev
-      - run: uv run --frozen poe typecheck
-      - run: uv run --frozen poe imports
+      - parallel:
+          - name: Python · types (ty)
+            run: uv run --no-sync --no-build poe typecheck
+          - name: Python · layer contracts (import-linter)
+            run: uv run --no-sync --no-build poe imports
+          - name: JavaScript · types (TypeScript)
+            run: pnpm run typecheck
 
   security:
     name: Security scan
@@ -87,18 +91,24 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: ./.github/actions/setup
         with:
+          group: dev
           python-version: "3.14"
-          enable-cache: true
-      - run: uv sync --frozen --group dev
       # Bandit (SAST of the app's own code), then pip-audit over the locked
       # dependencies synced above. One advisory is ignored, inside the task so
       # that `poe check` and CI agree: GHSA-qp9x-wp8f-qgjj (tuf < 7, Windows
       # case-insensitive delegation path patterns). Not reachable: the tufup
       # repository defines no delegation. Exit: a tufup release that accepts
       # tuf >= 7. Full note next to [tool.poe.tasks.security] in pyproject.toml.
-      - run: uv run --frozen poe security
+      # JavaScript: ESLint with security rules only, then pnpm audit, which also
+      # covers the vendored Vue and vue-i18n (tests/unit/ui/vendor.test.mjs). Its
+      # ignored advisories are in pnpm-workspace.yaml.
+      - parallel:
+          - name: Python · code and dependencies (Bandit, pip-audit)
+            run: uv run --no-sync --no-build poe security
+          - name: JavaScript · code and dependencies (ESLint, pnpm audit)
+            run: pnpm run security
 
   # Ubuntu is the baseline; Windows is the platform Flash-Excel ships on, so
   # its paths, settings and Task Scheduler boundaries (the `win32`-only tests)
@@ -119,13 +129,16 @@ jobs:
         os: [ubuntu-24.04, windows-2025]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: ./.github/actions/setup
         with:
-          enable-cache: true
-      - run: uv sync --frozen --group test
+          group: test
       # `poe test-ci` carries the coverage threshold, which is deliberately
       # not in addopts: a partial local run must not exit with code 1.
-      - run: uv run --frozen poe test-ci
+      - parallel:
+          - name: Python · tests (pytest)
+            run: uv run --no-sync --no-build poe test-ci
+          - name: JavaScript · tests (node --test)
+            run: pnpm run test
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
@@ -134,3 +147,29 @@ jobs:
             coverage.xml
             htmlcov/
           retention-days: 7
+
+  # Single required check for the branch rules: it gathers every blocking job,
+  # so the jobs can change without touching the GitHub settings. `always()`
+  # is needed: a skipped required check would count as passed.
+  result:
+    name: CI result
+    if: always()
+    needs: [quality, type-check, security, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require all blocking checks to succeed
+        env:
+          CHECK_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          results = json.loads(os.environ["CHECK_RESULTS"])
+          failed = [name for name, check in results.items() if check["result"] != "success"]
+          if failed:
+              raise SystemExit("Blocking checks did not succeed: " + ", ".join(failed))
+          print("All blocking checks passed")
+          PY

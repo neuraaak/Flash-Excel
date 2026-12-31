@@ -13,24 +13,42 @@ function page() {
     totalSteps: 4,
     autoScroll: false,
     runState: 'running',
-    fileStates: [{ status: 'pending', progress: 0 }, { status: 'pending', progress: 0 }],
+    fileStates: [
+      { status: 'pending', progress: 0 },
+      { status: 'pending', progress: 0 },
+    ],
     $t: (key, params) => `${key} ${JSON.stringify(params ?? {})}`,
   };
-  for (const [name, method] of Object.entries(Processing.methods)) instance[name] = method.bind(instance);
+  for (const [name, method] of Object.entries(Processing.methods))
+    instance[name] = method.bind(instance);
   return instance;
 }
 
 test('step progress belongs to the event file', () => {
   const instance = page();
-  instance.onFlashEvent('step', { file_index: 1, step_index: 1, step_name: 'drop_columns', rows_in: 10, rows_out: 10 });
-  assert.deepEqual(instance.fileStates, [{ status: 'pending', progress: 0 }, { status: 'running', progress: 50 }]);
+  instance.onFlashEvent('step', {
+    file_index: 1,
+    step_index: 1,
+    step_name: 'drop_columns',
+    rows_in: 10,
+    rows_out: 10,
+  });
+  assert.deepEqual(instance.fileStates, [
+    { status: 'pending', progress: 0 },
+    { status: 'running', progress: 50 },
+  ]);
   assert.equal(instance.logs[0].level, 'step');
 });
 
 test('a completed file adds its row count and finishes its progress', () => {
   const instance = page();
   instance.stats.rows_out = 7;
-  instance.onFlashEvent('done', { file_index: 1, rows_out: 10, elapsed_s: 1, output_path: 'output.csv' });
+  instance.onFlashEvent('done', {
+    file_index: 1,
+    rows_out: 10,
+    elapsed_s: 1,
+    output_path: 'output.csv',
+  });
   assert.equal(instance.stats.rows_out, 17);
   assert.deepEqual(instance.fileStates[1], { status: 'done', progress: 100 });
   assert.equal(instance.fileStates[0].status, 'pending');
@@ -55,7 +73,12 @@ test('a successful batch finishes the run', () => {
   assert.equal(instance.runState, 'done');
 });
 
-for (const [mode, fatal, expected] of [['skip', false, 'skipped'], ['ignore', false, 'skipped'], ['stop', false, 'error'], ['skip', true, 'error']]) {
+for (const [mode, fatal, expected] of [
+  ['skip', false, 'skipped'],
+  ['ignore', false, 'skipped'],
+  ['stop', false, 'error'],
+  ['skip', true, 'error'],
+]) {
   test(`file error: mode=${mode}, fatal=${fatal}`, () => {
     const instance = page();
     instance.outputConfig.error_mode = mode;
@@ -91,13 +114,16 @@ test('events without a matching file still update batch statistics', () => {
   const instance = page();
   instance.onFlashEvent('error', { file_index: 99, message: 'Batch failure', fatal: true });
   assert.equal(instance.stats.errors, 1);
-  assert.ok(instance.fileStates.every(file => file.status === 'pending'));
+  assert.ok(instance.fileStates.every((file) => file.status === 'pending'));
 });
 
 test('removing a file drops its run state with it, except during a run', () => {
   const instance = page();
   instance.files = [{ path: 'a.csv' }, { path: 'b.csv' }];
-  instance.fileStates = [{ status: 'done', progress: 100 }, { status: 'pending', progress: 0 }];
+  instance.fileStates = [
+    { status: 'done', progress: 100 },
+    { status: 'pending', progress: 0 },
+  ];
   instance.removeFile(0);
   assert.equal(instance.files.length, 2);
   instance.runState = 'idle';
@@ -121,17 +147,34 @@ test('the run state reaches the footer status', () => {
 test('a drop never marks a queue row as running', () => {
   const instance = page();
   instance.runState = 'idle';
-  instance.onFlashEvent('files_dropped', { file_index: 0, files: [{ path: 'a.csv', columns: [] }, { path: 'b.csv', columns: [] }] });
+  instance.onFlashEvent('files_dropped', {
+    file_index: 0,
+    files: [
+      { path: 'a.csv', columns: [] },
+      { path: 'b.csv', columns: [] },
+    ],
+  });
   instance.onFlashEvent('file_schema', { file_index: 0, file: { path: 'a.csv', columns: ['x'] } });
-  assert.deepEqual(instance.fileStates.map(f => f.status), ['pending', 'pending']);
+  assert.deepEqual(
+    instance.fileStates.map((f) => f.status),
+    ['pending', 'pending'],
+  );
 });
 
 test('the schema read after a drop fills in its own row', () => {
   const instance = page();
   instance.runState = 'idle';
-  instance.onFlashEvent('files_dropped', { files: [{ path: 'a.csv', columns: [] }, { path: 'b.csv', columns: [] }] });
+  instance.onFlashEvent('files_dropped', {
+    files: [
+      { path: 'a.csv', columns: [] },
+      { path: 'b.csv', columns: [] },
+    ],
+  });
   instance.onFlashEvent('file_schema', { file: { path: 'b.csv', columns: ['x', 'y'] } });
-  assert.deepEqual(instance.files.map(f => f.columns), [[], ['x', 'y']]);
+  assert.deepEqual(
+    instance.files.map((f) => f.columns),
+    [[], ['x', 'y']],
+  );
 });
 
 test('a dropped file found unreadable leaves the queue', () => {
@@ -139,7 +182,10 @@ test('a dropped file found unreadable leaves the queue', () => {
   instance.runState = 'idle';
   instance.onFlashEvent('files_dropped', { files: [{ path: 'bad.xlsx' }, { path: 'b.csv' }] });
   instance.onFlashEvent('file_rejected', { path: 'bad.xlsx' });
-  assert.deepEqual(instance.files.map(f => f.path), ['b.csv']);
+  assert.deepEqual(
+    instance.files.map((f) => f.path),
+    ['b.csv'],
+  );
   assert.equal(instance.fileStates.length, 1);
 });
 
@@ -147,8 +193,16 @@ test('drops add to the list instead of replacing it', () => {
   const instance = page();
   instance.runState = 'idle';
   instance.onFlashEvent('files_dropped', { files: [{ path: 'C:\\A\\one.xlsx', columns: [] }] });
-  instance.onFlashEvent('files_dropped', { files: [{ path: 'C:\\B\\two.csv', columns: [] }, { path: 'c:\\a\\ONE.xlsx', columns: [] }] });
-  assert.deepEqual(instance.files.map(f => f.path), ['C:\\A\\one.xlsx', 'C:\\B\\two.csv']);
+  instance.onFlashEvent('files_dropped', {
+    files: [
+      { path: 'C:\\B\\two.csv', columns: [] },
+      { path: 'c:\\a\\ONE.xlsx', columns: [] },
+    ],
+  });
+  assert.deepEqual(
+    instance.files.map((f) => f.path),
+    ['C:\\A\\one.xlsx', 'C:\\B\\two.csv'],
+  );
   assert.equal(instance.fileStates.length, 2);
   assert.match(instance.addNote, /proc\.files_added.*1.*proc\.files_already_listed.*1/);
   assert.equal(instance.schemaPending, 'C:\\B\\two.csv');

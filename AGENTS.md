@@ -25,7 +25,7 @@ file, selects or creates a preset, and executes a sequence of typed steps
 | Config      | YAML (`app.config.yaml`, `theme.config.yaml`)       |
 | Logging     | ezplog                                              |
 | Build       | ezcompiler (Nuitka + Inno Setup + tufup/TUF)        |
-| Toolchain   | uv, ruff, ty (pyright), pytest, import-linter       |
+| Toolchain   | uv, ruff, ty (pyright), pytest, import-linter; pnpm, ESLint, Prettier, TypeScript (check only) |
 
 Python 3.14 · Windows-first · src layout (`src/flash_excel/`)
 
@@ -327,7 +327,11 @@ uv run poe typecheck       # Type check (ty — the single gate; pyright is IDE-
 uv run poe imports         # Layer dependency contracts
 uv run poe security        # Bandit on the code, then pip-audit on the locked deps
 uv run poe pre-commit      # Every pre-commit hook on the whole tree
-uv run poe lint-js         # ESLint on the web UI JS (lint-js-fix to auto-fix)
+uv run poe check-js        # Full local gate of the JavaScript — what CI runs
+uv run poe lint-js         # ESLint      (poe lint-js-fix to auto-fix)
+uv run poe format-js       # Prettier    (poe format-js-check to verify only)
+uv run poe typecheck-js    # Type check  (tsc: the files stay plain JavaScript)
+uv run poe security-js     # ESLint security rules, then pnpm audit
 uv run poe test-js         # Node tests of the web UI JS (tests/**/*.test.mjs)
 uv run poe docs            # Serve the user docs locally (Zensical; --lang fr for French)
 uv run poe docs-build      # Strict docs build — what the 04-docs workflow runs on PRs
@@ -360,11 +364,21 @@ after changing a step model, a step label or the recording.
 `docs/javascripts/vendor/` are shared as is by the ez* documentation sites; what
 belongs to Flash-Excel is in `theme.css`.
 
-Front-end linting and tests need `pnpm install` once per clone (ESLint only — no
-formatter, so nothing rewrites the hand-aligned source). `poe test-js` runs the
-UI tests with Node's built-in runner; `tests/unit/ui/memory-storage.mjs` gives
-each test its own in-memory `localStorage`. Both are deliberately
-**not** part of `poe check`: a clone without Node still passes the Python gate.
+The JavaScript checks need `pnpm install` once per clone. They cover the web UI,
+`docs/javascripts/` and the `.mjs` tests (the type check and the security rules
+leave the tests out, as for Python). `poe test-js` runs the UI tests with Node's
+built-in runner; `tests/unit/ui/memory-storage.mjs` gives each test its own
+in-memory `localStorage`. They are deliberately **not** part of `poe check`: a
+clone without Node still passes the Python gate.
+
+- Prettier does not touch the Vue templates, which are plain strings.
+- Wrap a component in `defineComponent()`: that is what types its `this`. What
+  the root component provides is declared in `types/globals.d.ts`.
+- `v-html` is refused by `security-js`: names come from the user's files.
+- `package.json` declares the vendored Vue and vue-i18n, so that `pnpm audit`
+  and Dependabot see them. To upgrade one, change its version there, then copy
+  the file to `js/vendor/`; `tests/unit/ui/vendor.test.mjs` compares the two.
+  Tailwind and the icons are not covered.
 
 `poe check` chains `format-check → lint → typecheck → security → imports →
 test-ci`, in that order. The coverage floor is carried by `test-ci` and not by

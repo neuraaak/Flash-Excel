@@ -10,7 +10,10 @@ const NEWER = { newer: true, version: '1.7.0', url: 'https://github.com/r/v1.7.0
 const OFFLINE = { newer: false, version: null, url: null, error: 'offline' };
 
 test('server reachable with a new version: it can be installed', () => {
-  assert.deepEqual(updateNotice({ available: true, version: '1.7.0', error: null }, null), { kind: 'apply', version: '1.7.0' });
+  assert.deepEqual(updateNotice({ available: true, version: '1.7.0', error: null }, null), {
+    kind: 'apply',
+    version: '1.7.0',
+  });
 });
 
 test('server reachable and up to date: nothing to say', () => {
@@ -19,13 +22,19 @@ test('server reachable and up to date: nothing to say', () => {
 
 test('server down with a newer release: both the failure and the installer', () => {
   assert.deepEqual(updateNotice(DOWN, NEWER), {
-    kind: 'unreachable', reason: 'timeout', installer: { version: '1.7.0', url: NEWER.url },
+    kind: 'unreachable',
+    reason: 'timeout',
+    installer: { version: '1.7.0', url: NEWER.url },
   });
 });
 
 test('server down without a newer release known: only the failure', () => {
   for (const release of [LATEST, OFFLINE, null]) {
-    assert.deepEqual(updateNotice(DOWN, release), { kind: 'unreachable', reason: 'timeout', installer: null });
+    assert.deepEqual(updateNotice(DOWN, release), {
+      kind: 'unreachable',
+      reason: 'timeout',
+      installer: null,
+    });
   }
 });
 

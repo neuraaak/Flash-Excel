@@ -29,10 +29,13 @@ export function logSegments(message) {
   const segments = [];
   const arrow = text.lastIndexOf(' → ');
   if (arrow !== -1 && arrow + 3 < text.length) {
-    segments.push(...quotedSegments(text.slice(0, arrow + 3)), { text: text.slice(arrow + 3), cls: 'hl' });
+    segments.push(...quotedSegments(text.slice(0, arrow + 3)), {
+      text: text.slice(arrow + 3),
+      cls: 'hl',
+    });
   } else {
     segments.push(...quotedSegments(text));
   }
   if (tail) segments.push(tail);
-  return segments.filter(segment => segment.text);
+  return segments.filter((segment) => segment.text);
 }

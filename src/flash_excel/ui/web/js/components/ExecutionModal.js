@@ -1,6 +1,7 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api } from '../api.js';
 
-export default {
+export default defineComponent({
   name: 'ExecutionModal',
   props: { execution: { type: Object, required: true } },
   emits: ['close'],
@@ -21,15 +22,25 @@ export default {
   },
 
   computed: {
-    filePaths() { return this.execution.files.map(file => file.path); },
-    canCreate() { return !!this.name.trim() && !this.busy; },
-    canSchedule() { return this.canCreate && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(this.time); },
+    filePaths() {
+      return this.execution.files.map((file) => file.path);
+    },
+    canCreate() {
+      return !!this.name.trim() && !this.busy;
+    },
+    canSchedule() {
+      return this.canCreate && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(this.time);
+    },
   },
 
   async mounted() {
-    this.$refs.closeButton?.focus();
+    /** @type {HTMLElement} */ (this.$refs.closeButton)?.focus();
     try {
-      this.runtime = await api.getScheduleCommand(this.execution.presetPath, this.filePaths, this.output);
+      this.runtime = await api.getScheduleCommand(
+        this.execution.presetPath,
+        this.filePaths,
+        this.output,
+      );
       this.name = this.runtime.task_name;
     } catch (e) {
       this.error = e.message;
@@ -37,23 +48,27 @@ export default {
   },
 
   methods: {
-    close() { if (!this.busy) this.$emit('close'); },
+    close() {
+      if (!this.busy) this.$emit('close');
+    },
     async browseFolder() {
       try {
         const result = await api.openFolderDialog();
         if (!result.cancelled) this.output.folder = result.folder;
-      } catch (e) { this.error = e.message; }
+      } catch (e) {
+        this.error = e.message;
+      }
     },
     requestTask() {
       if (!this.canSchedule) return;
       this.error = '';
       this.pendingTask = { name: this.name.trim(), time: this.time, output: { ...this.output } };
-      this.$nextTick(() => this.$refs.confirmCancel?.focus());
+      this.$nextTick(() => /** @type {HTMLElement} */ (this.$refs.confirmCancel)?.focus());
     },
     cancelTask() {
       if (this.busy) return;
       this.pendingTask = null;
-      this.$nextTick(() => this.$refs.closeButton?.focus());
+      this.$nextTick(() => /** @type {HTMLElement} */ (this.$refs.closeButton)?.focus());
     },
     async confirmTask() {
       if (this.busy || !this.pendingTask) return;
@@ -62,14 +77,22 @@ export default {
       const task = this.pendingTask;
       try {
         const result = await api.createScheduledTask(
-          this.execution.presetPath, this.filePaths, task.output, task.name, task.time, true,
+          this.execution.presetPath,
+          this.filePaths,
+          task.output,
+          task.name,
+          task.time,
+          true,
         );
         this.createdTask = result.task_name;
         this.pendingTask = null;
-        this.$nextTick(() => this.$refs.closeButton?.focus());
+        this.$nextTick(() => /** @type {HTMLElement} */ (this.$refs.closeButton)?.focus());
         this.showToast(this.$t('execution.task_created', { name: result.task_name }), 'success');
-      } catch (e) { this.error = e.message; }
-      finally { this.busy = false; }
+      } catch (e) {
+        this.error = e.message;
+      } finally {
+        this.busy = false;
+      }
     },
     async createLauncher() {
       if (!this.canCreate) return;
@@ -77,14 +100,20 @@ export default {
       this.error = '';
       try {
         const result = await api.createExecutionLauncher(
-          this.execution.presetPath, this.filePaths, this.output, this.name.trim(),
+          this.execution.presetPath,
+          this.filePaths,
+          this.output,
+          this.name.trim(),
         );
         if (!result.cancelled) {
           this.launcherPath = result.dest;
           this.showToast(this.$t('execution.launcher_created'), 'success');
         }
-      } catch (e) { this.error = e.message; }
-      finally { this.busy = false; }
+      } catch (e) {
+        this.error = e.message;
+      } finally {
+        this.busy = false;
+      }
     },
     async copyCommand() {
       if (!this.canCreate) return;
@@ -92,7 +121,11 @@ export default {
       this.error = '';
       try {
         const result = await api.getScheduleCommand(
-          this.execution.presetPath, this.filePaths, this.output, this.name.trim(), this.time,
+          this.execution.presetPath,
+          this.filePaths,
+          this.output,
+          this.name.trim(),
+          this.time,
         );
         if (result.command_too_long) {
           this.error = this.$t('execution.command_too_long');
@@ -100,8 +133,11 @@ export default {
         }
         await navigator.clipboard.writeText(result.command);
         this.showToast(this.$t('execution.command_copied'), 'success');
-      } catch (e) { this.error = e.message; }
-      finally { this.busy = false; }
+      } catch (e) {
+        this.error = e.message;
+      } finally {
+        this.busy = false;
+      }
     },
   },
 
@@ -182,4 +218,4 @@ export default {
       </div>
     </div>
   </teleport>`,
-};
+});

@@ -1,10 +1,14 @@
-export default {
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
+export default defineComponent({
   name: 'SelectTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
   computed: {
     effectiveColumns() {
-      return this.columns.length ? this.columns : (this.payload.columns || []);
+      return this.columns.length ? this.columns : this.payload.columns || [];
     },
     selected() {
       const s = this.payload.columns;
@@ -12,11 +16,14 @@ export default {
     },
   },
   methods: {
-    isOn(col) { return this.selected.includes(col); },
+    isOn(col) {
+      return this.selected.includes(col);
+    },
     toggle(col) {
       const set = new Set(this.selected);
-      if (set.has(col)) set.delete(col); else set.add(col);
-      const cols = this.effectiveColumns.filter(c => set.has(c));
+      if (set.has(col)) set.delete(col);
+      else set.add(col);
+      const cols = this.effectiveColumns.filter((c) => set.has(c));
       this.$emit('update:payload', { action: 'select_columns', columns: cols });
     },
   },
@@ -38,4 +45,4 @@ export default {
       <div class="panel-hint">{{ $t('table.select_hint') }}</div>
     </div>
   `,
-};
+});

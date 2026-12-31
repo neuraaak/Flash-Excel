@@ -1,8 +1,12 @@
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 import { completeColumnOrder } from '../../column-order.js';
 
-export default {
+export default defineComponent({
   name: 'ReorderTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
   computed: {
     order() {
@@ -10,7 +14,9 @@ export default {
       return this.columns.length ? completeColumnOrder(saved, this.columns) : [...saved];
     },
   },
-  data() { return { dragIndex: null, dragOverIndex: null }; },
+  data() {
+    return { dragIndex: null, dragOverIndex: null };
+  },
   methods: {
     move(i, dir) {
       const j = i + dir;
@@ -27,9 +33,14 @@ export default {
       evt.dataTransfer.effectAllowed = 'move';
       evt.dataTransfer.setData('text/plain', String(i));
     },
-    onDragOver(i) { this.dragOverIndex = i; },
+    onDragOver(i) {
+      this.dragOverIndex = i;
+    },
     onDrop(i) {
-      if (this.dragIndex === null || this.dragIndex === i) { this.dragOverIndex = null; return; }
+      if (this.dragIndex === null || this.dragIndex === i) {
+        this.dragOverIndex = null;
+        return;
+      }
       const next = [...this.order];
       const [moved] = next.splice(this.dragIndex, 1);
       next.splice(i, 0, moved);
@@ -37,7 +48,10 @@ export default {
       this.dragOverIndex = null;
       this.emitOrder(next);
     },
-    onDragEnd() { this.dragIndex = null; this.dragOverIndex = null; },
+    onDragEnd() {
+      this.dragIndex = null;
+      this.dragOverIndex = null;
+    },
   },
   template: `
     <div>
@@ -68,4 +82,4 @@ export default {
       </div>
     </div>
   `,
-};
+});
