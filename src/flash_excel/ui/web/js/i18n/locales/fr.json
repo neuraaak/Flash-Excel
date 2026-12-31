@@ -1,0 +1,462 @@
+{
+  "execution": {
+    "intro": "Réutilisez cette configuration dans une tâche Windows ou un lanceur à ouvrir par double-clic.",
+    "title": "Planifier ou créer un lanceur",
+    "close": "Fermer les paramètres d’exécution",
+    "shared_hint": "Les deux options utilisent le préréglage et les fichiers ci-dessous. Conservez-les à ces emplacements. Les paramètres de sortie de cette fenêtre s’appliquent à la tâche et au lanceur.",
+    "name": "Nom de l’exécution",
+    "time": "Heure quotidienne (tâche planifiée)",
+    "files": "Fichiers sources ({count})",
+    "browse": "Choisir un dossier de sortie",
+    "session_hint": "La tâche planifiée s’exécute lorsque votre session Windows est ouverte ; Flash-Excel peut être fermé. Les deux modes passent au fichier suivant si l’un échoue.",
+    "development": "Développement : utilise Python ({executable}) et main.py. Conservez le projet et son environnement à leur emplacement actuel.",
+    "installed": "Utilise l’application installée : {executable}",
+    "launcher": "Créer un lanceur .cmd",
+    "schedule": "Ajouter au planificateur",
+    "copy": "Avancé : copier la commande de planification",
+    "command_copied": "Commande de planification copiée.",
+    "command_too_long": "Windows ne peut pas créer cette tâche avec une commande /tr collée car elle dépasse 261 caractères. Utilisez « Ajouter au planificateur » : l’application importe la configuration complète en XML.",
+    "task_created": "Tâche planifiée « {name} » créée.",
+    "launcher_created": "Lanceur créé. Double-cliquez dessus pour exécuter cette configuration.",
+    "launcher_saved": "Lanceur enregistré : {path}. Double-cliquez pour l’exécuter ; la console reste ouverte pour afficher le résultat.",
+    "confirm_title": "Confirmer la création de la tâche",
+    "confirm_summary": "Créer « {name} » pour une exécution quotidienne à {time}, avec ces fichiers et paramètres de sortie ?",
+    "risk": "Vous créez cette tâche à vos risques et restez responsable de ses exécutions. Elle peut remplacer des fichiers de sortie existants et se répétera jusqu’à sa désactivation ou sa suppression. Vérifiez les fichiers, le préréglage et la destination avant de confirmer.",
+    "confirm_removal": "Pour la retirer : ouvrez le Planificateur de tâches Windows, développez Bibliothèque du Planificateur de tâches, ouvrez le dossier Flash-Excel, retrouvez cette tâche, puis choisissez Désactiver ou Supprimer.",
+    "confirm": "Confirmer la création",
+    "remove_title": "Comment désactiver ou supprimer la tâche",
+    "remove_open": "Ouvrez le menu Démarrer de Windows, recherchez « Planificateur de tâches » et ouvrez-le.",
+    "remove_select": "Développez « Bibliothèque du Planificateur de tâches » à gauche, ouvrez le dossier « Flash-Excel », puis retrouvez « {name} » dans la liste.",
+    "remove_action": "Faites un clic droit sur la tâche : choisissez « Désactiver » pour suspendre les prochaines exécutions, ou « Supprimer » puis confirmez pour la retirer.",
+    "remove_hint": "Supprimer une tâche ne supprime pas vos fichiers. Pour retirer un lanceur manuel, supprimez son fichier .cmd.",
+    "open_link": "Planifier ou créer un lanceur"
+  },
+  "proc": {
+    "preview": "Aperçu",
+    "preview_title": "Aperçu de la transformation",
+    "preview_close": "Fermer l’aperçu",
+    "preview_hint": "Les 100 premières lignes de {file}. Aucun fichier de sortie n’est créé. Les tris et filtres s’appliquent uniquement à cet échantillon.",
+    "preview_loading": "Lecture et transformation de l’échantillon…",
+    "preview_error": "Échec de l’aperçu : {error}",
+    "preview_empty": "Aucune ligne ne reste dans cet échantillon après transformation. Les lignes au-delà des 100 premières peuvent encore correspondre à vos filtres.",
+    "preview_count": "{count} ligne après transformation | {count} lignes après transformation",
+    "preview_null": "null",
+    "input_file": "Fichier source",
+    "n_files": "{count} fichier | {count} fichiers",
+    "files_added": "+{count} ajouté | +{count} ajoutés",
+    "files_already_listed": "{count} déjà présent | {count} déjà présents",
+    "load_file": "Ajouter des fichiers",
+    "dropzone": "Déposez vos fichiers Excel/CSV ici",
+    "dropzone_or": "— ou cliquez pour parcourir",
+    "no_file": "Aucun fichier chargé",
+    "no_file_sub": "Ajoutez un ou plusieurs fichiers pour les traiter avec le preset actif.",
+    "columns": "{n} colonne | {n} colonnes",
+    "console": "Console",
+    "preset": "Preset",
+    "preset_ph": "Sélectionnez un preset…",
+    "actions": "{n} action | {n} actions",
+    "output": "Sortie",
+    "format": "Format",
+    "fmt_keep": "Même que la source",
+    "dest_folder": "Dossier de destination",
+    "naming_pattern": "Modèle de nom",
+    "stop": "Arrêter le traitement",
+    "browse_folder": "Choisir un dossier",
+    "name_preview": "Nom du premier fichier produit",
+    "files_progress": "{done} / {total} fichier | {done} / {total} fichiers",
+    "err_help_skip": "Un fichier en erreur est passé ; les autres sont traités.",
+    "err_help_stop": "La première erreur arrête tout le lot.",
+    "err_help_ignore": "L'étape en erreur est ignorée et le fichier est écrit quand même.",
+    "err_skip_short": "Passer",
+    "err_stop_short": "Arrêter",
+    "err_ignore_short": "Ignorer",
+    "stat_rows_short": "Lignes",
+    "stat_errors_short": "Erreurs",
+    "stat_warnings_short": "Alertes",
+    "stat_elapsed_short": "Durée",
+    "on_error": "En cas d'erreur",
+    "err_skip": "Passer le fichier",
+    "err_stop": "Tout arrêter",
+    "err_ignore": "Ignorer",
+    "stat_rows": "Lignes sorties",
+    "stat_errors": "Erreurs",
+    "stat_warnings": "Avertissements",
+    "stat_elapsed": "Durée",
+    "remove_file": "Retirer le fichier",
+    "console_copy": "Copier le journal",
+    "console_copied": "Console copiée.",
+    "run": "Lancer le preset",
+    "status_pending": "En attente",
+    "status_running": "En cours",
+    "status_done": "Terminé",
+    "status_error": "Erreur",
+    "status_skipped": "Ignoré"
+  },
+  "app": {
+    "title": "Flash Excel"
+  },
+  "nav": {
+    "toggle_menu": "Afficher/masquer le menu",
+    "menu": "Menu",
+    "processing": "Traitement",
+    "presets": "Préréglages",
+    "settings": "Paramètres"
+  },
+  "footer": {
+    "made_with": "Fait avec",
+    "by": "par",
+    "repository": "Dépôt",
+    "documentation": "Documentation",
+    "status_idle": "Prêt",
+    "status_running": "Traitement… {elapsed}s",
+    "status_done": "Terminé · {elapsed}s",
+    "status_error": "Terminé avec des erreurs · {elapsed}s",
+    "status_stopped": "Arrêté"
+  },
+  "drop": {
+    "overlay": "Déposez vos fichiers pour les ajouter à la liste"
+  },
+  "update": {
+    "to": "Mettre à jour vers",
+    "updating": "Mise à jour…",
+    "unreachable": "Serveur de mise à jour injoignable",
+    "failed": "Échec de la mise à jour",
+    "release": "Télécharger l'installateur v{version}",
+    "release_title": "Mise à jour automatique indisponible : ouvrir la page de la version sur GitHub"
+  },
+  "file": {
+    "load": "Charger un fichier",
+    "loaded": "Fichier chargé",
+    "change": "Changer",
+    "clear": "Effacer",
+    "template_hint": "Fichier modèle · peut ne plus exister sur cette machine",
+    "template_unknown": "Fichier modèle"
+  },
+  "steps": {
+    "rename": {
+      "label": "Renommer les colonnes",
+      "desc": "Donner un nouveau nom à une ou plusieurs colonnes."
+    },
+    "select": {
+      "label": "Sélectionner les colonnes",
+      "desc": "Conserver uniquement les colonnes choisies."
+    },
+    "drop": {
+      "label": "Supprimer des colonnes",
+      "desc": "Retirer les colonnes choisies."
+    },
+    "cast": {
+      "label": "Convertir les types",
+      "desc": "Convertir des colonnes vers un type de données cible."
+    },
+    "replace": {
+      "label": "Remplacer les valeurs",
+      "desc": "Rechercher et remplacer des valeurs dans des colonnes."
+    },
+    "fill": {
+      "label": "Remplir les cellules vides",
+      "desc": "Remplacer les valeurs nulles selon une stratégie."
+    },
+    "clean": {
+      "label": "Nettoyer le texte",
+      "desc": "Rogner, normaliser et supprimer les espaces."
+    },
+    "computed": {
+      "label": "Ajouter une colonne calculée",
+      "desc": "Créer une nouvelle colonne depuis une expression."
+    },
+    "filter": {
+      "label": "Filtrer les lignes",
+      "desc": "Conserver uniquement les lignes correspondant aux conditions."
+    },
+    "dedupe": {
+      "label": "Dédupliquer les lignes",
+      "desc": "Supprimer les doublons par colonnes clés."
+    },
+    "sort": {
+      "label": "Trier les lignes",
+      "desc": "Ordonner les lignes par une ou plusieurs colonnes."
+    },
+    "reorder": {
+      "label": "Réordonner les colonnes",
+      "desc": "Changer l'ordre des colonnes."
+    },
+    "empty": "Sélectionnez une action pour la configurer",
+    "configured": "{n} configuré | {n} configurés",
+    "column_count": "{n} colonne | {n} colonnes"
+  },
+  "presets": {
+    "title": "Préréglages",
+    "new": "Nouveau préréglage",
+    "placeholder": "Sélectionnez un préréglage ou créez-en un",
+    "name": "Nom du préréglage",
+    "unreadable": "illisible",
+    "empty": "Aucun préréglage.\nCliquez sur + pour en créer un.",
+    "step1": {
+      "title": "Charger le modèle Excel",
+      "hint": "Formats acceptés"
+    },
+    "step2": {
+      "title": "Configuration des actions",
+      "hint": "Chargez un fichier pour activer le mapping de colonnes"
+    }
+  },
+  "toast": {
+    "presets_load_failed": "Échec du chargement des préréglages : {error}",
+    "preset_load_failed": "Échec du chargement : {error}",
+    "preset_create_failed": "Échec de la création : {error}",
+    "preset_name_empty": "Le nom du préréglage ne peut pas être vide",
+    "preset_saved": "Préréglage enregistré",
+    "preset_saved_with_rejected": "Préréglage enregistré, mais ces étapes ont été refusées et sont absentes du fichier : {steps}",
+    "preset_save_failed": "Échec de l'enregistrement : {error}",
+    "preset_deleted": "Préréglage supprimé",
+    "preset_delete_failed": "Échec de la suppression : {error}",
+    "preset_exported": "Préréglage exporté",
+    "preset_export_failed": "Échec de l'export : {error}",
+    "file_error": "Erreur de fichier : {error}",
+    "refs_removed": "{n} référence obsolète supprimée | {n} références obsolètes supprimées"
+  },
+  "toolbar": {
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "export": "Exporter"
+  },
+  "preset": {
+    "delete_title": "Supprimer le preset",
+    "delete_subtitle": "Cette action est irréversible.",
+    "delete_confirm": "Voulez-vous vraiment supprimer"
+  },
+  "table": {
+    "add_rule": "Ajouter une règle",
+    "column": "Colonne",
+    "new_name": "Nouveau nom",
+    "value": "Valeur",
+    "type": "Type",
+    "source": "Colonne source",
+    "expression": "Expression",
+    "target": "Colonne cible",
+    "operator": "Opérateur",
+    "direction": "Direction",
+    "asc": "Croissant",
+    "desc": "Décroissant",
+    "col_mapping": "Mapping des colonnes",
+    "keep_cols": "Colonnes à conserver",
+    "type_casts": "Conversion de types",
+    "replacements": "Remplacements",
+    "cols_clean": "Colonnes à nettoyer",
+    "computed": "Colonnes calculées",
+    "conditions": "Conditions de filtrage",
+    "dedupe_cols": "Clés de déduplication",
+    "sort_keys": "Clés de tri",
+    "col_order": "Ordre des colonnes",
+    "select_kept": "{n} sur {total} conservée | {n} sur {total} conservées",
+    "select_hint": "Les colonnes désactivées sont exclues du fichier de sortie.",
+    "drop_cols": "Colonnes à supprimer",
+    "drop_selected": "{n} sur {total} supprimée | {n} sur {total} supprimées",
+    "drop_hint": "Les colonnes activées sont retirées du fichier de sortie. À préférer à Sélectionner quand seules quelques colonnes sont à écarter.",
+    "fill_cols": "Colonnes à traiter",
+    "fill_selected": "{n} sur {total} sélectionnée | {n} sur {total} sélectionnées",
+    "fill_strategy_label": "Remplir les cellules vides avec",
+    "fill_value_label": "Valeur de remplacement",
+    "fill_hint": "Valeur au-dessus et en dessous reprennent la plus proche valeur non vide dans cette direction.",
+    "dedupe_keep_label": "En cas de doublon, conserver",
+    "dedupe_first": "La première ligne",
+    "dedupe_last": "La dernière ligne",
+    "dedupe_hint": "Deux lignes sont des doublons si toutes les colonnes clés sélectionnées correspondent. Laisser vide pour utiliser toutes les colonnes.",
+    "replace_empty_title": "Aucun remplacement pour le moment",
+    "replace_empty_sub": "Ajouter une règle de recherche et remplacement.",
+    "find": "Rechercher",
+    "replace_with": "Remplacer par",
+    "clean_no_transform": "Aucune transformation",
+    "clean_empty_sub": "Ajouter une action de nettoyage pour rogner, normaliser la casse ou supprimer des caractères.",
+    "filter_keep_matching": "Conserver les lignes correspondant à",
+    "filter_all": "Toutes les conditions",
+    "filter_any": "N'importe quelle condition",
+    "filter_empty_title": "Aucune condition pour le moment",
+    "filter_empty_sub": "Toutes les lignes sont conservées tant qu'aucune condition n'est ajoutée.",
+    "op_contains": "contient",
+    "op_startswith": "commence par",
+    "op_endswith": "se termine par",
+    "sort_hint": "Les clés s'appliquent de haut en bas — la première est le tri principal.",
+    "remove": "Supprimer",
+    "duplicate_target": "Nom cible en double",
+    "reorder": "Réordonner",
+    "move_up": "Monter",
+    "move_down": "Descendre"
+  },
+  "fill": {
+    "strategy_value": "Une valeur",
+    "strategy_forward": "Valeur au-dessus",
+    "strategy_backward": "Valeur en dessous"
+  },
+  "cast": {
+    "type_string": "Texte",
+    "type_int": "Nombre entier",
+    "type_float": "Nombre décimal",
+    "type_bool": "Booléen (Vrai/Faux)",
+    "type_date": "Date",
+    "type_datetime": "Date et heure"
+  },
+  "clean": {
+    "cols": "Colonnes cibles",
+    "ops": "Opérations",
+    "op_trim": "Supprimer les espaces",
+    "op_collapse": "Réduire les espaces multiples",
+    "op_accents": "Supprimer les accents",
+    "op_special": "Supprimer les caractères spéciaux",
+    "case": "Casse",
+    "case_none": "Aucune",
+    "case_lower": "minuscules",
+    "case_upper": "MAJUSCULES",
+    "case_title": "Titre",
+    "configure": "Ajouter une action de nettoyage",
+    "new": "Nouvelle action de nettoyage",
+    "edit": "Modifier l'action de nettoyage",
+    "modal_sub": "Choisissez les colonnes et les transformations à appliquer."
+  },
+  "computed": {
+    "add": "Ajouter une colonne calculée",
+    "col_name": "Nom de la nouvelle colonne",
+    "edit_title": "Modifier la colonne calculée",
+    "add_title": "Nouvelle colonne calculée",
+    "separators": "Séparateurs",
+    "columns": "Colonnes",
+    "functions": "Fonctions",
+    "example": "Exemple",
+    "cat_text": "Texte",
+    "cat_math": "Math",
+    "cat_date": "Date",
+    "cat_logic": "Logique"
+  },
+  "fn": {
+    "CONCATENER": {
+      "desc": "Assemble plusieurs colonnes ou textes en une seule chaîne.",
+      "example": "CONCATENER(prenom, \" \", nom)"
+    },
+    "MAJUSCULE": {
+      "desc": "Convertit tous les caractères en majuscules.",
+      "example": "MAJUSCULE(nom)"
+    },
+    "MINUSCULE": {
+      "desc": "Convertit tous les caractères en minuscules.",
+      "example": "MINUSCULE(email)"
+    },
+    "GAUCHE": {
+      "desc": "Retourne les n premiers caractères de la colonne.",
+      "example": "GAUCHE(code, 3)"
+    },
+    "DROITE": {
+      "desc": "Retourne les n derniers caractères de la colonne.",
+      "example": "DROITE(reference, 4)"
+    },
+    "NBCAR": {
+      "desc": "Retourne le nombre de caractères de la colonne.",
+      "example": "NBCAR(description)"
+    },
+    "SUPPRESPACE": {
+      "desc": "Supprime les espaces en début et fin de chaîne.",
+      "example": "SUPPRESPACE(nom)"
+    },
+    "ARRONDI": {
+      "desc": "Arrondit à n décimales (0 = entier).",
+      "example": "ARRONDI(prix, 2)"
+    },
+    "ABS": {
+      "desc": "Retourne la valeur absolue (toujours positif).",
+      "example": "ABS(ecart)"
+    },
+    "MULTIPLIER": {
+      "desc": "Multiplie chaque valeur par n.",
+      "example": "MULTIPLIER(prix, 1.2)"
+    },
+    "AJOUTER": {
+      "desc": "Additionne deux colonnes numériques.",
+      "example": "AJOUTER(base, bonus)"
+    },
+    "ANNEE": {
+      "desc": "Extrait l'année d'une colonne date.",
+      "example": "ANNEE(date_naissance)"
+    },
+    "MOIS": {
+      "desc": "Extrait le mois (1–12) d'une colonne date.",
+      "example": "MOIS(date_commande)"
+    },
+    "JOUR": {
+      "desc": "Extrait le jour du mois d'une colonne date.",
+      "example": "JOUR(date_livraison)"
+    },
+    "AUJOURD_HUI": {
+      "desc": "Retourne la date du jour.",
+      "example": "AUJOURD_HUI()"
+    },
+    "SI": {
+      "desc": "Si la condition est vraie retourne 'alors', sinon 'sinon'. La condition peut utiliser ==, !=, <, >, <=, >=.",
+      "example": "SI(age >= 18, \"majeur\", \"mineur\")"
+    }
+  },
+  "modal": {
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "add": "Ajouter"
+  },
+  "mismatch": {
+    "title": "Structure de colonnes modifiée",
+    "subtitle": "La structure du fichier diffère de celle enregistrée dans ce préréglage.",
+    "missing": "Colonnes absentes du fichier",
+    "added": "Nouvelles colonnes dans le fichier",
+    "ignore": "Ignorer les différences",
+    "cleanup": "Charger et nettoyer les références",
+    "load": "Charger le fichier"
+  },
+  "log": {
+    "loading": "Chargement de {file}…",
+    "parsed": "{rows} lignes × {cols} colonnes analysées",
+    "preset_steps": "Preset « {name} » — {count} étape | Preset « {name} » — {count} étapes",
+    "run_stopped": "Exécution arrêtée par l'utilisateur.",
+    "skip_error": "Fichier ignoré suite à une erreur dans « {step} »",
+    "writing_output": "Écriture du fichier de sortie → {path}",
+    "run_failed": "Échec de l'exécution après {elapsed}s : {error}",
+    "done": "Terminé en {elapsed}s → {path}",
+    "console_cleared": "Console effacée.",
+    "step": "{step} ✓ ({rows_in} → {rows_out} lignes)"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "appearance": "Apparence",
+    "palette": "Palette de couleurs",
+    "mode": "Mode",
+    "mode_dark": "Sombre",
+    "mode_light": "Clair",
+    "language": "Langue",
+    "csv": "Sortie CSV",
+    "csv_separator": "Séparateur de colonnes",
+    "csv_sep_auto": "Auto",
+    "csv_sep_semicolon": "Point-virgule ;",
+    "csv_sep_comma": "Virgule ,",
+    "csv_sep_tab": "Tabulation",
+    "csv_decimal": "Séparateur décimal",
+    "csv_dec_auto": "Auto",
+    "csv_dec_comma": "Virgule 1,5",
+    "csv_dec_dot": "Point 1.5",
+    "csv_hint": "Auto suit les paramètres régionaux Windows — ceux qu’Excel lit aussi, donc le fichier s’ouvre en colonnes au double-clic.",
+    "preset_sources": "Sources de préréglages en lecture seule",
+    "preset_sources_hint": "Utilisez les préréglages des dossiers partagés avec vos préréglages locaux.",
+    "preset_sources_empty": "Aucun dossier partagé ajouté.",
+    "preset_source_label": "Libellé",
+    "preset_source_label_example": "Par exemple : Finance",
+    "preset_source_path": "Chemin du dossier",
+    "preset_source_path_example": "Choisissez ou saisissez un chemin",
+    "browse_preset_source": "Choisir un dossier",
+    "add_preset_source": "Ajouter une source",
+    "edit_preset_source": "Modifier",
+    "remove_preset_source": "Supprimer la source",
+    "preset_source_read_only_hint": "Les dossiers partagés sont en lecture seule dans Flash-Excel.",
+    "preset_source_required": "Saisissez un libellé et un chemin de dossier.",
+    "preset_source_browse_error": "Impossible de choisir un dossier : {error}",
+    "preset_source_save_error": "Impossible d’enregistrer la source : {error}",
+    "delete_preset_source_title": "Retirer cette source partagée ?",
+    "delete_preset_source_confirm": "Retirer « {label} » de la liste ? Le dossier et ses préréglages ne seront pas supprimés.",
+    "preset_source_delete_error": "Impossible de retirer la source : {error}",
+    "close": "Fermer"
+  }
+}

@@ -11,6 +11,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 ### Improved
 
 - The update window has a new compact design with the Flash-Excel icon and colours. It follows the language and the light or dark theme of Windows.
+- The interface writes real singulars and plurals (`1 file`, `2 files`), and **Settings** shows each language in its own name.
 
 ### Fixed
 

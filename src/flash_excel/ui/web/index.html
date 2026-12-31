@@ -86,12 +86,17 @@
     </div>
   </div>
 
+  <!-- vue-i18n imports "vue" by name: the same vendored copy as everywhere. -->
+  <script type="importmap">
+    { "imports": { "vue": "./js/vendor/vue.esm-browser.prod.js" } }
+  </script>
   <script type="module">
     import { createApp, watchEffect } from './js/vendor/vue.esm-browser.prod.js';
     import AppShell from './js/components/AppShell.js';
     import PresetsPage from './js/pages/Presets.js';
     import ProcessingPage from './js/pages/Processing.js';
-    import { i18n } from './js/i18n.js';
+    import { i18n, setLocale } from './js/i18n/index.js';
+    import { DEFAULT_LOCALE } from './js/i18n/languages.js';
     import { createRunStatus } from './js/run-status.js';
 
     // CSS tokens applied from a YAML palette
@@ -103,7 +108,7 @@
       'semantic_success', 'semantic_warning', 'semantic_error', 'semantic_info',
     ];
 
-    async function initTheme() {
+    async function initConfig() {
       try {
         const [cfgRes, themesRes] = await Promise.all([
           globalThis.pywebview.api.get_app_config(),
@@ -111,7 +116,7 @@
         ]);
         if (!cfgRes.ok || !themesRes.ok) return;
         const { palette, mode } = cfgRes.data.appearance;
-        i18n.setLocale(cfgRes.data.locale ?? 'en');
+        await setLocale(cfgRes.data.locale);
         const tokens = themesRes.data[palette]?.[mode];
         if (!tokens) return;
         const root = document.documentElement;
@@ -140,7 +145,7 @@
         },
       },
       provide() {
-        return { navigate: this.navigate, showToast: this.showToast, i18n, runStatus: this.runStatus };
+        return { navigate: this.navigate, showToast: this.showToast, runStatus: this.runStatus };
       },
       template: `
         <AppShell :currentPage="currentPage" :runStatus="runStatus" @navigate="navigate">
@@ -159,11 +164,12 @@
         new Promise(r => setTimeout(r, 1000)),
       ]);
     }
-    await initTheme();
+    await setLocale(DEFAULT_LOCALE);
+    await initConfig();
     // The overlay lives outside the Vue app; only its label follows the language.
     const dropLabel = document.querySelector('#drop-overlay .drop-label');
-    watchEffect(() => { dropLabel.textContent = i18n.t('drop.overlay'); });
-    createApp(App).mount('#app');
+    watchEffect(() => { dropLabel.textContent = i18n.global.t('drop.overlay'); });
+    createApp(App).use(i18n).mount('#app');
   </script>
 </body>
 

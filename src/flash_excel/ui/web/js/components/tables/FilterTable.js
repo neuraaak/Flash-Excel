@@ -13,10 +13,8 @@ export default {
   name: 'FilterTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
-  inject: ['i18n'],
   computed: {
-    t() { return this.i18n.t; },
-    ops() { return OPS_BASE.map(o => ({ value: o.value, label: o.labelKey ? this.t(o.labelKey) : o.label })); },
+    ops() { return OPS_BASE.map(o => ({ value: o.value, label: o.labelKey ? this.$t(o.labelKey) : o.label })); },
   },
   data() { return { combine: 'AND', conditions: [] }; },
   watch: {
@@ -45,15 +43,15 @@ export default {
   template: `
     <div>
       <div class="row-between" style="margin-bottom:14px;">
-        <span class="field-label">{{ t('table.filter_keep_matching') }}</span>
+        <span class="field-label">{{ $t('table.filter_keep_matching') }}</span>
         <span class="seg">
-          <button :class="{ active: combine === 'AND' }" @click="setCombine('AND')">{{ t('table.filter_all') }}</button>
-          <button :class="{ active: combine === 'OR' }"  @click="setCombine('OR')">{{ t('table.filter_any') }}</button>
+          <button :class="{ active: combine === 'AND' }" @click="setCombine('AND')">{{ $t('table.filter_all') }}</button>
+          <button :class="{ active: combine === 'OR' }"  @click="setCombine('OR')">{{ $t('table.filter_any') }}</button>
         </span>
       </div>
       <div v-if="!conditions.length" class="empty-state">
-        <span class="es-title">{{ t('table.filter_empty_title') }}</span>
-        <span class="es-sub">{{ t('table.filter_empty_sub') }}</span>
+        <span class="es-title">{{ $t('table.filter_empty_title') }}</span>
+        <span class="es-sub">{{ $t('table.filter_empty_sub') }}</span>
       </div>
       <div v-else class="rule-list">
         <div v-for="(c, i) in conditions" :key="i" class="rule-row" style="grid-template-columns:1.2fr 1.2fr 1fr var(--ctl-h);">
@@ -68,15 +66,15 @@ export default {
               <option v-for="op in ops" :key="op.value" :value="op.value">{{ op.label }}</option>
             </select>
           </span>
-          <input class="input" v-model="c.value" :placeholder="t('table.value')" @input="emit" />
-          <button class="rule-del" @click="removeRow(i)" title="Remove">
+          <input class="input" v-model="c.value" :placeholder="$t('table.value')" @input="emit" />
+          <button class="rule-del" @click="removeRow(i)" :title="$t('table.remove')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </div>
       <button class="add-rule" @click="addRow">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        {{ t('table.add_rule') }}
+        {{ $t('table.add_rule') }}
       </button>
     </div>
   `,

@@ -62,11 +62,17 @@ _LAST_SCREEN_MS = 4000
 _READ_APP = """
 const [root] = process.argv.slice(1);
 const load = (path) => import(new URL(path, root));
+const flatten = (messages, prefix = "") => Object.entries(messages).flatMap(
+  ([key, value]) => typeof value === "string"
+    ? [[prefix + key, value]] : flatten(value, `${prefix}${key}.`));
+const labels = async (locale) => Object.fromEntries(flatten(JSON.parse(
+  await require("node:fs/promises").readFile(
+    new URL(`i18n/locales/${locale}.json`, root), "utf8"))));
 Promise.all([
-  load("steps-registry.js"), load("locales/en.js"), load("locales/fr.js"),
+  load("steps-registry.js"), labels("en"), labels("fr"),
 ]).then(([steps, en, fr]) => process.stdout.write(JSON.stringify({
   actions: steps.STEP_ACTIONS,
-  labels: { en: en.default, fr: fr.default },
+  labels: { en, fr },
   steps: Object.fromEntries(steps.STEP_ACTIONS.map((action) =>
     [action, steps.stepLabel(action, (key) => key)])),
 })));

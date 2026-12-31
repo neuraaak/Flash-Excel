@@ -13,7 +13,6 @@ export default {
     runStatus: { type: Object, default: createRunStatus },
   },
   emits: ["navigate"],
-  inject: ["i18n"],
 
   data() {
     return {
@@ -70,17 +69,14 @@ export default {
 
   computed: {
     notice() { return updateNotice(this.update, this.release); },
-    t() {
-      return this.i18n.t;
-    },
     runStatusText() {
-      return runStatusLabel(this.runStatus, this.now, this.t);
+      return runStatusLabel(this.runStatus, this.now, this.$t);
     },
     // Docs of the running version, French under its /fr/. `latest` only
     // stands in until the backend has reported the version.
     docsUrl() {
       const base = `https://neuraaak.github.io/Flash-Excel/${this.version || "latest"}/`;
-      return this.i18n.locale.value === "fr" ? `${base}fr/` : base;
+      return this.$i18n.locale === "fr" ? `${base}fr/` : base;
     },
   },
 
@@ -144,31 +140,31 @@ export default {
         <nav class="sidebar" :class="{ expanded: sidebarExpanded }">
 
           <!-- Toggle -->
-          <button class="nav-btn nav-toggle" @click="toggleSidebar" :title="t('nav.toggle_menu')">
+          <button class="nav-btn nav-toggle" @click="toggleSidebar" :title="$t('nav.toggle_menu')">
             <span class="nav-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
                 <path d="M4 6h16M4 12h16M4 18h16"/>
               </svg>
             </span>
-            <span class="nav-label">{{ t('nav.menu') }}</span>
+            <span class="nav-label">{{ $t('nav.menu') }}</span>
           </button>
 
           <div class="nav-sep"></div>
 
           <!-- Processing -->
           <button class="nav-btn" :class="{ active: currentPage === 'processing' }"
-            :title="t('nav.processing')" @click="$emit('navigate', 'processing')">
+            :title="$t('nav.processing')" @click="$emit('navigate', 'processing')">
             <span class="nav-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M13 2L4.5 13H11l-1 9 8.5-11.5H12z"/>
               </svg>
             </span>
-            <span class="nav-label">{{ t('nav.processing') }}</span>
+            <span class="nav-label">{{ $t('nav.processing') }}</span>
           </button>
 
           <!-- Presets -->
           <button class="nav-btn" :class="{ active: currentPage === 'presets' }"
-            :title="t('nav.presets')" @click="$emit('navigate', 'presets')">
+            :title="$t('nav.presets')" @click="$emit('navigate', 'presets')">
             <span class="nav-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 7h6M5 12h10M5 17h6"/>
@@ -176,7 +172,7 @@ export default {
                 <circle cx="18" cy="17" r="2"/>
               </svg>
             </span>
-            <span class="nav-label">{{ t('nav.presets') }}</span>
+            <span class="nav-label">{{ $t('nav.presets') }}</span>
           </button>
 
           <div class="nav-spacer"></div>
@@ -184,11 +180,11 @@ export default {
 
           <!-- Settings -->
           <button class="nav-btn" :class="{ active: showSettings }"
-            :title="t('nav.settings')" @click="showSettings = true">
+            :title="$t('nav.settings')" @click="showSettings = true">
             <span class="nav-ico">
               <LucideIcon name="settings" :size="18" />
             </span>
-            <span class="nav-label">{{ t('nav.settings') }}</span>
+            <span class="nav-label">{{ $t('nav.settings') }}</span>
           </button>
 
         </nav>
@@ -201,15 +197,15 @@ export default {
       <!-- Footer -->
       <footer class="footer">
         <div class="footer-left">
-          <span>{{ t('footer.made_with') }} <span class="heart">&#10084;</span> {{ t('footer.by') }} Neuraaak</span>
+          <span>{{ $t('footer.made_with') }} <span class="heart">&#10084;</span> {{ $t('footer.by') }} Neuraaak</span>
           <span class="footer-dot">&#8226;</span>
-          <a class="footer-link" href="https://github.com/neuraaak/Flash-Excel" target="_blank" rel="noopener">{{ t('footer.repository') }}</a>
+          <a class="footer-link" href="https://github.com/neuraaak/Flash-Excel" target="_blank" rel="noopener">{{ $t('footer.repository') }}</a>
           <a v-if="notice?.installer" class="update-link" :href="notice.installer.url" target="_blank" rel="noopener"
-             :title="t('update.release_title')">
-            {{ t('update.release', { version: notice.installer.version }) }}
+             :title="$t('update.release_title')">
+            {{ $t('update.release', { version: notice.installer.version }) }}
           </a>
           <span class="footer-dot">&#8226;</span>
-          <a class="footer-link" :href="docsUrl" target="_blank" rel="noopener">{{ t('footer.documentation') }}</a>
+          <a class="footer-link" :href="docsUrl" target="_blank" rel="noopener">{{ $t('footer.documentation') }}</a>
         </div>
         <div class="footer-version">
           <span class="footer-status" :class="runStatus.state" role="status">
@@ -218,11 +214,11 @@ export default {
           </span>
           <span class="footer-dot">&#8226;</span>
           <a v-if="notice?.kind === 'apply'" class="update-link" href="#" @click.prevent="applyUpdate"
-             :title="t('update.to') + ' v' + notice.version">
-            {{ updating ? t('update.updating') : t('update.to') + ' v' + notice.version }}
+             :title="$t('update.to') + ' v' + notice.version">
+            {{ updating ? $t('update.updating') : $t('update.to') + ' v' + notice.version }}
           </a>
           <span v-else-if="notice" class="update-error" :title="notice.reason">
-            {{ t('update.' + notice.kind) }}
+            {{ $t('update.' + notice.kind) }}
           </span>
           <span>v{{ version || '—' }}</span>
         </div>

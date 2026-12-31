@@ -13,7 +13,6 @@ export default {
   name: 'ComputedTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
-  inject: ['i18n'],
 
   data() {
     return {
@@ -31,8 +30,7 @@ export default {
   },
 
   computed: {
-    t() { return this.i18n.t; },
-    locale() { return this.i18n.locale.value === 'fr' ? 'fr' : 'en'; },
+    locale() { return this.$i18n.locale === 'fr' ? 'fr' : 'en'; },
     exprPlaceholder() { return localizeFormula('MAJUSCULE(CONCATENER(prenom, " ", nom))', this.locale); },
     items() { return this.payload.items || []; },
     visibleFns() { return this.functions.filter(f => f.cat === this.fnCat); },
@@ -123,7 +121,7 @@ export default {
         <div v-for="(item, idx) in items" :key="idx" class="compute-card">
           <div class="cc-head">
             <span class="input" style="cursor:pointer;display:flex;align-items:center;" @click="openEdit(idx)">{{ item.target || '…' }}</span>
-            <button class="mini-btn" @click="openEdit(idx)" :title="t('computed.edit_title')">
+            <button class="mini-btn" @click="openEdit(idx)" :title="$t('computed.edit_title')">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             </button>
             <button class="mini-btn danger" @click="deleteItem(idx)">
@@ -137,7 +135,7 @@ export default {
       <!-- Add button -->
       <button class="add-rule" @click="openAdd">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        {{ t('computed.add') }}
+        {{ $t('computed.add') }}
       </button>
 
       <!-- Modal -->
@@ -151,7 +149,7 @@ export default {
             <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;max-height:90vh">
 
               <div class="modal-head">
-                <span class="modal-title">{{ editIndex !== null ? t('computed.edit_title') : t('computed.add_title') }}</span>
+                <span class="modal-title">{{ editIndex !== null ? $t('computed.edit_title') : $t('computed.add_title') }}</span>
                 <button class="mini-btn" @click="closeModal">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
@@ -160,12 +158,12 @@ export default {
               <div class="modal-body" style="gap:14px;overflow-y:auto;flex:1 1 auto">
 
                 <div class="field">
-                  <span class="field-label">{{ t('computed.col_name') }}</span>
-                  <input class="input" v-model="draft.target" :placeholder="t('table.target')" />
+                  <span class="field-label">{{ $t('computed.col_name') }}</span>
+                  <input class="input" v-model="draft.target" :placeholder="$t('table.target')" />
                 </div>
 
                 <div class="field">
-                  <span class="field-label">{{ t('table.expression') }}</span>
+                  <span class="field-label">{{ $t('table.expression') }}</span>
                   <textarea ref="exprInput" class="textarea" v-model="draft.expression"
                     :placeholder="exprPlaceholder"
                     style="font-family:var(--mono);font-size:12px;min-height:72px"></textarea>
@@ -173,14 +171,14 @@ export default {
                 </div>
 
                 <div class="field" style="gap:6px">
-                  <span class="field-label">{{ t('computed.columns') }}</span>
+                  <span class="field-label">{{ $t('computed.columns') }}</span>
                   <div class="chips">
                     <span v-for="col in columns" :key="col" class="chip" :title="col" @click="insertCol(col)">{{ col }}</span>
                   </div>
                 </div>
 
                 <div class="field" style="gap:6px">
-                  <span class="field-label">{{ t('computed.separators') }}</span>
+                  <span class="field-label">{{ $t('computed.separators') }}</span>
                   <div class="chips">
                     <span v-for="sep in separators" :key="sep" class="chip" style="font-family:var(--mono)" @click="insertSep(sep)">{{ sep === ' ' ? '⎵' : sep }}</span>
                   </div>
@@ -188,9 +186,9 @@ export default {
 
                 <div class="field" style="gap:6px">
                   <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px">
-                    <span class="field-label" style="margin:0">{{ t('computed.functions') }}</span>
+                    <span class="field-label" style="margin:0">{{ $t('computed.functions') }}</span>
                     <div class="seg" style="font-size:11px">
-                      <button v-for="cat in fnCats" :key="cat" :class="{ active: fnCat === cat }" @click="fnCat = cat">{{ t('computed.cat_' + cat) }}</button>
+                      <button v-for="cat in fnCats" :key="cat" :class="{ active: fnCat === cat }" @click="fnCat = cat">{{ $t('computed.cat_' + cat) }}</button>
                     </div>
                   </div>
                   <div class="chips">
@@ -201,8 +199,8 @@ export default {
               </div>
 
               <div class="modal-foot">
-                <button class="btn btn-ghost" @click="closeModal">{{ t('modal.cancel') }}</button>
-                <button class="btn btn-primary" @click="save" :disabled="!draft.target.trim() || !draft.expression.trim()">{{ t('modal.save') }}</button>
+                <button class="btn btn-ghost" @click="closeModal">{{ $t('modal.cancel') }}</button>
+                <button class="btn btn-primary" @click="save" :disabled="!draft.target.trim() || !draft.expression.trim()">{{ $t('modal.save') }}</button>
               </div>
 
             </div>
@@ -220,7 +218,7 @@ export default {
                   @click="fnCat = cat"
                   style="flex:1;padding:6px 0;font-size:10px;font-weight:600;border:none;background:none;cursor:pointer;transition:.12s;"
                   :style="fnCat === cat ? 'color:var(--accent_brand);border-bottom:2px solid var(--accent_brand);margin-bottom:-1px' : 'color:var(--text_secondary)'">
-                  {{ t('computed.cat_' + cat).charAt(0) }}
+                  {{ $t('computed.cat_' + cat).charAt(0) }}
                 </button>
               </div>
 
@@ -246,9 +244,9 @@ export default {
             <div v-if="hoveredFn" :style="popoverStyle"
               style="position:fixed;z-index:9999;width:240px;padding:12px 14px;background:var(--surface_floating);border:1px solid var(--border_subtle);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.35);pointer-events:none">
               <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent_brand);margin-bottom:6px">{{ hint(hoveredFn) }}</div>
-              <div style="font-size:12px;color:var(--text_primary);margin-bottom:8px;line-height:1.5">{{ t('fn.' + hoveredFn.name + '.desc') }}</div>
-              <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text_secondary);margin-bottom:4px">{{ t('computed.example') }}</div>
-              <div style="font-family:var(--mono);font-size:11px;color:var(--text_primary);background:var(--surface_sunken);padding:5px 8px;border-radius:4px">{{ shown(t('fn.' + hoveredFn.name + '.example')) }}</div>
+              <div style="font-size:12px;color:var(--text_primary);margin-bottom:8px;line-height:1.5">{{ $t('fn.' + hoveredFn.name + '.desc') }}</div>
+              <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text_secondary);margin-bottom:4px">{{ $t('computed.example') }}</div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text_primary);background:var(--surface_sunken);padding:5px 8px;border-radius:4px">{{ shown($t('fn.' + hoveredFn.name + '.example')) }}</div>
             </div>
           </teleport>
 

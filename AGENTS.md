@@ -18,7 +18,7 @@ file, selects or creates a preset, and executes a sequence of typed steps
 | Layer       | Technology                                          |
 | ----------- | --------------------------------------------------- |
 | UI shell    | pywebview (native window hosting a local web page)  |
-| Front-end   | Vue 3 (ESM browser build) + Tailwind, both vendored |
+| Front-end   | Vue 3 (ESM browser build), vue-i18n and Tailwind, all vendored |
 | Data engine | Polars + fastexcel (read) / xlsxwriter (write)      |
 | Validation  | Pydantic v2 (discriminated unions)                  |
 | Presets     | TOML (`tomllib` read / `tomli-w` write)             |
@@ -55,7 +55,7 @@ this project, whatever an older note or a stale cache may suggest.
 
 This is a public repository: **write all new content in English** — commit
 messages, docstrings, comments, documentation, and the source UI strings in
-`locales/en.js` (`locales/fr.js` holds the French translations).
+`i18n/locales/en.json` (`fr.json` beside it holds the French translations).
 
 English is the convention everywhere, with no exception left over: comments,
 docstrings, config comments, build scripts, CLI output and log messages.
@@ -65,7 +65,7 @@ Three things are deliberately **not** English and must stay as they are:
 - the computed-column function names (`CONCATENER`, `MAJUSCULE`, `SI`…), which
   are the preset expression DSL, modelled on French Excel. Renaming one would
   break every preset already written;
-- `locales/fr.js`, which is the French translation itself;
+- `i18n/locales/fr.json`, which is the French translation itself;
 - the `docs/**/*.fr.md` pages, which are the French translation of the
   user documentation.
 
@@ -102,12 +102,11 @@ src/flash_excel/
 │       ├── css/         # tokens.css (design tokens) + per-page sheets
 │       └── js/
 │           ├── api.js             # Thin wrapper over window.pywebview.api
-│           ├── i18n.js            # Reactive t() + setLocale()
+│           ├── i18n/              # vue-i18n instance, languages.js, locales/<code>.json
 │           ├── steps-registry.js  # Canonical step order + i18n keys
-│           ├── locales/           # en.js, fr.js (flat key → string maps)
 │           ├── components/        # AppShell, FileLoader, ActionSteps, tables/
 │           ├── pages/             # Processing.js, Presets.js
-│           └── vendor/            # vue.esm-browser.prod.js, tailwind.js, icons.js
+│           └── vendor/            # Vue, vue-i18n, tailwind.js, icons.js
 ├── assets/config/       # Packaged config templates (app + theme)
 ├── cli.py               # Headless runner: --preset/--input, no window (see below)
 ├── config.py            # Load/save user config, theme resolution, installer locale
@@ -268,17 +267,24 @@ A new color means a new token in both places, not a literal at the call site.
 
 ### Translation system
 
-All visible text goes through the i18n module — no literal strings in templates:
+All visible text goes through [vue-i18n](https://vue-i18n.intlify.dev) — no
+literal strings in templates. It installs `$t` on every component, with nothing
+to import or inject:
 
 ```js
-import { i18n } from '../i18n.js';
-// in a component: this.t = i18n.t
-// in a template:  {{ t('nav.processing') }}
+// in a template:  {{ $t('nav.processing') }}
+// in a method:    this.$t('proc.n_files', { count: files.length })
 ```
 
-Keys are flat strings (`'app.title'`, `'steps.rename'`) and must be added to
-**both** `web/js/locales/en.js` and `fr.js`. English is the source language;
-a missing key falls back to English, then to the key itself.
+- Messages are nested JSON, one file per language, named after its BCP 47 tag:
+  `web/js/i18n/locales/en.json` and `fr.json`. Add a key to **both**.
+- Use a plural (`"{count} file | {count} files"`) rather than `file(s)`: the
+  `count` or `n` parameter picks the form, by the rules of the language.
+- English is the source language; a missing key falls back to English, then to
+  the key itself. `tests/unit/ui/test_locales.py` checks that the files match
+  and that every key used by the code exists.
+- To add a language: its JSON file and one line in `i18n/languages.js`. The
+  installer's languages are mapped separately, in `config.py`.
 
 ---
 
@@ -335,7 +341,7 @@ and is deployed to GitHub Pages by `.github/workflows/04-docs.yml`, called from
 `02-tag-sync`. A behaviour change visible to users updates the matching page
 **in both languages**: each `x.md` (English, the source) has a French `x.fr.md`
 beside it, built under `/fr/` by `zensical-i18n`. The French pages quote
-the UI labels of `fr.js` exactly, and keep the English heading anchors
+the UI labels of `fr.json` exactly, and keep the English heading anchors
 (`{#anchor}`) so cross-page links resolve in both languages. A missing
 translation falls back to English silently, so the build does not catch a
 stale one.
@@ -394,7 +400,7 @@ permanently.
 - **Windows-only** target (registry lookups for Documents, `%APPDATA%` paths,
   Inno Setup per-user install).
 - **No hardcoded colors** anywhere — always `var(--token)` from `tokens.css`.
-- **No literal UI strings** — every visible string is an i18n key in `en.js` + `fr.js`.
+- **No literal UI strings** — every visible string is an i18n key in `en.json` + `fr.json`.
 - **Nothing written to the install folder** — use the `paths.py` constants.
 - **Bridge methods return `{ok, data|error}`** and never raise across the boundary.
 - **Schema-aware UI**: when building step editors, populate column dropdowns

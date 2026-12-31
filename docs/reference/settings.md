@@ -19,7 +19,7 @@ The palettes themselves are defined in `theme.config.yaml`, next to `app.config.
 
 | Setting (in the app) | Values                  | Default                          | `app.config.yaml` key | File values  |
 | :------------------- | :---------------------- | :------------------------------- | :-------------------- | :----------- |
-| **Language**         | **English**, **French** | The language chosen in the installer; English otherwise | `locale` | `en`, `fr` |
+| **Language**         | **English**, **Français** | The language chosen in the installer; English otherwise | `locale` | `en`, `fr` |
 
 The language applies to the whole interface. It also sets the true/false labels written in Excel output files: `True`/`False` in English, `VRAI`/`FAUX` in French.
 

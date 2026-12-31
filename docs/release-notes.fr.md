@@ -11,6 +11,7 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 ### Améliorations {#improved}
 
 - La fenêtre de mise à jour a une nouvelle présentation compacte, avec l'icône et les couleurs de Flash-Excel. Elle suit la langue et le thème clair ou sombre de Windows.
+- L'interface accorde les singuliers et les pluriels (`1 fichier`, `2 fichiers`), et les **Paramètres** affichent chaque langue sous son propre nom.
 
 ### Corrections {#fixed}
 

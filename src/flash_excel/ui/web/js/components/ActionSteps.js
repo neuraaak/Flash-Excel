@@ -131,15 +131,13 @@ export default {
     payloads: { type: Object, default: () => ({}) },
   },
   emits: ['update:payloads'],
-  inject: ['i18n'],
   data() { return { activeAction: null }; },
   computed: {
-    t() { return this.i18n.t; },
     steps() {
       return STEP_ACTIONS.map(action => ({
         action,
-        label: stepLabel(action, this.t),
-        desc: stepDesc(action, this.t),
+        label: stepLabel(action, this.$t),
+        desc: stepDesc(action, this.$t),
       }));
     },
 
@@ -221,7 +219,7 @@ export default {
       <!-- Right: config panel -->
       <div class="panel">
         <div v-if="!activeAction" class="panel-empty">
-          {{ t('steps.empty') }}
+          {{ $t('steps.empty') }}
         </div>
         <template v-else>
           <div class="panel-head">
@@ -229,7 +227,7 @@ export default {
               <h3>{{ activeStep.label }}</h3>
               <p>{{ activeStep.desc }}</p>
             </div>
-            <span class="ph-count">{{ activeAction === 'reorder_columns' ? t('steps.column_count', { n: activeColumnCount }) : activeCount + ' ' + t('steps.configured') }}</span>
+            <span class="ph-count">{{ activeAction === 'reorder_columns' ? $t('steps.column_count', { n: activeColumnCount }) : $t('steps.configured', { n: activeCount }) }}</span>
           </div>
           <div class="panel-body">
             <component :is="activeEditor"

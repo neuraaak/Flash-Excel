@@ -7,7 +7,6 @@ export default {
     templateFile: { type: String, default: '' },
   },
   emits: ['load', 'clear'],
-  inject: ['i18n'],
   data() {
     return { fileIconUrl: '' };
   },
@@ -19,9 +18,6 @@ export default {
         if (fileInfo) this.fileIconUrl = await api.getFileTypeIconUri(fileInfo.file_type);
       },
     },
-  },
-  computed: {
-    t() { return this.i18n.t; },
   },
   methods: {
     onClear(e) { e.stopPropagation(); this.$emit('clear'); },
@@ -40,7 +36,7 @@ export default {
         <div class="file-loaded__name">{{ fileInfo.file_name }}</div>
         <div class="file-loaded__size">{{ sizeLabel(fileInfo.size_bytes) }}</div>
       </div>
-      <button class="icon-btn" @click="onClear" :title="t('file.clear')">
+      <button class="icon-btn" @click="onClear" :title="$t('file.clear')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
@@ -56,10 +52,10 @@ export default {
       </div>
       <div class="file-template__meta">
         <div class="file-template__name">{{ templateFile }}</div>
-        <div class="file-template__hint">{{ t('file.template_hint') }}</div>
+        <div class="file-template__hint">{{ $t('file.template_hint') }}</div>
       </div>
       <button class="btn btn-ghost" style="flex:0 0 auto;font-size:var(--fs-sm);" @click="$emit('load')">
-        {{ t('file.load') }}
+        {{ $t('file.load') }}
       </button>
     </div>
 
@@ -70,7 +66,7 @@ export default {
           <path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.26A7 7 0 1 0 4 14.9"/>
         </svg>
       </span>
-      <span>{{ t('file.load') }}</span>
+      <span>{{ $t('file.load') }}</span>
     </div>
   `,
 };

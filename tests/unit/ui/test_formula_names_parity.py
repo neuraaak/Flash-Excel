@@ -10,8 +10,9 @@ import re
 from flash_excel.core.steps.computed import FUNCTION_NAMES
 from flash_excel.paths import PACKAGE_DIR
 
+from .locales import load_translations
+
 _FORMULA_JS = PACKAGE_DIR / "ui" / "web" / "js" / "formula-i18n.js"
-_LOCALES = PACKAGE_DIR / "ui" / "web" / "js" / "locales"
 
 
 def _ui_names() -> dict[str, str]:
@@ -25,7 +26,7 @@ def test_ui_and_engine_know_the_same_functions():
 
 def test_every_function_is_described_in_both_languages():
     for locale in ("en", "fr"):
-        source = (_LOCALES / f"{locale}.js").read_text(encoding="utf-8")
+        translated = load_translations(locale)
         for name in FUNCTION_NAMES:
-            assert f"'fn.{name}.desc'" in source, (locale, name)
-            assert f"'fn.{name}.example'" in source, (locale, name)
+            assert f"fn.{name}.desc" in translated, (locale, name)
+            assert f"fn.{name}.example" in translated, (locale, name)

@@ -4,9 +4,7 @@ export default {
   name: 'ReorderTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
-  inject: ['i18n'],
   computed: {
-    t() { return this.i18n.t; },
     order() {
       const saved = this.payload.columns || [];
       return this.columns.length ? completeColumnOrder(saved, this.columns) : [...saved];
@@ -43,7 +41,7 @@ export default {
   },
   template: `
     <div>
-      <div class="panel-sub">{{ t('table.col_order') }}</div>
+      <div class="panel-sub">{{ $t('table.col_order') }}</div>
       <div class="order-list">
         <div v-for="(col, i) in order" :key="col" class="order-row"
           :class="{ dragging: dragIndex === i, 'drag-over': dragOverIndex === i && dragIndex !== i }"
@@ -52,17 +50,17 @@ export default {
           @dragover.prevent="onDragOver(i)"
           @drop.prevent="onDrop(i)"
           @dragend="onDragEnd">
-          <span class="order-grip" title="Reorder" style="cursor:grab">
+          <span class="order-grip" :title="$t('table.reorder')" style="cursor:grab">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
           </span>
           <span class="order-idx">{{ i + 1 }}</span>
           <span class="order-dot"></span>
           <span class="order-name">{{ col }}</span>
           <span class="order-arrows">
-            <span class="arr" :class="{ disabled: i === 0 }" @click="move(i, -1)" title="Move up">
+            <span class="arr" :class="{ disabled: i === 0 }" @click="move(i, -1)" :title="$t('table.move_up')">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
             </span>
-            <span class="arr" :class="{ disabled: i === order.length - 1 }" @click="move(i, 1)" title="Move down">
+            <span class="arr" :class="{ disabled: i === order.length - 1 }" @click="move(i, 1)" :title="$t('table.move_down')">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </span>
           </span>

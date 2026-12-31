@@ -20,6 +20,8 @@ from flash_excel.core.models import RECOMMENDED_ACTION_ORDER, Step
 from flash_excel.core.registry import REGISTRY
 from flash_excel.paths import PACKAGE_DIR
 
+from .locales import load_translations
+
 _STEPS_REGISTRY_JS = PACKAGE_DIR / "ui" / "web" / "js" / "steps-registry.js"
 
 
@@ -60,13 +62,10 @@ def test_every_ui_action_has_an_i18n_key():
 
 @pytest.mark.parametrize("locale", ["en", "fr"])
 def test_step_labels_and_descriptions_are_translated(locale):
-    locale_file = PACKAGE_DIR / "ui" / "web" / "js" / "locales" / f"{locale}.js"
-    translated = set(
-        re.findall(r"^\s*'([^']+)':", locale_file.read_text(encoding="utf-8"), re.M)
-    )
+    translated = load_translations(locale)
     for key in _ui_i18n_keys().values():
-        assert key in translated, f"{key} missing from {locale}.js"
-        assert f"{key}.desc" in translated, f"{key}.desc missing from {locale}.js"
+        assert f"{key}.label" in translated, f"{key}.label missing from {locale}.json"
+        assert f"{key}.desc" in translated, f"{key}.desc missing from {locale}.json"
 
 
 def test_recommended_order_covers_every_modelled_action():
@@ -101,11 +100,8 @@ def test_every_function_offered_by_the_editor_exists_in_the_evaluator():
 
 @pytest.mark.parametrize("locale", ["en", "fr"])
 def test_every_offered_function_is_documented_in_both_locales(locale):
-    locale_file = PACKAGE_DIR / "ui" / "web" / "js" / "locales" / f"{locale}.js"
-    translated = set(
-        re.findall(r"^\s*'([^']+)':", locale_file.read_text(encoding="utf-8"), re.M)
-    )
+    translated = load_translations(locale)
     for name in _ui_functions():
         assert f"fn.{name}.desc" in translated, (
-            f"fn.{name}.desc missing from {locale}.js"
+            f"fn.{name}.desc missing from {locale}.json"
         )

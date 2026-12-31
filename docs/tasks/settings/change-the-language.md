@@ -9,7 +9,7 @@ Switch the Flash-Excel interface between English and French.
 ## 📝 Steps
 
 1. In the sidebar, select **Settings**.
-2. Under **Language**, select **English** or **French**.
+2. Under **Language**, select **English** or **Français**.
 3. Close the **Settings** window.
 
 ## ✅ Result

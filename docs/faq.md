@@ -74,7 +74,7 @@ The version number is shown in the bottom-right corner of the window, for exampl
 
 ## How do I switch the interface to French?
 
-Select **Settings** in the sidebar, then **French** under **Language**. See [Change the language](tasks/settings/change-the-language.md).
+Select **Settings** in the sidebar, then **Français** under **Language**. See [Change the language](tasks/settings/change-the-language.md).
 
 ## Is Flash-Excel free?
 
