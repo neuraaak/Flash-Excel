@@ -18,6 +18,7 @@ Prerequisites:
     - the existing TUF signing keys must be converted to .tufup/keys-v5
       (`ezcompiler tuf migrate-keys .tufup/keys .tufup/keys-v5`)
     - for a new update channel only, initialise keys with `ezcompiler tuf init`
+    - the Visual Studio C++ build tools, for Nuitka
     - Inno Setup (ISCC.exe) for the installer stage
 
 Usage:
@@ -25,8 +26,8 @@ Usage:
     uv run build.py --skip-build     # reuse dist/ as-is (installer iteration)
     uv run build.py --skip-release   # no TUF release (rebuild a version)
 
-    # Trial build with another compiler (the release uses PyInstaller)
-    uv run build.py --compiler Nuitka --skip-installer --skip-release
+    # Faster trial build with another compiler (the release uses Nuitka)
+    uv run build.py --compiler PyInstaller --skip-installer --skip-release
 """
 
 from __future__ import annotations

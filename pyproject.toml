@@ -282,11 +282,11 @@ debug = false
 
 [tool.ezcompiler.compilation]
 console = false
-compiler = "PyInstaller"
+compiler = "Nuitka"
 
-# PyInstaller-specific options (replacing the old [compiler_options]).
-# optimize/strip now live here; the other keys are passed through to the
-# PyInstaller adapter as-is.
+# PyInstaller-specific options, read only by `build.py --compiler PyInstaller`,
+# which compiled the releases up to 1.7.2 and is much faster to try a change.
+# The keys besides optimize/strip are passed to PyInstaller as-is.
 [tool.ezcompiler.pyinstaller]
 optimize = true
 strip = false
@@ -299,10 +299,9 @@ collect-all = [
 collect-data = "flash_excel" # Collects the package data (web/, assets...)
 exclude-module = "webview.platforms.android" # No Android module on Windows
 
-# Nuitka-specific options, read only by `build.py --compiler Nuitka`: the
-# shipped installer is still built with PyInstaller. Nuitka follows the imports
-# by itself; only what it cannot see is listed here. The keys are Nuitka
-# options without their leading dashes.
+# Nuitka-specific options, for the releases. Nuitka follows the imports by
+# itself; only what it cannot see is listed here. The keys are Nuitka options
+# without their leading dashes.
 [tool.ezcompiler.nuitka]
 standalone = true # Folder mode, like onefile = false above
 include-package-data = ["flash_excel"] # web/ and the config templates

@@ -91,8 +91,8 @@ def test_v5_generated_updater_exposes_the_bridge_api(
 @pytest.mark.parametrize(
     ("arguments", "compiler", "option"),
     [
-        ([], "PyInstaller", "collect-all"),
-        (["--compiler", "Nuitka"], "Nuitka", "include-package-data"),
+        ([], "Nuitka", "include-package-data"),
+        (["--compiler", "PyInstaller"], "PyInstaller", "collect-all"),
     ],
 )
 def test_compiler_choice_selects_its_own_options(

@@ -117,11 +117,12 @@ uv run build.py --skip-installer  # no Inno Setup stage
 uv run build.py --skip-build      # reuse dist/ as-is, to iterate on the installer
 ```
 
-Releases are compiled with PyInstaller. To try Nuitka instead (needs a C
-compiler, and much more time), without touching the installer or the updates:
+Releases are compiled with Nuitka, which needs the Visual Studio C++ build tools
+and can take more than half an hour. To try a change in a packaged app faster,
+use PyInstaller, without touching the installer or the updates:
 
 ```bash
-uv run build.py --compiler Nuitka --skip-installer --skip-release
+uv run build.py --compiler PyInstaller --skip-installer --skip-release
 ```
 
 Publishing is a separate, explicit step, run once the build has been checked.

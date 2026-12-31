@@ -24,7 +24,7 @@ file, selects or creates a preset, and executes a sequence of typed steps
 | Presets     | TOML (`tomllib` read / `tomli-w` write)             |
 | Config      | YAML (`app.config.yaml`, `theme.config.yaml`)       |
 | Logging     | ezplog                                              |
-| Build       | ezcompiler (PyInstaller + Inno Setup + tufup/TUF)   |
+| Build       | ezcompiler (Nuitka + Inno Setup + tufup/TUF)        |
 | Toolchain   | uv, ruff, ty (pyright), pytest, import-linter       |
 
 Python 3.14 · Windows-first · src layout (`src/flash_excel/`)
@@ -384,7 +384,7 @@ packaged app.
 Build and release are **maintainer-only and local, not CI**: `build.py` runs the
 whole build (version → compile → zip → installer → signed TUF release) and never
 publishes; publishing is a separate step (see CONTRIBUTING.md). Releases are
-compiled with PyInstaller; `build.py --compiler Nuitka` is a trial. Nuitka does
+compiled with Nuitka; `build.py --compiler PyInstaller` makes a faster trial. Nuitka does
 not set `sys.frozen`: use `paths.packaged_executable()` instead. The signing keys
 and upload credentials are deliberately **not** in the repository, so a fresh
 clone can build and test the app but cannot publish a release.
