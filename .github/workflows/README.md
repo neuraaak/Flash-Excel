@@ -5,7 +5,7 @@ order. The number sorts them in the file tree and documents the cascade.
 
 ```text
 00-install-deps  ← primes the uv cache (keyed on uv.lock)
-01-ci            ← quality + type-check + security in parallel → test
+01-ci            ← quality + type-check + security in parallel → test → CI result
                    (each job runs Python and JavaScript side by side)
 02-tag-sync      ← orchestrator: CI gate → tag_action (create|skip|preview)
                    └─→ 04-docs (via uses:)
@@ -31,8 +31,11 @@ tools at the same time, each with its own log:
 | Security scan          | Bandit, pip-audit   | ESLint security rules, pnpm audit  |
 | Tests (Ubuntu, Windows)| pytest              | `node --test`                      |
 
-The branch protection requires these job names, so a failure in either language
-blocks the merge. `.github/actions/setup` installs both toolchains.
+A failure in either language fails the job. `.github/actions/setup` installs both
+toolchains.
+
+**CI result** gathers the four jobs in one check. It is the only one the branch
+protection needs to require: it fails when a job fails, is cancelled or skipped.
 
 ## Tagging: `main` vs preview
 
