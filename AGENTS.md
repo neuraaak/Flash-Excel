@@ -190,7 +190,7 @@ deleted.
 
 ```text
 setup_logging(debug)       # ezplog → %LOCALAPPDATA%\flash-excel\logs\
-migrate_legacy_presets()   # One-shot move of pre-1.3.0 bin/ data
+migrate_legacy_presets()   # Moves what is left of the pre-1.3.0 bin/ presets
 consume_installer_locale() # Reads installer.ini once, then deletes the marker
 FlashExcelAPI()            # Stateful bridge instance, one per app lifetime
 webview.create_window(url=index.html.as_uri(), js_api=api, …)
@@ -355,13 +355,15 @@ on staged files and deliberately do not call the poe tasks, which run on the
 whole tree.
 
 A plain clone runs and tests fine. Only the auto-update path is inert: it is
-guarded by `sys.frozen`, because the tufup client module is generated at build
+guarded by `paths.packaged_executable()`, because the tufup client module is generated at build
 time and bundled, so `check_update` / `apply_update` are no-ops outside the
 packaged app.
 
 Build and release are **maintainer-only and local, not CI**: `build.py` runs the
 whole build (version → compile → zip → installer → signed TUF release) and never
-publishes; publishing is a separate step (see CONTRIBUTING.md). The signing keys
+publishes; publishing is a separate step (see CONTRIBUTING.md). Releases are
+compiled with PyInstaller; `build.py --compiler Nuitka` is a trial. Nuitka does
+not set `sys.frozen`: use `paths.packaged_executable()` instead. The signing keys
 and upload credentials are deliberately **not** in the repository, so a fresh
 clone can build and test the app but cannot publish a release.
 

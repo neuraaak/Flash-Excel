@@ -23,6 +23,10 @@ def updater(monkeypatch):
         UPDATER_GUI=True,
         GUI_THEME="system",
         GUI_ACCENT="#96CD32",
+        GUI_LANGUAGE="system",
+        GUI_LAYOUT="classic",
+        GUI_BUTTONS="rounded",
+        GUI_BACKGROUND="plain",
         VERSION="1.5.99",
         UPDATE_URL="https://updates.example.test/flash-excel",
         _make_client=Mock(return_value=client),
@@ -74,6 +78,10 @@ def test_update_shows_progress_and_hands_off_to_rust(updater, capsys):
     assert options["gui_fallback"] is False
     assert options["gui_theme"] == generated.GUI_THEME
     assert options["gui_accent"] == generated.GUI_ACCENT
+    assert options["gui_language"] == generated.GUI_LANGUAGE
+    assert options["gui_layout"] == generated.GUI_LAYOUT
+    assert options["gui_buttons"] == generated.GUI_BUTTONS
+    assert options["gui_background"] == generated.GUI_BACKGROUND
     assert options["restart_command"] == [sys.executable]
     assert options["skip_confirmation"] is True
 

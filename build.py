@@ -1,5 +1,5 @@
 # ///////////////////////////////////////////////////////////////
-# BUILD - Compile flash-excel via ezcompiler (>= 5.3.0)
+# BUILD - Compile flash-excel via ezcompiler (>= 5.5.0)
 # ///////////////////////////////////////////////////////////////
 
 r"""Build script for flash-excel.
@@ -24,6 +24,9 @@ Usage:
     uv run build.py                  # full pipeline
     uv run build.py --skip-build     # reuse dist/ as-is (installer iteration)
     uv run build.py --skip-release   # no TUF release (rebuild a version)
+
+    # Trial build with another compiler (the release uses PyInstaller)
+    uv run build.py --compiler Nuitka --skip-installer --skip-release
 """
 
 from __future__ import annotations
@@ -34,7 +37,7 @@ from __future__ import annotations
 # Standard library imports
 import sys
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 # Third-party imports
 import typer
@@ -90,6 +93,10 @@ def main(
             help="Reuse the existing build, skipping version generation and compilation."
         ),
     ] = False,
+    compiler: Annotated[
+        Literal["PyInstaller", "Nuitka"] | None,
+        typer.Option(help="Compiler to use instead of the configured one."),
+    ] = None,
 ) -> int:
     """Build flash-excel locally, without publishing."""
     _force_utf8_stdout()
@@ -99,6 +106,7 @@ def main(
     config = ConfigService.build_compiler_config(
         pyproject_path=PROJECT_ROOT / "pyproject.toml",
         search_dir=PROJECT_ROOT,
+        cli_overrides={"compilation": {"compiler": compiler}} if compiler else None,
     )
 
     # Generates the auto-update client files (settings.py/update.py/root.json)
@@ -108,10 +116,10 @@ def main(
     updater_files = UpdaterService.generate(config, PROJECT_ROOT)
     config.include_files["files"].extend(str(f) for f in updater_files)
 
-    compiler = EzCompiler(config)
+    ez = EzCompiler(config)
 
     # version -> compile -> zip -> installer -> signed TUF release
-    compiler.run_pipeline(
+    ez.run_pipeline(
         console=config.console,
         skip_installer=skip_installer,
         skip_release=skip_release,

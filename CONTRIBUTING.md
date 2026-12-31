@@ -111,6 +111,13 @@ uv run build.py --skip-installer  # no Inno Setup stage
 uv run build.py --skip-build      # reuse dist/ as-is, to iterate on the installer
 ```
 
+Releases are compiled with PyInstaller. To try Nuitka instead (needs a C
+compiler, and much more time), without touching the installer or the updates:
+
+```bash
+uv run build.py --compiler Nuitka --skip-installer --skip-release
+```
+
 Publishing is a separate, explicit step, run once the build has been checked.
 Two helpers wrap it, so the project root and the credentials in the gitignored
 `.env` do not have to be handled by hand — copy [example.env](example.env) to

@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from subprocess import list2cmdline
 
-from flash_excel.paths import DEFAULT_OUTPUT_DIR, PROJECT_ROOT
+from flash_excel.paths import DEFAULT_OUTPUT_DIR, PROJECT_ROOT, packaged_executable
 
 
 def build_schedule_command(
@@ -47,8 +47,9 @@ def build_schedule_command(
     folder = Path(output_config.get("folder") or DEFAULT_OUTPUT_DIR)
     if not folder.is_absolute():
         folder = DEFAULT_OUTPUT_DIR / folder
-    development = not getattr(sys, "frozen", False)
-    args = [sys.executable]
+    executable = packaged_executable()
+    development = executable is None
+    args = [str(executable or sys.executable)]
     if development:
         args.append(str(PROJECT_ROOT / "main.py"))
     args.extend(
@@ -90,7 +91,7 @@ def build_schedule_command(
     )
     return {
         "command": _escape_cmd(list2cmdline(task_args)),
-        "executable": sys.executable,
+        "executable": args[0],
         "development": development,
         "task_name": task_name,
         "task_path": task_path,

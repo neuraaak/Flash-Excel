@@ -36,7 +36,12 @@ from flash_excel.core.models import Preset, PresetMeta, Step
 from flash_excel.io.loader import detect_separator, read_schema
 from flash_excel.io.models import FileLoaderResult
 from flash_excel.logs import log
-from flash_excel.paths import BIN_DIR, DEFAULT_OUTPUT_DIR, PRESETS_DIR
+from flash_excel.paths import (
+    BIN_DIR,
+    DEFAULT_OUTPUT_DIR,
+    PRESETS_DIR,
+    packaged_executable,
+)
 from flash_excel.presets import delete_preset, list_presets, load_preset, save_preset
 from flash_excel.ui.release_check import check_latest_release
 
@@ -122,12 +127,12 @@ class FlashExcelAPI:
 
         Returns ``{"available": bool, "version": str | None, "error": str | None}``.
         Auto-update only works from the packaged app (the eztuf client files are
-        bundled at build time), so in dev (non-frozen) this always reports no
+        bundled at build time), so in dev (not packaged) this always reports no
         update. A failed check (offline, signature error, non-writable cache) is
         logged with a full traceback to the application log and surfaced via
         the ``error`` field, but never raises.
         """
-        if not getattr(sys, "frozen", False):
+        if packaged_executable() is None:
             return _ok({"available": False, "version": None, "error": None})
         try:
             import update  # ty: ignore[import-not-found]  # generated at build time, bundled at the archive root
@@ -170,7 +175,7 @@ class FlashExcelAPI:
         that ``SystemExit`` as the "installer launched" signal and force-quit
         with ``os._exit(0)`` to release the locks. Returns ``{"applied": bool}``.
         """
-        if not getattr(sys, "frozen", False):
+        if packaged_executable() is None:
             return _err("Auto-update is only available in the packaged application")
 
         def _force_quit() -> None:
