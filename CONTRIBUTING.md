@@ -29,7 +29,8 @@ Source code uses a `src/` layout (`src/flash_excel`). Every development command
 is a [Poe the Poet](https://poethepoet.natn.io/) task defined in
 `pyproject.toml`; `uv run poe` lists them all.
 
-The front-end linter and tests need Node and `pnpm install` once per clone:
+The front-end linter and tests need Node 26, pnpm 12.31 or later, and
+`pnpm install` once per clone:
 
 ```bash
 uv run poe lint-js       # ESLint on the web UI
