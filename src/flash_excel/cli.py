@@ -157,6 +157,8 @@ def update_command(
         typer.echo(f"Current version: {update.VERSION}")
         typer.echo(f"Checking update repository: {update.UPDATE_URL}")
         typer.echo(f"Native updater: {binary.name}")
+        # The build puts the icon next to the updater.
+        icon = binary.with_name(Path(update.GUI_ICON).name) if update.GUI_ICON else None
         # Reuse the generated client with refresh_required=True. The public
         # check_and_apply wrapper does not expose progress or disable fallback.
         client = update._make_client()
@@ -199,6 +201,7 @@ def update_command(
                 gui_layout=update.GUI_LAYOUT,
                 gui_buttons=update.GUI_BUTTONS,
                 gui_background=update.GUI_BACKGROUND,
+                gui_icon=icon,
                 gui_fallback=False,
                 restart_command=[str(executable)],
             )

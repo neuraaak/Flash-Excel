@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
+import eztuf
 import pytest
 from rich.text import Text
 from typer.testing import CliRunner
@@ -78,10 +79,10 @@ def test_v5_generated_updater_exposes_the_bridge_api(
         gui_theme=settings.GUI_THEME,
         gui_accent=settings.GUI_ACCENT,
         gui_language="system",
-        gui_layout="classic",
-        gui_buttons="rounded",
-        gui_background="plain",
-        gui_icon=None,
+        gui_layout="compact",
+        gui_buttons="square",
+        gui_background="orbits",
+        gui_icon=Path(eztuf.__file__).parents[1] / settings.GUI_ICON,
         restart_command=[str(executable), "--debug"],
     )
     assert (client_dir / "root.json").read_text(encoding="utf-8") == "{}"

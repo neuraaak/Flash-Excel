@@ -10,7 +10,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 
 ### Improved
 
-- The update window follows the language of Windows instead of always being in French.
+- The update window has a new compact design with the Flash-Excel icon and colours. It follows the language and the light or dark theme of Windows.
 
 ### Fixed
 

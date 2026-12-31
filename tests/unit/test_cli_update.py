@@ -24,9 +24,10 @@ def updater(monkeypatch):
         GUI_THEME="system",
         GUI_ACCENT="#96CD32",
         GUI_LANGUAGE="system",
-        GUI_LAYOUT="classic",
-        GUI_BUTTONS="rounded",
-        GUI_BACKGROUND="plain",
+        GUI_LAYOUT="compact",
+        GUI_BUTTONS="square",
+        GUI_BACKGROUND="orbits",
+        GUI_ICON="eztuf/bin/x86_64-pc-windows-msvc/icon.png",
         VERSION="1.5.99",
         UPDATE_URL="https://updates.example.test/flash-excel",
         _make_client=Mock(return_value=client),
@@ -36,7 +37,7 @@ def updater(monkeypatch):
     monkeypatch.setattr("flash_excel.cli._attach_console", lambda: None)
     monkeypatch.setattr("flash_excel.cli.setup_logging", lambda **_kwargs: None)
     monkeypatch.setattr(
-        "eztuf.get_updater_path", lambda **_kwargs: Path("eztuf-updater-gui.exe")
+        "eztuf.get_updater_path", lambda **_kwargs: Path("bundle/eztuf-updater-gui.exe")
     )
     return generated, client
 
@@ -82,6 +83,7 @@ def test_update_shows_progress_and_hands_off_to_rust(updater, capsys):
     assert options["gui_layout"] == generated.GUI_LAYOUT
     assert options["gui_buttons"] == generated.GUI_BUTTONS
     assert options["gui_background"] == generated.GUI_BACKGROUND
+    assert options["gui_icon"] == Path("bundle/icon.png")
     assert options["restart_command"] == [sys.executable]
     assert options["skip_confirmation"] is True
 
