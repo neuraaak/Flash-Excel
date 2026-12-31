@@ -38,7 +38,14 @@ function tomlValue(value) {
 }
 
 function splitList(text) {
-  return [...new Set(text.split(",").map((item) => item.trim()).filter(Boolean))];
+  return [
+    ...new Set(
+      text
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean),
+    ),
+  ];
 }
 
 function answerOf(field, answers) {
@@ -57,10 +64,11 @@ const isBlank = (cell) => cell.trim() === "";
 // file. Two of them write one step per rule, as the application saves them.
 const ROW_WRITERS = {
   table: (rows, { option }) => [{ [option]: new Map(rows) }],
-  tables: (rows, { option, columns }) => [{
-    [option]: rows.map((row) =>
-      new Map(row.map((cell, index) => [columns[index].option, cell]))),
-  }],
+  tables: (rows, { option, columns }) => [
+    {
+      [option]: rows.map((row) => new Map(row.map((cell, index) => [columns[index].option, cell]))),
+    },
+  ],
   steps: (rows, { columns }) =>
     rows.map((row) => Object.fromEntries(row.map((cell, i) => [columns[i].option, cell]))),
   grouped: (rows) => {
@@ -218,7 +226,10 @@ function createChoices({ name, label, value, choices }, type = "radio") {
     const text = createElement("span", {}, choice.label);
     if (choice.detail) text.append(createElement("small", {}, choice.detail));
     const input = createElement("input", {
-      type, name, value: choice.value, checked: [value].flat().includes(choice.value),
+      type,
+      name,
+      value: choice.value,
+      checked: [value].flat().includes(choice.value),
     });
     return createElement("label", {}, input, text);
   });
@@ -235,9 +246,7 @@ function createCell({ label, choices }, value) {
     ? createElement(
         "select",
         {},
-        ...choices.map((choice) =>
-          createElement("option", { value: choice.value }, choice.label),
-        ),
+        ...choices.map((choice) => createElement("option", { value: choice.value }, choice.label)),
       )
     : createElement("input", { type: "text", spellcheck: false, autocomplete: "off" });
   cell.placeholder = label;
@@ -367,7 +376,11 @@ function mountPresetBuilder(builder) {
     );
   }
   const nameField = {
-    kind: "text", name: "name", label: labels.name, value: "", hint: labels.presetName,
+    kind: "text",
+    name: "name",
+    label: labels.name,
+    value: "",
+    hint: labels.presetName,
   };
   const metaGroup = createGroup(labels.file, [nameField, ...model.meta], {});
   const stepGroups = new Map(
@@ -381,17 +394,14 @@ function mountPresetBuilder(builder) {
     {},
     useCases,
     chips,
-    createElement(
-      "div",
-      { className: "ez-generator__groups" },
-      ...stepGroups.values(),
-      metaGroup,
-    ),
+    createElement("div", { className: "ez-generator__groups" }, ...stepGroups.values(), metaGroup),
   );
   const notes = createElement("p", { className: "ez-generator__notes" });
   notes.setAttribute("role", "status");
   const download = createElement("button", {
-    type: "button", className: "md-button", textContent: labels.download,
+    type: "button",
+    className: "md-button",
+    textContent: labels.download,
   });
   result.append(notes, download);
 
