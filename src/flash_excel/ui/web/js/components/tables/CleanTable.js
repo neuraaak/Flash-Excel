@@ -49,7 +49,7 @@ export default defineComponent({
   methods: {
     _dbg(msg) {
       console.debug('[CleanTable]', msg);
-      if (globalThis.pywebview?.api?.debug_log) globalThis.pywebview.api.debug_log(msg);
+      if (globalThis.pywebview?.api?.debug_log) void globalThis.pywebview.api.debug_log(msg);
     },
 
     emit() {

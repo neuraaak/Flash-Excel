@@ -47,14 +47,15 @@ jobs:
         with:
           group: dev
           python-version: "3.14"
-      # pnpm directly, not the `poe *-js` tasks: they need no Python, and a bare
-      # `uv run` may build sdists (Sonar githubactions:S8541). The scripts in
-      # package.json stay the single definition, which poe also calls.
+      # `--no-sync --no-build`, here and below: the setup installed everything,
+      # so a check never installs nor builds a package (Sonar
+      # githubactions:S8541). pnpm directly, not the `poe *-js` tasks: they need
+      # no Python, and package.json stays the single definition.
       - parallel:
           - name: Python · lint (Ruff)
-            run: uv run --frozen poe lint
+            run: uv run --no-sync --no-build poe lint
           - name: Python · format (Ruff)
-            run: uv run --frozen poe format-check
+            run: uv run --no-sync --no-build poe format-check
           - name: JavaScript · lint (ESLint)
             run: pnpm run lint
           - name: JavaScript · format (Prettier)
@@ -75,9 +76,9 @@ jobs:
           python-version: "3.14"
       - parallel:
           - name: Python · types (ty)
-            run: uv run --frozen poe typecheck
+            run: uv run --no-sync --no-build poe typecheck
           - name: Python · layer contracts (import-linter)
-            run: uv run --frozen poe imports
+            run: uv run --no-sync --no-build poe imports
           - name: JavaScript · types (TypeScript)
             run: pnpm run typecheck
 
@@ -105,7 +106,7 @@ jobs:
       # ignored advisories are in pnpm-workspace.yaml.
       - parallel:
           - name: Python · code and dependencies (Bandit, pip-audit)
-            run: uv run --frozen poe security
+            run: uv run --no-sync --no-build poe security
           - name: JavaScript · code and dependencies (ESLint, pnpm audit)
             run: pnpm run security
 
@@ -135,7 +136,7 @@ jobs:
       # not in addopts: a partial local run must not exit with code 1.
       - parallel:
           - name: Python · tests (pytest)
-            run: uv run --frozen poe test-ci
+            run: uv run --no-sync --no-build poe test-ci
           - name: JavaScript · tests (node --test)
             run: pnpm run test
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

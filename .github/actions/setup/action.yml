@@ -27,7 +27,13 @@ runs:
       with:
         node-version-file: .nvmrc
         cache: pnpm
-    - run: uv sync --frozen --group "$GROUP"
+    # Wheels only, as building a source distribution runs its code. The three
+    # exceptions publish no wheel.
+    - run: >-
+        uv sync --frozen --group "$GROUP" --no-build
+        --no-binary-package mike
+        --no-binary-package nuitka
+        --no-binary-package proxy-tools
       shell: bash
       env:
         GROUP: ${{ inputs.group }}
