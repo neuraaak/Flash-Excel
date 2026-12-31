@@ -40,6 +40,21 @@ _TYPE_MAP: dict[str, type[pl.DataType]] = {
 # ///////////////////////////////////////////////////////////////
 
 
+def _cast_column(df: pl.DataFrame, column: str, type_name: str) -> pl.Expr:
+    """Build the expression that converts one column.
+
+    Polars does not cast text to dates. The form of the text is given rather
+    than guessed: a guess would swap days and months without a warning.
+    """
+    source = pl.col(column)
+    if df.schema.get(column) == pl.String:
+        if type_name == "date":
+            return source.str.to_date("%Y-%m-%d")
+        if type_name == "datetime":
+            return source.str.to_datetime("%Y-%m-%dT%H:%M:%S")
+    return source.cast(_TYPE_MAP[type_name])
+
+
 @action("cast_types")
 def cast_types(df: pl.DataFrame, casts: dict[str, str]) -> pl.DataFrame:
     """Cast one or more columns to specified types.
@@ -70,7 +85,7 @@ def cast_types(df: pl.DataFrame, casts: dict[str, str]) -> pl.DataFrame:
     if not casts:
         return df
 
-    exprs = [pl.col(col).cast(_TYPE_MAP[type_name]) for col, type_name in casts.items()]
+    exprs = [_cast_column(df, col, type_name) for col, type_name in casts.items()]
     return df.with_columns(exprs)
 
 

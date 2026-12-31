@@ -29,7 +29,8 @@ Source code uses a `src/` layout (`src/flash_excel`). Every development command
 is a [Poe the Poet](https://poethepoet.natn.io/) task defined in
 `pyproject.toml`; `uv run poe` lists them all.
 
-The front-end linter and tests need Node and `pnpm install` once per clone:
+The front-end linter and tests need Node 26, pnpm 12.31 or later, and
+`pnpm install` once per clone:
 
 ```bash
 uv run poe lint-js       # ESLint on the web UI
@@ -61,7 +62,12 @@ The user documentation is a Zensical site in `docs/`, configured by
 ```bash
 uv run poe docs         # serve the site locally with live reload (--lang fr for French)
 uv run poe docs-build   # strict build: any broken link or nav entry fails
+uv run poe docs-widgets # regenerate the interactive widgets (needs Node)
+uv run poe docs-demo    # record the app walkthrough again (needs Chromium)
 ```
+
+Run `docs-widgets` after changing a step, its options or its labels, and commit
+the files it writes in `includes/`: a test fails when they are out of date.
 
 A pull request that touches the docs runs `docs-build` in CI. The site itself
 is deployed by the `04-docs` workflow after a push to `main`; see
@@ -109,6 +115,14 @@ uv run build.py                   # version → compile → zip → installer �
 uv run build.py --skip-release    # rebuild an already published version
 uv run build.py --skip-installer  # no Inno Setup stage
 uv run build.py --skip-build      # reuse dist/ as-is, to iterate on the installer
+```
+
+Releases are compiled with Nuitka, which needs the Visual Studio C++ build tools
+and can take more than half an hour. To try a change in a packaged app faster,
+use PyInstaller, without touching the installer or the updates:
+
+```bash
+uv run build.py --compiler PyInstaller --skip-installer --skip-release
 ```
 
 Publishing is a separate, explicit step, run once the build has been checked.

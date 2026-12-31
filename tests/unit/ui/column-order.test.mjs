@@ -28,7 +28,7 @@ function mountState(t, component, props, event) {
       });
     },
   });
-  app.provide('i18n', { t: key => key });
+  app.config.globalProperties.$t = key => key;
   app.mount({});
   t.after(() => app.unmount());
   return { state, get instance() { return instance; } };

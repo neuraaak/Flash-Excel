@@ -2,6 +2,24 @@
 
 What changed for you in each version of Flash-Excel, newest first. Installers for every version are on the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases). To install the latest one, see [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
+## 1.8.0 — 2026-12-31
+
+### New
+
+- The documentation has an animated tour of the application, a [form that writes a preset file](reference/preset-file.md#build-a-preset-file) for you, and reference tables you can sort.
+
+### Improved
+
+- The update window has a new compact design with the Flash-Excel icon and colours. It follows the language and the light or dark theme of Windows.
+- The interface writes real singulars and plurals (`1 file`, `2 files`), and **Settings** shows each language in its own name.
+- Flash-Excel is now compiled to native code.
+
+### Fixed
+
+- Presets from versions before 1.3.0 are now moved out of the installation folder, so a preset you delete no longer comes back at the next start. See [Data locations](reference/data-locations.md#presets-from-versions-before-130).
+- **Type casting** converts text to **Date** and **Date & time** again.
+- When the update server cannot be reached, the footer always says so, within 20 seconds, and links to the new installer next to **Repository** when GitHub has a newer version. An update that fails is reported the same way. See [Automatic updates](concepts/automatic-updates.md).
+
 ## 1.7.0 — 2026-12-17
 
 ### New

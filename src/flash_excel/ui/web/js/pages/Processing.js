@@ -13,7 +13,6 @@ export default {
   components: { ExecutionModal },
   inject: {
     showToast: 'showToast',
-    i18n: 'i18n',
     // Shared with the footer, which shows the run state.
     runStatus: { default: null },
   },
@@ -55,7 +54,7 @@ export default {
 
   computed: {
     STATUS_LABEL() {
-      const t = this.i18n.t.bind(this.i18n);
+      const t = this.$t;
       return {
         pending: t('proc.status_pending'),
         running: t('proc.status_running'),
@@ -65,7 +64,7 @@ export default {
       };
     },
     ERROR_OPTS() {
-      const t = this.i18n.t.bind(this.i18n);
+      const t = this.$t;
       return [
         { value: 'skip', label: t('proc.err_skip'), short: t('proc.err_skip_short') },
         { value: 'stop', label: t('proc.err_stop'), short: t('proc.err_stop_short') },
@@ -74,7 +73,7 @@ export default {
     },
     filesDone() { return this.fileStates.filter(f => f.status === 'done').length; },
     errorHelp() {
-      return this.i18n.t('proc.err_help_' + (this.outputConfig.error_mode || 'skip'));
+      return this.$t('proc.err_help_' + (this.outputConfig.error_mode || 'skip'));
     },
     // The first output file's name, so the pattern can be checked before a run.
     namePreview() {
@@ -237,8 +236,8 @@ export default {
       this.files = files;
       this.resetRun();
       const parts = [];
-      if (added.length) parts.push(this.i18n.t('proc.files_added', { count: added.length }));
-      if (dupes) parts.push(this.i18n.t('proc.files_already_listed', { count: dupes }));
+      if (added.length) parts.push(this.$t('proc.files_added', { count: added.length }));
+      if (dupes) parts.push(this.$t('proc.files_already_listed', { count: dupes }));
       this.addNote = parts.join(' · ');
       clearTimeout(this.addNoteTimer);
       this.addNoteTimer = setTimeout(() => { this.addNote = ''; }, 2600);
@@ -260,7 +259,7 @@ export default {
         .join('\n');
       try {
         await navigator.clipboard.writeText(text);
-        this.showToast(this.i18n.t('proc.console_copied'));
+        this.showToast(this.$t('proc.console_copied'));
       } catch (e) {
         this.showToast(e.message, 'error');
       }
@@ -318,13 +317,13 @@ export default {
     handleStepEvent(data, file) {
       const idx = data.step_index + 1;
       if (file) file.progress = this.totalSteps > 0 ? Math.round(idx / this.totalSteps * 100) : 0;
-      this.pushLog('step', `${stepLabel(data.step_name, this.i18n.t)} ✓ (${data.rows_in} → ${data.rows_out} rows)`);
+      this.pushLog('step', this.$t('log.step', { step: stepLabel(data.step_name, this.$t), rows_in: data.rows_in, rows_out: data.rows_out }));
     },
 
     handleDoneEvent(data, file) {
       if (file) { file.status = 'done'; file.progress = 100; }
       this.stats.rows_out += data.rows_out;
-      this.pushLog('ok', this.i18n.t('log.done', { elapsed: data.elapsed_s, path: data.output_path }));
+      this.pushLog('ok', this.$t('log.done', { elapsed: data.elapsed_s, path: data.output_path }));
     },
 
     handleBatchDoneEvent(data) {
@@ -372,7 +371,7 @@ export default {
 
     handleLogEvent(data) {
       if (data.level === 'warn') this.stats.warnings++;
-      this.pushLog(data.level, data.key ? this.i18n.t(data.key, data.params) : data.message);
+      this.pushLog(data.level, data.key ? this.$t(data.key, data.params) : data.message);
     },
 
     pushLog(level, message) {
@@ -403,7 +402,7 @@ export default {
 
     fileExt(name) { return name?.split('.').pop().toLowerCase() ?? ''; },
 
-    stepDisplay(action) { return stepLabel(action, this.i18n.t); },
+    stepDisplay(action) { return stepLabel(action, this.$t); },
   },
 
   template: `
@@ -415,18 +414,18 @@ export default {
     <!-- Files area -->
     <div class="files-area">
       <div class="area-head">
-        <h2>{{ i18n.t('proc.input_file') }}</h2>
-        <span class="ah-meta">{{ files.length ? i18n.t('proc.n_files', { count: files.length }) : i18n.t('proc.no_files') }}</span>
+        <h2>{{ $t('proc.input_file') }}</h2>
+        <span class="ah-meta">{{ $t('proc.n_files', { count: files.length }) }}</span>
         <span v-if="addNote" class="add-note" role="status">{{ addNote }}</span>
         <span style="flex:1 1 auto"></span>
         <button v-if="files.length" class="link-btn" @click="openFile" :disabled="runState === 'running'">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          {{ i18n.t('proc.load_file') }}
+          {{ $t('proc.load_file') }}
         </button>
         <button v-if="files.length" class="link-btn danger"
           @click="clearFiles" :disabled="runState === 'running'">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-          {{ i18n.t('file.clear') }}
+          {{ $t('file.clear') }}
         </button>
       </div>
 
@@ -438,8 +437,8 @@ export default {
             <path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.26A7 7 0 1 0 4 14.9"/>
           </svg>
         </span>
-        <span>{{ i18n.t('proc.dropzone') }}
-          <span style="color:var(--text_secondary);font-weight:400">{{ i18n.t('proc.dropzone_or') }}</span>
+        <span>{{ $t('proc.dropzone') }}
+          <span style="color:var(--text_secondary);font-weight:400">{{ $t('proc.dropzone_or') }}</span>
         </span>
       </div>
 
@@ -453,7 +452,7 @@ export default {
               <span class="file-name">{{ file.file_name }}</span>
               <span class="file-size">{{ fileSizeLabel(file.size_bytes) }}</span>
             </div>
-            <div v-if="file.columns?.length || file.path === schemaPending" class="file-sub">{{ file.columns?.length ? file.columns.length + ' ' + i18n.t('proc.columns') : '…' }}</div>
+            <div v-if="file.columns?.length || file.path === schemaPending" class="file-sub">{{ file.columns?.length ? $t('proc.columns', { n: file.columns.length }) : '…' }}</div>
             <div class="file-prog"><i :style="{ width: (fileStates[i]?.progress ?? 0) + '%' }"></i></div>
           </div>
           <div class="file-right">
@@ -461,7 +460,7 @@ export default {
               <span class="dot"></span>{{ STATUS_LABEL[fileStates[i]?.status ?? 'pending'] }}
             </span>
             <button class="row-x" @click="removeFile(i)" :disabled="runState === 'running'"
-              :title="i18n.t('proc.remove_file')" :aria-label="i18n.t('proc.remove_file') + ': ' + file.file_name">
+              :title="$t('proc.remove_file')" :aria-label="$t('proc.remove_file') + ': ' + file.file_name">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </div>
@@ -470,8 +469,8 @@ export default {
 
       <!-- Empty state (shown below drop zone when no file) -->
       <div v-if="!files.length" class="empty-state" style="margin-top:14px">
-        <span class="es-title">{{ i18n.t('proc.no_file') }}</span>
-        <span class="es-sub">{{ i18n.t('proc.no_file_sub') }}</span>
+        <span class="es-title">{{ $t('proc.no_file') }}</span>
+        <span class="es-sub">{{ $t('proc.no_file_sub') }}</span>
       </div>
     </div>
 
@@ -483,7 +482,7 @@ export default {
         </span>
         <span class="con-title">
           <span class="con-live" :class="{ on: runState === 'running' }"></span>
-          {{ i18n.t('proc.console') }}
+          {{ $t('proc.console') }}
         </span>
         <div class="con-filters" @click.stop>
           <span v-for="f in ['all','info','step','warn','err']" :key="f"
@@ -495,11 +494,11 @@ export default {
           @click.stop="autoScroll = !autoScroll">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </span>
-        <span class="con-tool" :title="i18n.t('proc.console_copy')" @click.stop="copyLogs">
+        <span class="con-tool" :title="$t('proc.console_copy')" @click.stop="copyLogs">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </span>
         <span class="con-tool" title="Clear console"
-          @click.stop="logs = []; pushLog('info', i18n.t('log.console_cleared'))">
+          @click.stop="logs = []; pushLog('info', $t('log.console_cleared'))">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
         </span>
       </div>
@@ -527,15 +526,15 @@ export default {
       <section class="rp-card">
         <header class="rp-head">
           <span class="rp-num">1</span>
-          <span class="rp-title">{{ i18n.t('proc.preset') }}</span>
-          <span v-if="selectedPreset" class="rp-aside">{{ totalSteps }} {{ i18n.t('proc.actions') }}</span>
+          <span class="rp-title">{{ $t('proc.preset') }}</span>
+          <span v-if="selectedPreset" class="rp-aside">{{ $t('proc.actions', { n: totalSteps }) }}</span>
         </header>
         <div style="position:relative">
           <select style="appearance:none;-webkit-appearance:none;width:100%;height:34px;background:var(--surface_sunken);border:2px solid var(--border_subtle);border-radius:5px;color:var(--text_primary);font-family:inherit;font-size:13px;padding:0 30px 0 11px;cursor:pointer;outline:none;transition:border-color .12s"
-            v-model="selectedPresetPath" @change="onPresetChange" :aria-label="i18n.t('proc.preset')">
-            <option value="">{{ i18n.t('proc.preset_ph') }}</option>
+            v-model="selectedPresetPath" @change="onPresetChange" :aria-label="$t('proc.preset')">
+            <option value="">{{ $t('proc.preset_ph') }}</option>
             <option v-for="p in presets" :key="p.path" :value="p.path">
-              {{ p.name }} — {{ p.label }} — {{ p.step_count }} {{ i18n.t('proc.actions') }}
+              {{ p.name }} — {{ p.label }} — {{ $t('proc.actions', { n: p.step_count }) }}
             </option>
           </select>
           <span style="position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--text_secondary);border-bottom:2px solid var(--text_secondary);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
@@ -549,13 +548,13 @@ export default {
       <section class="rp-card">
         <header class="rp-head">
           <span class="rp-num">2</span>
-          <span class="rp-title">{{ i18n.t('proc.output') }}</span>
+          <span class="rp-title">{{ $t('proc.output') }}</span>
         </header>
         <label class="field">
-          <span class="field-label">{{ i18n.t('proc.format') }}</span>
+          <span class="field-label">{{ $t('proc.format') }}</span>
           <div style="position:relative">
             <select style="appearance:none;-webkit-appearance:none;width:100%;height:34px;background:var(--surface_sunken);border:2px solid var(--border_subtle);border-radius:5px;color:var(--text_primary);font-family:inherit;font-size:13px;padding:0 30px 0 11px;cursor:pointer;outline:none;transition:border-color .12s" v-model="outputConfig.format">
-              <option value="keep">{{ i18n.t('proc.fmt_keep') }}</option>
+              <option value="keep">{{ $t('proc.fmt_keep') }}</option>
               <option value="xlsx">.xlsx (Excel)</option>
               <option value="csv">.csv (UTF-8)</option>
               <option value="parquet">.parquet</option>
@@ -564,18 +563,18 @@ export default {
           </div>
         </label>
         <div class="field">
-          <span class="field-label">{{ i18n.t('proc.dest_folder') }}</span>
+          <span class="field-label">{{ $t('proc.dest_folder') }}</span>
           <div class="input-with-btn">
-            <input class="input" v-model="outputConfig.folder" :aria-label="i18n.t('proc.dest_folder')" />
-            <button class="icon-btn" :title="i18n.t('proc.browse_folder')" :aria-label="i18n.t('proc.browse_folder')" @click="browseFolder">
+            <input class="input" v-model="outputConfig.folder" :aria-label="$t('proc.dest_folder')" />
+            <button class="icon-btn" :title="$t('proc.browse_folder')" :aria-label="$t('proc.browse_folder')" @click="browseFolder">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
             </button>
           </div>
         </div>
         <label class="field">
-          <span class="field-label">{{ i18n.t('proc.naming_pattern') }}</span>
+          <span class="field-label">{{ $t('proc.naming_pattern') }}</span>
           <input class="input" v-model="outputConfig.pattern" />
-          <span v-if="namePreview" class="name-preview" :title="i18n.t('proc.name_preview')">→ {{ namePreview }}</span>
+          <span v-if="namePreview" class="name-preview" :title="$t('proc.name_preview')">→ {{ namePreview }}</span>
         </label>
       </section>
 
@@ -583,9 +582,9 @@ export default {
       <section class="rp-card">
         <header class="rp-head">
           <span class="rp-num">3</span>
-          <span class="rp-title">{{ i18n.t('proc.on_error') }}</span>
+          <span class="rp-title">{{ $t('proc.on_error') }}</span>
         </header>
-        <div class="seg seg-full" role="radiogroup" :aria-label="i18n.t('proc.on_error')">
+        <div class="seg seg-full" role="radiogroup" :aria-label="$t('proc.on_error')">
           <button v-for="opt in ERROR_OPTS" :key="opt.value" type="button" role="radio"
             :aria-checked="outputConfig.error_mode === opt.value"
             :class="{ active: outputConfig.error_mode === opt.value }"
@@ -594,9 +593,9 @@ export default {
         <p class="rp-help">{{ errorHelp }}</p>
       </section>
 
-      <button class="rp-link" @click="openExecutionSettings" :disabled="!canRun" :title="i18n.t('execution.intro')">
+      <button class="rp-link" @click="openExecutionSettings" :disabled="!canRun" :title="$t('execution.intro')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>{{ i18n.t('execution.open_link') }}</span>
+        <span>{{ $t('execution.open_link') }}</span>
         <svg class="rp-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
       </button>
 
@@ -605,39 +604,39 @@ export default {
     <!-- Footer: progress, stats, run buttons -->
     <div class="rp-foot">
       <div class="run-head">
-        <span>{{ i18n.t('proc.files_progress', { done: filesDone, total: files.length }) }}</span>
+        <span>{{ $t('proc.files_progress', { done: filesDone, total: files.length, count: files.length }) }}</span>
         <span class="run-pct">{{ overallProgress }}%</span>
       </div>
       <div class="ov-bar"><i :style="{ width: overallProgress + '%' }"></i></div>
       <div class="mini-stats">
         <div class="ms ok">
           <span class="ms-v">{{ stats.rows_out.toLocaleString('en-US') }}</span>
-          <span class="ms-l" :title="i18n.t('proc.stat_rows')">{{ i18n.t('proc.stat_rows_short') }}</span>
+          <span class="ms-l" :title="$t('proc.stat_rows')">{{ $t('proc.stat_rows_short') }}</span>
         </div>
         <div class="ms" :class="stats.errors > 0 ? 'err' : ''">
           <span class="ms-v">{{ stats.errors }}</span>
-          <span class="ms-l" :title="i18n.t('proc.stat_errors')">{{ i18n.t('proc.stat_errors_short') }}</span>
+          <span class="ms-l" :title="$t('proc.stat_errors')">{{ $t('proc.stat_errors_short') }}</span>
         </div>
         <div class="ms" :class="stats.warnings > 0 ? 'warn' : ''">
           <span class="ms-v">{{ stats.warnings }}</span>
-          <span class="ms-l" :title="i18n.t('proc.stat_warnings')">{{ i18n.t('proc.stat_warnings_short') }}</span>
+          <span class="ms-l" :title="$t('proc.stat_warnings')">{{ $t('proc.stat_warnings_short') }}</span>
         </div>
         <div class="ms">
           <span class="ms-v">{{ stats.elapsed_s != null ? stats.elapsed_s + 's' : '—' }}</span>
-          <span class="ms-l" :title="i18n.t('proc.stat_elapsed')">{{ i18n.t('proc.stat_elapsed_short') }}</span>
+          <span class="ms-l" :title="$t('proc.stat_elapsed')">{{ $t('proc.stat_elapsed_short') }}</span>
         </div>
       </div>
       <div class="run-actions">
         <button class="btn preview-button run-side" @click="previewPreset" :disabled="!canRun"
-          :title="i18n.t('proc.preview')" :aria-label="i18n.t('proc.preview')">
+          :title="$t('proc.preview')" :aria-label="$t('proc.preview')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
         <button class="btn primary run-go" @click="runPreset" :disabled="!canRun">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          {{ i18n.t('proc.run') }}
+          {{ $t('proc.run') }}
         </button>
         <button class="btn danger-hover run-stop" @click="stopRun" :disabled="runState !== 'running'"
-          :title="i18n.t('proc.stop')" :aria-label="i18n.t('proc.stop')">
+          :title="$t('proc.stop')" :aria-label="$t('proc.stop')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
         </button>
       </div>
@@ -650,24 +649,24 @@ export default {
   <div v-if="previewOpen" class="modal-overlay" @click.self="previewOpen = false" @keydown.esc.stop="previewOpen = false">
     <div class="modal preview-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title">
       <div class="modal-head">
-        <h3 id="preview-title">{{ i18n.t('proc.preview_title') }}</h3>
-        <button class="icon-btn" ref="previewClose" @click="previewOpen = false" :aria-label="i18n.t('proc.preview_close')">×</button>
+        <h3 id="preview-title">{{ $t('proc.preview_title') }}</h3>
+        <button class="icon-btn" ref="previewClose" @click="previewOpen = false" :aria-label="$t('proc.preview_close')">×</button>
       </div>
       <div class="preview-body" :aria-busy="previewLoading">
-        <p class="preview-hint">{{ i18n.t('proc.preview_hint', { file: previewFileName }) }}</p>
-        <p v-if="previewLoading" role="status">{{ i18n.t('proc.preview_loading') }}</p>
-        <p v-else-if="previewError" class="preview-error" role="alert">{{ i18n.t('proc.preview_error', { error: previewError }) }}</p>
+        <p class="preview-hint">{{ $t('proc.preview_hint', { file: previewFileName }) }}</p>
+        <p v-if="previewLoading" role="status">{{ $t('proc.preview_loading') }}</p>
+        <p v-else-if="previewError" class="preview-error" role="alert">{{ $t('proc.preview_error', { error: previewError }) }}</p>
         <template v-else-if="previewData">
-          <p v-if="!previewData.rows.length" class="preview-empty" role="status">{{ i18n.t('proc.preview_empty') }}</p>
+          <p v-if="!previewData.rows.length" class="preview-empty" role="status">{{ $t('proc.preview_empty') }}</p>
           <template v-else>
-            <p class="preview-hint">{{ i18n.t('proc.preview_count', { count: previewData.rows.length }) }}</p>
-            <div class="preview-table-scroll" tabindex="0" :aria-label="i18n.t('proc.preview_title')">
+            <p class="preview-hint">{{ $t('proc.preview_count', { count: previewData.rows.length }) }}</p>
+            <div class="preview-table-scroll" tabindex="0" :aria-label="$t('proc.preview_title')">
               <table class="preview-table">
                 <thead><tr><th v-for="column in previewData.columns" :key="column" scope="col">{{ column }}</th></tr></thead>
                 <tbody>
                   <tr v-for="(row, index) in previewData.rows" :key="index">
                     <td v-for="column in previewData.columns" :key="column" :class="{ 'preview-null': row[column] === null }">
-                      {{ row[column] === null ? i18n.t('proc.preview_null') : row[column] }}
+                      {{ row[column] === null ? $t('proc.preview_null') : row[column] }}
                     </td>
                   </tr>
                 </tbody>

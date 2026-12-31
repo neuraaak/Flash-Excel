@@ -14,7 +14,7 @@ function page() {
     autoScroll: false,
     runState: 'running',
     fileStates: [{ status: 'pending', progress: 0 }, { status: 'pending', progress: 0 }],
-    i18n: { t: (key, params) => `${key} ${JSON.stringify(params ?? {})}` },
+    $t: (key, params) => `${key} ${JSON.stringify(params ?? {})}`,
   };
   for (const [name, method] of Object.entries(Processing.methods)) instance[name] = method.bind(instance);
   return instance;

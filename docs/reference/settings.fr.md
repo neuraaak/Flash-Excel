@@ -19,7 +19,7 @@ Les palettes elles-mêmes sont définies dans `theme.config.yaml`, à côté de 
 
 | Paramètre (dans l'application) | Valeurs                   | Par défaut                                              | Clé `app.config.yaml` | Valeurs du fichier |
 | :----------------------------- | :------------------------ | :------------------------------------------------------ | :-------------------- | :----------------- |
-| **Langue**                     | **Anglais**, **Français** | La langue choisie dans l'installateur ; sinon l'anglais | `locale`              | `en`, `fr`         |
+| **Langue**                     | **English**, **Français** | La langue choisie dans l'installateur ; sinon l'anglais | `locale`              | `en`, `fr`         |
 
 La langue s'applique à toute l'interface. Elle détermine aussi les libellés vrai/faux écrits dans les fichiers Excel produits : `True`/`False` en anglais, `VRAI`/`FAUX` en français.
 

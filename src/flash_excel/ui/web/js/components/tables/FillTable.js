@@ -4,10 +4,8 @@ export default {
   name: 'FillTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
-  inject: ['i18n'],
   data() { return { strategies: STRATEGIES, draftValue: '' }; },
   computed: {
-    t() { return this.i18n.t; },
     effectiveColumns() {
       return this.columns.length ? this.columns : (this.payload.columns || []);
     },
@@ -25,7 +23,7 @@ export default {
   },
   methods: {
     isOn(col) { return this.selected.includes(col); },
-    strategyLabel(s) { return this.t('fill.strategy_' + s); },
+    strategyLabel(s) { return this.$t('fill.strategy_' + s); },
     // The model requires `value` when strategy is "value", and ignores it
     // otherwise: send null rather than an empty string for the other two.
     emit(columns, strategy, value) {
@@ -47,8 +45,8 @@ export default {
   template: `
     <div>
       <div class="row-between" style="margin-bottom:10px;">
-        <span class="panel-sub" style="margin:0;">{{ t('table.fill_cols') }}</span>
-        <span style="font-size:var(--fs-xs);color:var(--text_secondary);">{{ t('table.fill_selected', { n: selected.length, total: effectiveColumns.length }) }}</span>
+        <span class="panel-sub" style="margin:0;">{{ $t('table.fill_cols') }}</span>
+        <span style="font-size:var(--fs-xs);color:var(--text_secondary);">{{ $t('table.fill_selected', { n: selected.length, total: effectiveColumns.length }) }}</span>
       </div>
       <div class="toggle-list">
         <div v-for="col in effectiveColumns" :key="col" class="toggle-row" :class="{ on: isOn(col) }">
@@ -60,7 +58,7 @@ export default {
         </div>
       </div>
       <div class="field" style="margin-top:16px;">
-        <span class="field-label">{{ t('table.fill_strategy_label') }}</span>
+        <span class="field-label">{{ $t('table.fill_strategy_label') }}</span>
         <span class="seg">
           <button v-for="s in strategies" :key="s" :class="{ active: strategy === s }" @click="setStrategy(s)">
             {{ strategyLabel(s) }}
@@ -68,10 +66,10 @@ export default {
         </span>
       </div>
       <div v-if="strategy === 'value'" class="field">
-        <span class="field-label">{{ t('table.fill_value_label') }}</span>
-        <input class="input" v-model="draftValue" :placeholder="t('table.value')" @input="onValue" />
+        <span class="field-label">{{ $t('table.fill_value_label') }}</span>
+        <input class="input" v-model="draftValue" :placeholder="$t('table.value')" @input="onValue" />
       </div>
-      <div class="panel-hint">{{ t('table.fill_hint') }}</div>
+      <div class="panel-hint">{{ $t('table.fill_hint') }}</div>
     </div>
   `,
 };

@@ -1,4 +1,35 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="ez-hero" markdown>
+
+![](assets/logo.png){ .ez-hero__logo }
+
 # Flash-Excel
+
+Nettoyez et restructurez vos fichiers Excel et CSV. Décrivez la transformation une fois, appliquez-la à autant de fichiers que nécessaire.
+{ .ez-hero__tagline }
+
+[Prise en main](get-started.md){ .md-button .md-button--primary }
+[Composer un préréglage](reference/preset-file.md#build-a-preset-file){ .md-button }
+
+<div class="ez-hero__flow" markdown>
+
+1. [Charger des fichiers](tasks/files/load-source-files.md)
+2. [Créer un préréglage](tasks/presets/create-a-preset.md)
+3. [Le lancer](tasks/run/run-a-preset.md)
+4. [Le planifier](tasks/automate/schedule-a-preset.md)
+
+</div>
+
+</div>
+
+--8<-- "includes/app-demo.fr.md"
+
+**Flash-Excel** est une application de bureau Windows qui nettoie et restructure des fichiers Excel et CSV à l'aide de préréglages réutilisables : vous décrivez la transformation une fois, puis vous l'appliquez à autant de fichiers que nécessaire, à la main ou de façon planifiée.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/Flash-Excel/01-ci.yml?style=flat&label=ci&logo=githubactions&logoColor=white&cacheSeconds=900)](https://github.com/neuraaak/Flash-Excel/actions/workflows/01-ci.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue?style=flat&logo=materialformkdocs&logoColor=white&cacheSeconds=900)](https://neuraaak.github.io/Flash-Excel/)
@@ -7,10 +38,6 @@
 [![linter](https://img.shields.io/badge/linter-ruff-D7FF64?style=flat&logo=ruff&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ruff)
 [![type checker](https://img.shields.io/badge/type%20checker-ty-261230?style=flat&logo=astral&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ty)
 [![test runner](https://img.shields.io/badge/test%20runner-pytest-0A9EDC?style=flat&logo=pytest&logoColor=white&cacheSeconds=900)](https://pytest.org)
-
-![Logo Flash-Excel](assets/logo-min.png)
-
-**Flash-Excel** est une application de bureau Windows qui nettoie et restructure des fichiers Excel et CSV à l'aide de préréglages réutilisables : vous décrivez la transformation une fois, puis vous l'appliquez à autant de fichiers que nécessaire, à la main ou de façon planifiée.
 
 ## 🚀 Démarrage rapide
 

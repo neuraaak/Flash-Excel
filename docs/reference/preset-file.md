@@ -21,6 +21,14 @@ by = ["date"]
 
 Steps run in the order they appear in the file. A preset with no steps is valid: it copies the data unchanged into the output format.
 
+## Build a preset file
+
+Start from an example, choose the steps and answer their options. The column names are examples: replace them with the names in your own file.
+
+--8<-- "includes/preset-builder.md"
+
+Save the file with the name shown above it in `Documents\flash-excel\presets`, then restart Flash-Excel: the preset is in the list. The form keeps the steps in the order of the **Presets** page. To run them in another order, move the `[[steps]]` tables in the file.
+
 ## The `[meta]` table
 
 | Key                 | Type              | Required | Default        | Description                                                                                                                   |

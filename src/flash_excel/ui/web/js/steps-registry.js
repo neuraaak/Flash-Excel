@@ -30,7 +30,7 @@ const STEP_I18N_KEYS = {
 /** Translated name of a step (falls back to the technical action). */
 export function stepLabel(action, t) {
   const key = STEP_I18N_KEYS[action];
-  return key ? t(key) : action;
+  return key ? t(`${key}.label`) : action;
 }
 
 /** Translated description of a step. */

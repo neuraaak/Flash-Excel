@@ -2,9 +2,27 @@
 
 Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récente à la plus ancienne. Les installateurs de chaque version sont sur la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases). Pour installer la dernière, consultez [Mettre à jour Flash-Excel](tasks/update/update-flash-excel.md).
 
-## 1.7.0 — 2026-12-17 {#170-2026-12-17}
+## 1.8.0 — 2026-12-31 {#180-2026-12-31}
 
 ### Nouveautés {#new}
+
+- La documentation propose une visite animée de l'application, un [formulaire qui écrit un fichier de préréglage](reference/preset-file.md#build-a-preset-file) pour vous, et des tableaux de référence que vous pouvez trier.
+
+### Améliorations {#improved}
+
+- La fenêtre de mise à jour a une nouvelle présentation compacte, avec l'icône et les couleurs de Flash-Excel. Elle suit la langue et le thème clair ou sombre de Windows.
+- L'interface accorde les singuliers et les pluriels (`1 fichier`, `2 fichiers`), et les **Paramètres** affichent chaque langue sous son propre nom.
+- Flash-Excel est désormais compilé en code natif.
+
+### Corrections {#fixed}
+
+- Les préréglages des versions antérieures à 1.3.0 sont désormais déplacés hors du dossier d'installation : un préréglage supprimé ne revient plus au démarrage suivant. Voir [Emplacements des données](reference/data-locations.md#presets-from-versions-before-130).
+- **Conversion de types** convertit de nouveau le texte en **Date** et en **Date et heure**.
+- Quand le serveur de mise à jour est injoignable, le pied de page l'indique toujours, en 20 secondes au plus, et propose un lien vers le nouvel installateur à côté de **Dépôt** si GitHub a une version plus récente. Une mise à jour qui échoue est signalée de la même façon. Voir [Mises à jour automatiques](concepts/automatic-updates.md).
+
+## 1.7.0 — 2026-12-17 {#170-2026-12-17}
+
+### Nouveautés {#new_1}
 
 - Sur la page **Traitement**, chaque fichier de la liste a un bouton pour le retirer sans effacer les autres.
 - La **Console** colore les messages selon leur niveau, met en évidence les chemins de sortie et les noms, et propose un bouton **Copier le journal**.
@@ -16,19 +34,19 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 - Faire glisser des fichiers sur la fenêtre indique où les déposer, et la liste se remplit tout de suite.
 - Après l'installation d'une mise à jour, Flash-Excel redémarre tout seul après un compte à rebours de 3 secondes. Fermez la fenêtre de mise à jour pour ne pas redémarrer.
 
-### Corrections {#fixed}
+### Corrections {#fixed_1}
 
 - Faire glisser un fichier sur la fenêtre ne la fait plus saccader.
 - Un fichier déposé quand la page **Préréglages** est ouverte se charge aussi dans l'éditeur de préréglage ; seule la liste de **Traitement** le recevait.
 
 ## 1.6.1 — 2026-12-16 {#161-2026-12-16}
 
-### Nouveautés {#new_1}
+### Nouveautés {#new_2}
 
 - `Flash-Excel.exe update` vérifie les mises à jour manuellement, affiche la progression du téléchargement et ouvre l'installateur natif. Ajoutez `--debug` pour diagnostiquer les erreurs de réseau, de proxy ou de certificat dans la console.
 - Quand le serveur de mise à jour est injoignable, le pied de page l'indique au lieu de ne rien afficher. Survolez le message pour voir l'erreur.
 
-### Corrections {#fixed_1}
+### Corrections {#fixed_2}
 
 - **Réordonner les colonnes** synchronise désormais sa liste et son compteur avec les colonnes disponibles après les actions précédentes. Les nouvelles colonnes apparaissent à la fin, tandis que l'ordre choisi pour les autres est conservé.
 - Les préréglages dont l'ordre des colonnes est partiel affichent la liste complète à l'ouverture et la conservent au prochain clic sur **Enregistrer**.

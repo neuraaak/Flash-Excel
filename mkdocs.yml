@@ -23,6 +23,7 @@ validation:
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   palette:
     - scheme: default
@@ -38,6 +39,10 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
   features:
+    - announce.dismiss
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
@@ -45,11 +50,14 @@ theme:
     - navigation.top
     - navigation.footer
     - navigation.indexes
+    - navigation.tracking
     - search.suggest
     - search.highlight
     - search.share
     - content.code.copy
+    - content.code.select
     - content.code.annotate
+    - content.footnote.tooltips
     - content.tabs.link
     - content.tooltips
     - toc.follow
@@ -216,6 +224,12 @@ markdown_extensions:
       repo_url_shorthand: true
       user: neuraaak
       repo: Flash-Excel
+  # Hovering an internal link shows the section it points to.
+  - zensical.extensions.preview:
+      targets:
+        include:
+          - "*.md"
+          - "**/*.md"
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.smartsymbols
@@ -244,8 +258,19 @@ extra:
       link: https://github.com/neuraaak/Flash-Excel
       name: GitHub Repository
 
+# ez-base.css, tablesort.js and vendor/ are the same files as in the other ez*
+# documentation sites: change them in all of them.
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/ez-base.css
+  - stylesheets/theme.css
+
+# Everything is served by the site itself, nothing by a CDN.
+extra_javascript:
+  - javascripts/vendor/tablesort.min.js
+  - javascripts/vendor/tablesort.number.min.js
+  - javascripts/tablesort.js
+  - javascripts/app-demo.js
+  - javascripts/preset-builder.js
 
 copyright: >
   Copyright &copy; 2026 Neuraaak -

@@ -18,13 +18,13 @@ file, selects or creates a preset, and executes a sequence of typed steps
 | Layer       | Technology                                          |
 | ----------- | --------------------------------------------------- |
 | UI shell    | pywebview (native window hosting a local web page)  |
-| Front-end   | Vue 3 (ESM browser build) + Tailwind, both vendored |
+| Front-end   | Vue 3 (ESM browser build), vue-i18n and Tailwind, all vendored |
 | Data engine | Polars + fastexcel (read) / xlsxwriter (write)      |
 | Validation  | Pydantic v2 (discriminated unions)                  |
 | Presets     | TOML (`tomllib` read / `tomli-w` write)             |
 | Config      | YAML (`app.config.yaml`, `theme.config.yaml`)       |
 | Logging     | ezplog                                              |
-| Build       | ezcompiler (PyInstaller + Inno Setup + tufup/TUF)   |
+| Build       | ezcompiler (Nuitka + Inno Setup + tufup/TUF)        |
 | Toolchain   | uv, ruff, ty (pyright), pytest, import-linter       |
 
 Python 3.14 · Windows-first · src layout (`src/flash_excel/`)
@@ -55,7 +55,7 @@ this project, whatever an older note or a stale cache may suggest.
 
 This is a public repository: **write all new content in English** — commit
 messages, docstrings, comments, documentation, and the source UI strings in
-`locales/en.js` (`locales/fr.js` holds the French translations).
+`i18n/locales/en.json` (`fr.json` beside it holds the French translations).
 
 English is the convention everywhere, with no exception left over: comments,
 docstrings, config comments, build scripts, CLI output and log messages.
@@ -65,7 +65,7 @@ Three things are deliberately **not** English and must stay as they are:
 - the computed-column function names (`CONCATENER`, `MAJUSCULE`, `SI`…), which
   are the preset expression DSL, modelled on French Excel. Renaming one would
   break every preset already written;
-- `locales/fr.js`, which is the French translation itself;
+- `i18n/locales/fr.json`, which is the French translation itself;
 - the `docs/**/*.fr.md` pages, which are the French translation of the
   user documentation.
 
@@ -102,12 +102,11 @@ src/flash_excel/
 │       ├── css/         # tokens.css (design tokens) + per-page sheets
 │       └── js/
 │           ├── api.js             # Thin wrapper over window.pywebview.api
-│           ├── i18n.js            # Reactive t() + setLocale()
+│           ├── i18n/              # vue-i18n instance, languages.js, locales/<code>.json
 │           ├── steps-registry.js  # Canonical step order + i18n keys
-│           ├── locales/           # en.js, fr.js (flat key → string maps)
 │           ├── components/        # AppShell, FileLoader, ActionSteps, tables/
 │           ├── pages/             # Processing.js, Presets.js
-│           └── vendor/            # vue.esm-browser.prod.js, tailwind.js, icons.js
+│           └── vendor/            # Vue, vue-i18n, tailwind.js, icons.js
 ├── assets/config/       # Packaged config templates (app + theme)
 ├── cli.py               # Headless runner: --preset/--input, no window (see below)
 ├── config.py            # Load/save user config, theme resolution, installer locale
@@ -190,7 +189,7 @@ deleted.
 
 ```text
 setup_logging(debug)       # ezplog → %LOCALAPPDATA%\flash-excel\logs\
-migrate_legacy_presets()   # One-shot move of pre-1.3.0 bin/ data
+migrate_legacy_presets()   # Moves what is left of the pre-1.3.0 bin/ presets
 consume_installer_locale() # Reads installer.ini once, then deletes the marker
 FlashExcelAPI()            # Stateful bridge instance, one per app lifetime
 webview.create_window(url=index.html.as_uri(), js_api=api, …)
@@ -268,17 +267,24 @@ A new color means a new token in both places, not a literal at the call site.
 
 ### Translation system
 
-All visible text goes through the i18n module — no literal strings in templates:
+All visible text goes through [vue-i18n](https://vue-i18n.intlify.dev) — no
+literal strings in templates. It installs `$t` on every component, with nothing
+to import or inject:
 
 ```js
-import { i18n } from '../i18n.js';
-// in a component: this.t = i18n.t
-// in a template:  {{ t('nav.processing') }}
+// in a template:  {{ $t('nav.processing') }}
+// in a method:    this.$t('proc.n_files', { count: files.length })
 ```
 
-Keys are flat strings (`'app.title'`, `'steps.rename'`) and must be added to
-**both** `web/js/locales/en.js` and `fr.js`. English is the source language;
-a missing key falls back to English, then to the key itself.
+- Messages are nested JSON, one file per language, named after its BCP 47 tag:
+  `web/js/i18n/locales/en.json` and `fr.json`. Add a key to **both**.
+- Use a plural (`"{count} file | {count} files"`) rather than `file(s)`: the
+  `count` or `n` parameter picks the form, by the rules of the language.
+- English is the source language; a missing key falls back to English, then to
+  the key itself. `tests/unit/ui/test_locales.py` checks that the files match
+  and that every key used by the code exists.
+- To add a language: its JSON file and one line in `i18n/languages.js`. The
+  installer's languages are mapped separately, in `config.py`.
 
 ---
 
@@ -325,6 +331,8 @@ uv run poe lint-js         # ESLint on the web UI JS (lint-js-fix to auto-fix)
 uv run poe test-js         # Node tests of the web UI JS (tests/**/*.test.mjs)
 uv run poe docs            # Serve the user docs locally (Zensical; --lang fr for French)
 uv run poe docs-build      # Strict docs build — what the 04-docs workflow runs on PRs
+uv run poe docs-widgets    # Regenerate the interactive docs widgets (needs Node)
+uv run poe docs-demo       # Record the docs walkthrough again (needs Chromium)
 ```
 
 The user documentation lives in `docs/` (Zensical, configured by
@@ -333,10 +341,24 @@ and is deployed to GitHub Pages by `.github/workflows/04-docs.yml`, called from
 `02-tag-sync`. A behaviour change visible to users updates the matching page
 **in both languages**: each `x.md` (English, the source) has a French `x.fr.md`
 beside it, built under `/fr/` by `zensical-i18n`. The French pages quote
-the UI labels of `fr.js` exactly, and keep the English heading anchors
+the UI labels of `fr.json` exactly, and keep the English heading anchors
 (`{#anchor}`) so cross-page links resolve in both languages. A missing
 translation falls back to English silently, so the build does not catch a
 stale one.
+
+Two pages carry an interactive widget, each complete without JavaScript:
+
+- the walkthrough (home page, Get started) replays the screens `docs-demo`
+  records from the real UI;
+- the preset builder (Preset file reference) is generated by `docs-widgets`
+  from the Pydantic step models and the UI's locale files.
+
+`docs-widgets` writes the fragments in `includes/`, which are committed: run it
+after changing a step model, a step label or the recording.
+`tests/unit/test_docs_widgets.py` fails when they are stale.
+`docs/stylesheets/ez-base.css`, `docs/javascripts/tablesort.js` and
+`docs/javascripts/vendor/` are shared as is by the ez* documentation sites; what
+belongs to Flash-Excel is in `theme.css`.
 
 Front-end linting and tests need `pnpm install` once per clone (ESLint only — no
 formatter, so nothing rewrites the hand-aligned source). `poe test-js` runs the
@@ -355,13 +377,15 @@ on staged files and deliberately do not call the poe tasks, which run on the
 whole tree.
 
 A plain clone runs and tests fine. Only the auto-update path is inert: it is
-guarded by `sys.frozen`, because the tufup client module is generated at build
+guarded by `paths.packaged_executable()`, because the tufup client module is generated at build
 time and bundled, so `check_update` / `apply_update` are no-ops outside the
 packaged app.
 
 Build and release are **maintainer-only and local, not CI**: `build.py` runs the
 whole build (version → compile → zip → installer → signed TUF release) and never
-publishes; publishing is a separate step (see CONTRIBUTING.md). The signing keys
+publishes; publishing is a separate step (see CONTRIBUTING.md). Releases are
+compiled with Nuitka; `build.py --compiler PyInstaller` makes a faster trial. Nuitka does
+not set `sys.frozen`: use `paths.packaged_executable()` instead. The signing keys
 and upload credentials are deliberately **not** in the repository, so a fresh
 clone can build and test the app but cannot publish a release.
 
@@ -376,7 +400,7 @@ permanently.
 - **Windows-only** target (registry lookups for Documents, `%APPDATA%` paths,
   Inno Setup per-user install).
 - **No hardcoded colors** anywhere — always `var(--token)` from `tokens.css`.
-- **No literal UI strings** — every visible string is an i18n key in `en.js` + `fr.js`.
+- **No literal UI strings** — every visible string is an i18n key in `en.json` + `fr.json`.
 - **Nothing written to the install folder** — use the `paths.py` constants.
 - **Bridge methods return `{ok, data|error}`** and never raise across the boundary.
 - **Schema-aware UI**: when building step editors, populate column dropdowns

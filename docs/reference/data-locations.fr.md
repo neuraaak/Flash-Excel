@@ -65,4 +65,4 @@ Une réinstallation ultérieure retrouve vos préréglages et vos paramètres. P
 
 ## Préréglages des versions antérieures à 1.3.0 {#presets-from-versions-before-130}
 
-Les versions antérieures à 1.3.0 stockaient les préréglages dans le dossier d'installation. À son premier démarrage, une version plus récente copie tout préréglage encore présent à cet endroit vers `Documents\flash-excel\presets`, sans écraser un préréglage de même nom. Les paramètres de ces versions ne sont pas repris.
+Les versions antérieures à 1.3.0 stockaient les préréglages dans le dossier d'installation. À son premier démarrage, une version plus récente déplace tout préréglage encore présent à cet endroit vers `Documents\flash-excel\presets`. Quand un préréglage de même nom s'y trouve déjà, il n'est jamais écrasé : un ancien fichier identique est supprimé, et un fichier différent reste à sa place, avec un avertissement dans les journaux. Les paramètres de ces versions ne sont pas repris.

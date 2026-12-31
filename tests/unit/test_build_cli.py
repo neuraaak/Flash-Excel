@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
+import eztuf
 import pytest
 from rich.text import Text
 from typer.testing import CliRunner
@@ -65,7 +66,10 @@ def test_v5_generated_updater_exposes_the_bridge_api(
         "_refresh_and_check",
         lambda *_args: SimpleNamespace(version="9.9.9"),
     )
-    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    # Installed application: the restart replays the arguments of this launch.
+    executable = tmp_path / "Flash-Excel.exe"
+    monkeypatch.setitem(check_and_apply.__globals__, "EXECUTABLE", executable)
+    monkeypatch.setattr(sys, "argv", [str(executable), "--debug"])
     with pytest.raises(SystemExit):
         check_and_apply(skip_confirmation=True)
     client.download_and_apply_update.assert_called_once_with(
@@ -74,9 +78,36 @@ def test_v5_generated_updater_exposes_the_bridge_api(
         gui=True,
         gui_theme=settings.GUI_THEME,
         gui_accent=settings.GUI_ACCENT,
-        restart_command=None,
+        gui_language="system",
+        gui_layout="compact",
+        gui_buttons="square",
+        gui_background="orbits",
+        gui_icon=Path(eztuf.__file__).parents[1] / settings.GUI_ICON,
+        restart_command=[str(executable), "--debug"],
     )
     assert (client_dir / "root.json").read_text(encoding="utf-8") == "{}"
+
+
+@pytest.mark.parametrize(
+    ("arguments", "compiler", "option"),
+    [
+        ([], "Nuitka", "include-package-data"),
+        (["--compiler", "PyInstaller"], "PyInstaller", "collect-all"),
+    ],
+)
+def test_compiler_choice_selects_its_own_options(
+    arguments, compiler, option, monkeypatch
+):
+    ez_compiler = Mock()
+    monkeypatch.setattr(build, "_force_utf8_stdout", lambda: None)
+    monkeypatch.setattr(build, "Ezpl", Mock())
+    monkeypatch.setattr(build, "EzCompiler", ez_compiler)
+    monkeypatch.setattr(build.UpdaterService, "generate", lambda *_args: [])
+    result = CliRunner().invoke(build.app, arguments)
+    assert result.exit_code == 0, result.output
+    config = ez_compiler.call_args.args[0]
+    assert config.compiler == compiler
+    assert option in config.compiler_options
 
 
 @pytest.mark.parametrize("flag", ["-h", "--help"])

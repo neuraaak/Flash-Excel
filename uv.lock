@@ -578,7 +578,7 @@ wheels = [
 
 [[package]]
 name = "ezcompiler"
-version = "5.3.0"
+version = "5.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ezplog" },
@@ -590,14 +590,17 @@ dependencies = [
     { name = "tomli-w" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e0/b6/caad207a4cd83a632ad1d386471c5a040e4d19625a2a3e6181d17afa7f15/ezcompiler-5.3.0.tar.gz", hash = "sha256:ede77f31fd2c96f904f8646da9670e7d035d4f96044c07e908a7c476bc1fafde", size = 316663, upload-time = "2026-12-19T22:38:13.16Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c7/fc/fa97bf7906ffd30151998fc6a035dfc2ab49b25a69dae3d9d882df40944a/ezcompiler-5.5.0.tar.gz", hash = "sha256:f00943c90e3d8665b76dd38c94311ba635457444957a86e54af6d9e694ce085b", size = 352214, upload-time = "2026-12-31T00:42:04.109Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/aa/5b/6cd99c9ad0384d3cc126656b9eeda69d22e9330d034999aebf17493777ba/ezcompiler-5.3.0-py3-none-any.whl", hash = "sha256:8503fcce7af28ee6ea2e43972b215df9fa79752c7903b56b6e634988757555d0", size = 212996, upload-time = "2026-12-19T22:38:11.75Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/c9/ff2851381ff6e5feabe5516dac73de07328eb198c7aba363dd4b82fa9c22/ezcompiler-5.5.0-py3-none-any.whl", hash = "sha256:41ce11ee9e5d550a11f099afa62d1233d65ed7b1e509cae5838d1a7fad87e054", size = 229265, upload-time = "2026-12-31T00:42:02.763Z" },
 ]
 
 [package.optional-dependencies]
 eztuf = [
     { name = "eztuf" },
+]
+nuitka = [
+    { name = "nuitka" },
 ]
 pyinstaller = [
     { name = "pyinstaller" },
@@ -622,7 +625,7 @@ wheels = [
 
 [[package]]
 name = "eztuf"
-version = "1.0.0"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bsdiff4" },
@@ -631,9 +634,9 @@ dependencies = [
     { name = "tuf" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/93/7a/fb454b74970b1a17875a28e007433fca67bc92d92ae0e82711343605c287/eztuf-1.0.0.tar.gz", hash = "sha256:b046c6c6c8aa6dabd55ccf92eb7429d0fb199e5b591108738e534c6810fb3419", size = 6587875, upload-time = "2026-12-19T22:09:04.347Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/80/ce83abac53cd540d2b354949faa32c8c3f97562a4eb7a3016a4293e2e62c/eztuf-1.2.0.tar.gz", hash = "sha256:e97761e8664e55b55fb3a1ac0e9a20dbaa1c1b84da63a4c9aaa9e3491936f24a", size = 7918677, upload-time = "2026-12-30T23:33:25.149Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/c4/19820338fa0325a58672cf9fc6be3f5652cfe7a9e6a3821f8f65b1e105cc/eztuf-1.0.0-py3-none-any.whl", hash = "sha256:5294f5c67d431dadd45473aba31680d06786f983a1f28d04bed913dca9fde0ee", size = 6610652, upload-time = "2026-12-19T22:09:02.063Z" },
+    { url = "https://files.pythonhosted.org/packages/25/b5/482fa2eecd656ce462c4e64ba804f7961ba54ab33edd170e08a150fe4462/eztuf-1.2.0-py3-none-any.whl", hash = "sha256:c94177787e6bf60b7ef70739abe81915a188dc11c493ac108cf15d3e3b7991de", size = 7604346, upload-time = "2026-12-30T23:33:23.051Z" },
 ]
 
 [[package]]
@@ -677,7 +680,7 @@ wheels = [
 
 [[package]]
 name = "flash-excel"
-version = "1.7.2"
+version = "1.8.0"
 source = { editable = "." }
 dependencies = [
     { name = "ezplog" },
@@ -695,7 +698,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "bandit" },
-    { name = "ezcompiler", extra = ["eztuf", "pyinstaller", "r2"] },
+    { name = "ezcompiler", extra = ["eztuf", "nuitka", "pyinstaller", "r2"] },
     { name = "grimp" },
     { name = "import-linter" },
     { name = "mike" },
@@ -733,7 +736,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "ezplog", specifier = ">=2.5.0,<3" },
-    { name = "eztuf", specifier = ">=1.0.0,<2" },
+    { name = "eztuf", specifier = ">=1.2.0,<2" },
     { name = "fastexcel", specifier = ">=0.21,<0.23" },
     { name = "polars", specifier = ">=2.0,<3" },
     { name = "pydantic", specifier = ">=2.12,<3" },
@@ -747,14 +750,14 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "bandit", specifier = ">=1.9,<2" },
-    { name = "ezcompiler", extras = ["pyinstaller", "eztuf", "r2"], specifier = ">=5.3.0,<6" },
+    { name = "ezcompiler", extras = ["pyinstaller", "nuitka", "eztuf", "r2"], specifier = ">=5.5.0,<6" },
     { name = "grimp", specifier = ">=3.21,<4" },
     { name = "import-linter", specifier = ">=2.17,<3" },
     { name = "mike", git = "https://github.com/squidfunk/mike.git" },
     { name = "pip-audit", specifier = ">=2.10,<3" },
     { name = "poethepoet", specifier = ">=0.49,<0.50" },
     { name = "pre-commit", specifier = ">=4.7,<5" },
-    { name = "pymdown-extensions", specifier = ">=13.0,<14" },
+    { name = "pymdown-extensions", specifier = ">=13.0,<15" },
     { name = "pyright", specifier = ">=1.1.414,<2" },
     { name = "pytest", specifier = ">=9.2,<10" },
     { name = "pytest-cov", specifier = ">=7.1,<8" },
@@ -762,14 +765,14 @@ dev = [
     { name = "pytest-xdist", specifier = ">=3.9,<4" },
     { name = "ruff", specifier = ">=0.17.7,<0.18" },
     { name = "ty", specifier = ">=1.4,<2" },
-    { name = "zensical", specifier = ">=0.0.74,<0.1" },
+    { name = "zensical", specifier = ">=0.0.74,<0.2" },
     { name = "zensical-i18n", specifier = ">=0.3,<0.4" },
 ]
 docs = [
     { name = "mike", git = "https://github.com/squidfunk/mike.git" },
     { name = "poethepoet", specifier = ">=0.49,<0.50" },
-    { name = "pymdown-extensions", specifier = ">=13.0,<14" },
-    { name = "zensical", specifier = ">=0.0.74,<0.1" },
+    { name = "pymdown-extensions", specifier = ">=13.0,<15" },
+    { name = "zensical", specifier = ">=0.0.74,<0.2" },
     { name = "zensical-i18n", specifier = ">=0.3,<0.4" },
 ]
 test = [
@@ -1125,6 +1128,12 @@ sdist = { url = "https://files.pythonhosted.org/packages/e6/99/d27cfc9518f49e4cb
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2d/6a/8a9ac7d5e2f7cf53c459bfef90ebc17a2f8cd54b665af96799d4c534840e/nodeenv-1.12.0-py3-none-any.whl", hash = "sha256:80644d65c10cc2be12e3e4b54b3367ff288c7ad24ae75c2dcc65454fc7449d4d", size = 39442, upload-time = "2026-10-31T19:03:17.427Z" },
 ]
+
+[[package]]
+name = "nuitka"
+version = "4.5"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/fc/62/5798949a1cc29496153db5e978233684dd92423420006fb4cd2c2da9f492/nuitka-4.5.tar.gz", hash = "sha256:b4c5c72fb3ab225d206882e8eb4daebe851e301a95b0d0762a8e0b39959e9c1e", size = 5142562, upload-time = "2026-12-30T22:06:05.58Z" }
 
 [[package]]
 name = "packageurl-python"

@@ -74,7 +74,7 @@ Le numéro de version est affiché dans le coin inférieur droit de la fenêtre,
 
 ## Comment passer l'interface en anglais ? {#how-do-i-switch-the-interface-to-french}
 
-Sélectionnez **Paramètres** dans la barre latérale, puis **Anglais** sous **Langue**. Consultez [Changer la langue](tasks/settings/change-the-language.md).
+Sélectionnez **Paramètres** dans la barre latérale, puis **English** sous **Langue**. Consultez [Changer la langue](tasks/settings/change-the-language.md).
 
 ## Flash-Excel est-il gratuit ? {#is-flash-excel-free}
 

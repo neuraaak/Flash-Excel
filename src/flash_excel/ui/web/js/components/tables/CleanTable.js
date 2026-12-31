@@ -16,7 +16,6 @@ export default {
     payload: { type: Object, default: () => ({}) },
   },
   emits: ['update:payload'],
-  inject: ['i18n'],
   data() {
     return {
       items: [],
@@ -26,7 +25,6 @@ export default {
     };
   },
   computed: {
-    t() { return this.i18n.t; },
     effectiveColumns() {
       const base = this.columns.length ? this.columns : this.items.flatMap(it => it.columns);
       const stringOnly = Object.keys(this.schema).length
@@ -114,8 +112,8 @@ export default {
       this.emit();
     },
 
-    opLabel(op) { return this.t('clean.op_' + op); },
-    caseLabel(c) { return this.t('clean.case_' + c); },
+    opLabel(op) { return this.$t('clean.op_' + op); },
+    caseLabel(c) { return this.$t('clean.case_' + c); },
   },
   template: `
     <div>
@@ -129,13 +127,13 @@ export default {
           <div class="clean-ops">
             <span v-for="op in it.ops" :key="op" class="tag op">{{ opLabel(op) }}</span>
             <span v-if="it.case && it.case !== 'none'" class="tag op">{{ caseLabel(it.case) }}</span>
-            <span v-if="!it.ops.length && (!it.case || it.case === 'none')" class="tag muted">{{ t('table.clean_no_transform') }}</span>
+            <span v-if="!it.ops.length && (!it.case || it.case === 'none')" class="tag muted">{{ $t('table.clean_no_transform') }}</span>
           </div>
           <div class="clean-actions">
-            <button class="mini-btn" @click="openEdit(i)" :title="t('clean.edit')">
+            <button class="mini-btn" @click="openEdit(i)" :title="$t('clean.edit')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             </button>
-            <button class="mini-btn danger" @click="deleteItem(i)" title="Remove">
+            <button class="mini-btn danger" @click="deleteItem(i)" :title="$t('table.remove')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
             </button>
           </div>
@@ -144,14 +142,14 @@ export default {
 
       <!-- Empty state -->
       <div v-if="!items.length" class="empty-state" style="margin-bottom:10px;">
-        <span class="es-title">{{ t('clean.configure') }}</span>
-        <span class="es-sub">{{ t('table.clean_empty_sub') }}</span>
+        <span class="es-title">{{ $t('clean.configure') }}</span>
+        <span class="es-sub">{{ $t('table.clean_empty_sub') }}</span>
       </div>
 
       <!-- Add button (always visible) -->
       <button class="add-rule" @click="openAdd">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        {{ t('clean.configure') }}
+        {{ $t('clean.configure') }}
       </button>
 
       <!-- Modal -->
@@ -160,14 +158,14 @@ export default {
           <div class="modal">
 
             <div class="modal-head">
-              <h3>{{ editIdx === null ? t('clean.new') : t('clean.edit') }}</h3>
-              <p>{{ t('clean.modal_sub') }}</p>
+              <h3>{{ editIdx === null ? $t('clean.new') : $t('clean.edit') }}</h3>
+              <p>{{ $t('clean.modal_sub') }}</p>
             </div>
 
             <div class="modal-body">
 
               <!-- Columns -->
-              <div class="panel-sub">{{ t('clean.cols') }}</div>
+              <div class="panel-sub">{{ $t('clean.cols') }}</div>
               <div class="toggle-list">
                 <div v-for="col in effectiveColumns" :key="col"
                   class="toggle-row" :class="{ on: isColOn(col) }"
@@ -181,7 +179,7 @@ export default {
               </div>
 
               <!-- Operations -->
-              <div class="panel-sub mt">{{ t('clean.ops') }}</div>
+              <div class="panel-sub mt">{{ $t('clean.ops') }}</div>
               <div class="toggle-list">
                 <div v-for="op in ['trim','collapse','accents','special']" :key="op"
                   class="toggle-row" :class="{ on: isOpOn(op) }"
@@ -196,7 +194,7 @@ export default {
 
               <!-- Case -->
               <div class="field" style="margin-top:14px;">
-                <span class="field-label">{{ t('clean.case') }}</span>
+                <span class="field-label">{{ $t('clean.case') }}</span>
                 <span class="seg">
                   <button v-for="c in ['none','lower','upper','title']" :key="c"
                     :class="{ active: draft.case === c }"
@@ -207,9 +205,9 @@ export default {
             </div>
 
             <div class="modal-foot">
-              <button class="btn btn-ghost" @click="closeModal">{{ t('modal.cancel') }}</button>
+              <button class="btn btn-ghost" @click="closeModal">{{ $t('modal.cancel') }}</button>
               <button class="btn btn-primary" @click="saveModal" :disabled="!canSave">
-                {{ editIdx === null ? t('modal.add') : t('modal.save') }}
+                {{ editIdx === null ? $t('modal.add') : $t('modal.save') }}
               </button>
             </div>
 

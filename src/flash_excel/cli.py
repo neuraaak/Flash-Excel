@@ -43,6 +43,7 @@ from flash_excel.io.writer import (
     write_dataframe,
 )
 from flash_excel.logs import log, setup_logging
+from flash_excel.paths import packaged_executable
 from flash_excel.presets import load_preset
 
 # ///////////////////////////////////////////////////////////////
@@ -68,12 +69,12 @@ def _attach_console() -> None:
     """Reuse the calling terminal's console, if there is one.
 
     The packaged application is built windowed (``console = false``), so a
-    frozen run has no stdout and every print vanishes. Attaching to the
+    packaged run has no stdout and every print vanishes. Attaching to the
     parent console gives the output back when the executable is launched
     from a prompt, and is a no-op when there is no parent — a scheduled task,
     or a plain double-click.
     """
-    if not getattr(sys, "frozen", False) or sys.platform != "win32":
+    if packaged_executable() is None or sys.platform != "win32":
         return
     import contextlib
     import ctypes
@@ -123,7 +124,8 @@ def update_command(
     ] = False,
 ) -> None:
     """Check for an update and install it through the native Rust window."""
-    if not getattr(sys, "frozen", False):
+    executable = packaged_executable()
+    if executable is None:
         typer.echo("Error: updates require the installed application.", err=True)
         raise typer.Exit(1)
 
@@ -155,6 +157,8 @@ def update_command(
         typer.echo(f"Current version: {update.VERSION}")
         typer.echo(f"Checking update repository: {update.UPDATE_URL}")
         typer.echo(f"Native updater: {binary.name}")
+        # The build puts the icon next to the updater.
+        icon = binary.with_name(Path(update.GUI_ICON).name) if update.GUI_ICON else None
         # Reuse the generated client with refresh_required=True. The public
         # check_and_apply wrapper does not expose progress or disable fallback.
         client = update._make_client()
@@ -193,8 +197,13 @@ def update_command(
                 gui=True,
                 gui_theme=update.GUI_THEME,
                 gui_accent=update.GUI_ACCENT,
+                gui_language=update.GUI_LANGUAGE,
+                gui_layout=update.GUI_LAYOUT,
+                gui_buttons=update.GUI_BUTTONS,
+                gui_background=update.GUI_BACKGROUND,
+                gui_icon=icon,
                 gui_fallback=False,
-                restart_command=[sys.executable],
+                restart_command=[str(executable)],
             )
         except SystemExit as exc:
             if exc.code not in (None, 0):

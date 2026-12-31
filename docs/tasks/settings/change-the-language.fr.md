@@ -9,7 +9,7 @@ Basculez l'interface de Flash-Excel entre l'anglais et le français.
 ## 📝 Étapes
 
 1. Dans la barre latérale, sélectionnez **Paramètres**.
-2. Sous **Langue**, sélectionnez **Anglais** ou **Français**.
+2. Sous **Langue**, sélectionnez **English** ou **Français**.
 3. Fermez la fenêtre **Paramètres**.
 
 ## ✅ Résultat

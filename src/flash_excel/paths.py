@@ -53,11 +53,31 @@ _DOCUMENTS_VALUE = "Personal"
 # ///////////////////////////////////////////////////////////////
 
 
+def packaged_executable() -> Path | None:
+    """Executable of the packaged application, or None when run from source.
+
+    PyInstaller sets ``sys.frozen``, and ``sys.executable`` is the real .exe.
+    Nuitka sets neither: it defines ``__compiled__`` in every module, and
+    ``sys.executable`` can name an interpreter that was never shipped, while
+    ``sys.argv[0]`` is the full path of the .exe.
+    """
+    if "__compiled__" in globals():
+        return Path(sys.argv[0])
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable)
+    return None
+
+
 def _get_base_dir() -> Path:
     # Under a PyInstaller build, files are extracted into sys._MEIPASS
+    # Under a Nuitka build, they sit next to the executable
     # In development, walk up from src/flash_excel/ to the project root
-    if getattr(sys, "frozen", False):
-        return Path(sys._MEIPASS)  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+    bundle = getattr(sys, "_MEIPASS", None)
+    if bundle is not None:
+        return Path(bundle)
+    executable = packaged_executable()
+    if executable is not None:
+        return executable.parent
     return Path(__file__).parent.parent.parent
 
 
@@ -160,4 +180,5 @@ __all__ = [
     "USER_CONFIG_DIR",
     "USER_DATA_DIR",
     "USER_DOCUMENTS_DIR",
+    "packaged_executable",
 ]

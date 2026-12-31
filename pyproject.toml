@@ -15,7 +15,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "Flash-Excel"
-version = "1.7.2"
+version = "1.8.0"
 description = "Desktop utility that transforms Excel/CSV files through declarative presets."
 readme = "README.md"
 license = "MIT"
@@ -52,7 +52,7 @@ dependencies = [
     "pyyaml>=6.0.2,<7",
     "tomli-w>=1.2,<2",
     "xlsxwriter>=3.3,<4",
-    "eztuf>=1.0.0,<2",
+    "eztuf>=1.2.0,<2",
 ]
 
 # /////////////////////////////////////////////////////////////////////
@@ -114,7 +114,7 @@ dev = [
 
     # Build and distribution. No build/twine: Flash-Excel ships as an
     # installer through ezcompiler and is never published to PyPI.
-    "ezcompiler[pyinstaller,eztuf,r2]>=5.3.0,<6",
+    "ezcompiler[pyinstaller,nuitka,eztuf,r2]>=5.5.0,<6",
 ]
 
 # /////////////////////////////////////////////////////////////////////
@@ -188,6 +188,21 @@ cmd = "zensical-i18n serve"
 [tool.poe.tasks.docs-build]
 help = "Build the documentation site, failing on any warning"
 cmd = "zensical-i18n build --clean --strict"
+
+# Interactive widgets of the docs. Both tasks write files that are committed,
+# so building the site needs neither Node nor a browser. `docs-widgets` runs
+# the page's own script in Node to write the presets shown without JavaScript.
+[tool.poe.tasks.docs-widgets]
+help = "Generate the interactive docs widgets (needs Node)"
+cmd = "python .scripts/dev/generate_docs_widgets.py"
+
+# `uv run --with`, and not a dependency group: a browser driver only for the
+# rare day the app's look changes. `playwright install chromium` once, or
+# CHROMIUM=<path of an installed Chrome or Edge>. Run docs-widgets afterwards.
+[tool.poe.tasks.docs-demo]
+help = "Record the screenshots of the docs walkthrough (needs Chromium)"
+cmd = "uv run --no-sync --with playwright --with pillow python .scripts/dev/record_docs_demo.py"
+executor = { type = "simple" }
 
 # Front-end linting. Requires `pnpm install` once per clone (node_modules is
 # gitignored); deliberately out of the `check` sequence, so a clone without
@@ -267,11 +282,11 @@ debug = false
 
 [tool.ezcompiler.compilation]
 console = false
-compiler = "PyInstaller"
+compiler = "Nuitka"
 
-# PyInstaller-specific options (replacing the old [compiler_options]).
-# optimize/strip now live here; the other keys are passed through to the
-# PyInstaller adapter as-is.
+# PyInstaller-specific options, read only by `build.py --compiler PyInstaller`,
+# which compiled the releases up to 1.7.2 and is much faster to try a change.
+# The keys besides optimize/strip are passed to PyInstaller as-is.
 [tool.ezcompiler.pyinstaller]
 optimize = true
 strip = false
@@ -283,6 +298,18 @@ collect-all = [
 ] # Collects every pywebview asset/hook + the fastexcel Rust backend
 collect-data = "flash_excel" # Collects the package data (web/, assets...)
 exclude-module = "webview.platforms.android" # No Android module on Windows
+
+# Nuitka-specific options, for the releases. Nuitka follows the imports by
+# itself; only what it cannot see is listed here. The keys are Nuitka options
+# without their leading dashes.
+[tool.ezcompiler.nuitka]
+standalone = true # Folder mode, like onefile = false above
+include-package-data = ["flash_excel"] # web/ and the config templates
+include-package = ["fastexcel"] # Imported by Polars, by name
+# Build tools found next to the application in the dev environment: Polars and
+# Bottle import them when present, for features Flash-Excel does not use.
+# botocore also crashes the code generation of Nuitka 4.5.
+nofollow-import-to = ["boto3", "botocore", "jinja2"]
 
 # TUF update channel pushed to Cloudflare R2.
 #   repo_endpoint   = "<bucket>/<prefix>" (objects under repository/flash-excel/)
@@ -304,10 +331,16 @@ release_destination = "disk"
 tuf_enabled = true
 tuf_repo_dir = ".tufup/repo"
 tuf_keys_dir = ".tufup/keys-v5"
-# Native Rust updater, following the OS theme and Flash-Excel's accent_brand.
+# Native Rust updater, following the OS theme and language, with Flash-Excel's
+# icon and accent_brand.
 tuf_updater_gui = true
 tuf_updater_gui_theme = "system"
+tuf_updater_gui_language = "system"
 tuf_updater_gui_accent = "#96CD32"
+tuf_updater_gui_icon = "bin/assets/images/flash-blue-dark@2x.png"
+tuf_updater_gui_layout = "compact"
+tuf_updater_gui_buttons = "square"
+tuf_updater_gui_background = "orbits"
 # Lifetime (days) of the TUF metadata per role. The tufup defaults are too
 # short for an irregularly published app (root=365, targets=7, snapshot=7,
 # timestamp=1): clients could no longer validate the repo between two

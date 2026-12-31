@@ -2,6 +2,8 @@
 
 À la fin de cette page, vous aurez installé Flash-Excel, créé un préréglage avec une étape, vérifié son résultat dans un aperçu et écrit votre premier fichier transformé.
 
+--8<-- "includes/app-demo.fr.md"
+
 ## 🔧 Prérequis
 
 - Un PC Windows. Aucun droit administrateur n'est nécessaire : Flash-Excel s'installe pour votre seul utilisateur Windows.

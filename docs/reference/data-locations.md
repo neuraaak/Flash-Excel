@@ -65,4 +65,4 @@ Reinstalling later picks up your presets and settings again. To remove everythin
 
 ## Presets from versions before 1.3.0
 
-Versions before 1.3.0 stored presets inside the installation folder. On its first start, a newer version copies any preset still found there to `Documents\flash-excel\presets`, without overwriting a preset of the same name. Settings from those versions are not carried over.
+Versions before 1.3.0 stored presets inside the installation folder. On its first start, a newer version moves any preset still found there to `Documents\flash-excel\presets`. When a preset of the same name is already there, it is never overwritten: an identical old file is deleted, and a different one stays where it is, with a warning in the logs. Settings from those versions are not carried over.

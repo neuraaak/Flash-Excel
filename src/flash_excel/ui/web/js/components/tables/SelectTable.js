@@ -2,9 +2,7 @@ export default {
   name: 'SelectTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
-  inject: ['i18n'],
   computed: {
-    t() { return this.i18n.t; },
     effectiveColumns() {
       return this.columns.length ? this.columns : (this.payload.columns || []);
     },
@@ -25,8 +23,8 @@ export default {
   template: `
     <div>
       <div class="row-between" style="margin-bottom:10px;">
-        <span class="panel-sub" style="margin:0;">{{ t('table.keep_cols') }}</span>
-        <span style="font-size:var(--fs-xs);color:var(--text_secondary);">{{ t('table.select_kept', { n: selected.length, total: effectiveColumns.length }) }}</span>
+        <span class="panel-sub" style="margin:0;">{{ $t('table.keep_cols') }}</span>
+        <span style="font-size:var(--fs-xs);color:var(--text_secondary);">{{ $t('table.select_kept', { n: selected.length, total: effectiveColumns.length }) }}</span>
       </div>
       <div class="toggle-list">
         <div v-for="col in effectiveColumns" :key="col" class="toggle-row" :class="{ on: isOn(col) }">
@@ -37,7 +35,7 @@ export default {
           </label>
         </div>
       </div>
-      <div class="panel-hint">{{ t('table.select_hint') }}</div>
+      <div class="panel-hint">{{ $t('table.select_hint') }}</div>
     </div>
   `,
 };

@@ -14,7 +14,7 @@ order. The number sorts them in the file tree and documents the cascade.
 
 Number `03` is deliberately unused: it is the publish stage in sibling
 projects. There is **no publish stage** here: Flash-Excel is a Windows desktop app, not a
-published package. Distribution (PyInstaller build, TUF signing, upload to R2)
+published package. Distribution (Nuitka build, TUF signing, upload to R2)
 runs **locally** via `build.py` at the repo root — never in CI, because the
 TUF signing keys are never uploaded as CI secrets. See
 `[tool.ezcompiler]` in `pyproject.toml`.

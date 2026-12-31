@@ -1,0 +1,462 @@
+{
+  "execution": {
+    "intro": "Reuse this configuration in a Windows task or a launcher you can double-click.",
+    "title": "Schedule or create a launcher",
+    "close": "Close execution settings",
+    "shared_hint": "Both options use the preset and files listed below. Keep them at these locations. Output settings here apply to the task and launcher.",
+    "name": "Execution name",
+    "time": "Daily time (scheduled task)",
+    "files": "Input files ({count})",
+    "browse": "Choose an output folder",
+    "session_hint": "Scheduled tasks run while your Windows user session is open; Flash-Excel can be closed. Both modes continue with the next file if one fails.",
+    "development": "Development: uses Python ({executable}) and main.py. Keep this project and its environment at their current locations.",
+    "installed": "Uses the installed application: {executable}",
+    "launcher": "Create a .cmd launcher",
+    "schedule": "Add to Task Scheduler",
+    "copy": "Advanced: copy the scheduling command",
+    "command_copied": "Scheduling command copied.",
+    "command_too_long": "Windows cannot create this task with a pasted /tr command because it exceeds 261 characters. Use “Add to Task Scheduler” instead; the app imports the full configuration as XML.",
+    "task_created": "Scheduled task “{name}” created.",
+    "launcher_created": "Launcher created. Double-click it to run this configuration.",
+    "launcher_saved": "Launcher saved: {path}. Double-click to run; the console stays open to show the result.",
+    "confirm_title": "Confirm scheduled task creation",
+    "confirm_summary": "Create “{name}” to run every day at {time} using these files and output settings?",
+    "risk": "You create this task at your own risk and are responsible for its executions. It can replace existing output files and will repeat until you disable or delete it. Check the files, preset and destination before confirming.",
+    "confirm_removal": "To remove it: open Windows Task Scheduler, expand Task Scheduler Library, open the Flash-Excel folder, find this task, then choose Disable or Delete.",
+    "confirm": "Confirm creation",
+    "remove_title": "How to disable or remove the task",
+    "remove_open": "Open the Windows Start menu, search for “Task Scheduler” and open it.",
+    "remove_select": "Expand “Task Scheduler Library” in the left pane, open the “Flash-Excel” folder, then find “{name}” in the task list.",
+    "remove_action": "Right-click the task and choose “Disable” to pause future runs, or “Delete” and confirm to remove it.",
+    "remove_hint": "Removing a task does not delete your files. To remove a manual launcher, delete its .cmd file.",
+    "open_link": "Schedule or create a launcher"
+  },
+  "proc": {
+    "preview": "Preview",
+    "preview_title": "Transformation preview",
+    "preview_close": "Close preview",
+    "preview_hint": "First 100 input rows of {file}. No output file is written. Sorting and filtering apply only to this sample.",
+    "preview_loading": "Reading and transforming the sample…",
+    "preview_error": "Preview failed: {error}",
+    "preview_empty": "No rows remain in this sample after transformation. Rows beyond the first 100 may still match your filters.",
+    "preview_count": "{count} row after transformation | {count} rows after transformation",
+    "preview_null": "null",
+    "input_file": "Input file",
+    "n_files": "{count} file | {count} files",
+    "files_added": "+{count} added",
+    "files_already_listed": "{count} already listed",
+    "load_file": "Add files",
+    "dropzone": "Drop your Excel/CSV files here",
+    "dropzone_or": "— or click to browse",
+    "no_file": "No file loaded",
+    "no_file_sub": "Add one or more files to process them with the active preset.",
+    "columns": "{n} column | {n} columns",
+    "console": "Console",
+    "preset": "Preset",
+    "preset_ph": "Select a preset…",
+    "actions": "{n} action | {n} actions",
+    "output": "Output",
+    "format": "Format",
+    "fmt_keep": "Same as source",
+    "dest_folder": "Destination folder",
+    "naming_pattern": "Naming pattern",
+    "stop": "Stop the run",
+    "browse_folder": "Browse for a folder",
+    "name_preview": "Name of the first output file",
+    "files_progress": "{done} / {total} file | {done} / {total} files",
+    "err_help_skip": "A file that fails is skipped; the others still run.",
+    "err_help_stop": "The first error stops the whole batch.",
+    "err_help_ignore": "The failing step is ignored and the file is written anyway.",
+    "err_skip_short": "Skip file",
+    "err_stop_short": "Stop all",
+    "err_ignore_short": "Ignore",
+    "stat_rows_short": "Rows",
+    "stat_errors_short": "Errors",
+    "stat_warnings_short": "Warnings",
+    "stat_elapsed_short": "Time",
+    "on_error": "On error",
+    "err_skip": "Skip file",
+    "err_stop": "Stop all",
+    "err_ignore": "Ignore",
+    "stat_rows": "Rows out",
+    "stat_errors": "Errors",
+    "stat_warnings": "Warnings",
+    "stat_elapsed": "Elapsed",
+    "remove_file": "Remove file",
+    "console_copy": "Copy log",
+    "console_copied": "Console copied.",
+    "run": "Run preset",
+    "status_pending": "Pending",
+    "status_running": "Running",
+    "status_done": "Done",
+    "status_error": "Error",
+    "status_skipped": "Skipped"
+  },
+  "app": {
+    "title": "Flash Excel"
+  },
+  "nav": {
+    "toggle_menu": "Toggle menu",
+    "menu": "Menu",
+    "processing": "Processing",
+    "presets": "Presets",
+    "settings": "Settings"
+  },
+  "footer": {
+    "made_with": "Made with",
+    "by": "by",
+    "repository": "Repository",
+    "documentation": "Documentation",
+    "status_idle": "Idle",
+    "status_running": "Processing… {elapsed}s",
+    "status_done": "Done · {elapsed}s",
+    "status_error": "Finished with errors · {elapsed}s",
+    "status_stopped": "Stopped"
+  },
+  "drop": {
+    "overlay": "Drop your files to add them to the list"
+  },
+  "update": {
+    "to": "Update to",
+    "updating": "Updating…",
+    "unreachable": "Update server unreachable",
+    "failed": "Update failed",
+    "release": "Download the v{version} installer",
+    "release_title": "Automatic update unavailable: open the release page on GitHub"
+  },
+  "file": {
+    "load": "Load a file",
+    "loaded": "File loaded",
+    "change": "Change",
+    "clear": "Clear",
+    "template_hint": "Template model · file may no longer exist on this machine",
+    "template_unknown": "Template model"
+  },
+  "steps": {
+    "rename": {
+      "label": "Rename columns",
+      "desc": "Give one or more columns a new name."
+    },
+    "select": {
+      "label": "Select columns",
+      "desc": "Keep only the columns you choose."
+    },
+    "drop": {
+      "label": "Drop columns",
+      "desc": "Remove the columns you choose."
+    },
+    "cast": {
+      "label": "Cast types",
+      "desc": "Convert columns to a target data type."
+    },
+    "replace": {
+      "label": "Replace values",
+      "desc": "Find and replace values inside columns."
+    },
+    "fill": {
+      "label": "Fill empty cells",
+      "desc": "Replace null values using a strategy."
+    },
+    "clean": {
+      "label": "Clean text",
+      "desc": "Trim, normalise and strip whitespace."
+    },
+    "computed": {
+      "label": "Add computed column",
+      "desc": "Create a new column from an expression."
+    },
+    "filter": {
+      "label": "Filter rows",
+      "desc": "Keep only rows matching your conditions."
+    },
+    "dedupe": {
+      "label": "Deduplicate rows",
+      "desc": "Remove duplicate rows by key columns."
+    },
+    "sort": {
+      "label": "Sort rows",
+      "desc": "Order rows by one or more columns."
+    },
+    "reorder": {
+      "label": "Reorder columns",
+      "desc": "Change the column order."
+    },
+    "empty": "Select an action to configure it",
+    "configured": "{n} configured",
+    "column_count": "{n} column | {n} columns"
+  },
+  "presets": {
+    "title": "Presets",
+    "new": "New preset",
+    "placeholder": "Select a preset or create a new one",
+    "name": "Preset name",
+    "unreadable": "unreadable",
+    "empty": "No presets yet.\nClick + to create one.",
+    "step1": {
+      "title": "Load the Excel template",
+      "hint": "Accepted formats"
+    },
+    "step2": {
+      "title": "Action configuration",
+      "hint": "Load a file to enable column mapping"
+    }
+  },
+  "toast": {
+    "presets_load_failed": "Failed to load presets: {error}",
+    "preset_load_failed": "Load failed: {error}",
+    "preset_create_failed": "Creation failed: {error}",
+    "preset_name_empty": "Preset name cannot be empty",
+    "preset_saved": "Preset saved",
+    "preset_saved_with_rejected": "Preset saved, but these steps were refused and are not in the file: {steps}",
+    "preset_save_failed": "Save failed: {error}",
+    "preset_deleted": "Preset deleted",
+    "preset_delete_failed": "Delete failed: {error}",
+    "preset_exported": "Preset exported",
+    "preset_export_failed": "Export failed: {error}",
+    "file_error": "File error: {error}",
+    "refs_removed": "{n} obsolete reference removed | {n} obsolete references removed"
+  },
+  "toolbar": {
+    "save": "Save",
+    "delete": "Delete",
+    "export": "Export"
+  },
+  "preset": {
+    "delete_title": "Delete preset",
+    "delete_subtitle": "This action cannot be undone.",
+    "delete_confirm": "Are you sure you want to delete"
+  },
+  "table": {
+    "add_rule": "Add a rule",
+    "column": "Column",
+    "new_name": "New name",
+    "value": "Value",
+    "type": "Type",
+    "source": "Source column",
+    "expression": "Expression",
+    "target": "Target column",
+    "operator": "Operator",
+    "direction": "Direction",
+    "asc": "Asc",
+    "desc": "Desc",
+    "col_mapping": "Column mapping",
+    "keep_cols": "Columns to keep",
+    "type_casts": "Type casting",
+    "replacements": "Replacements",
+    "cols_clean": "Columns to clean",
+    "computed": "Computed columns",
+    "conditions": "Filter conditions",
+    "dedupe_cols": "Deduplication keys",
+    "sort_keys": "Sort keys",
+    "col_order": "Column order",
+    "select_kept": "{n} of {total} kept",
+    "select_hint": "Columns toggled off are dropped from the output.",
+    "drop_cols": "Columns to remove",
+    "drop_selected": "{n} of {total} removed",
+    "drop_hint": "Columns toggled on are removed from the output. Prefer this over Select when you only discard a few columns.",
+    "fill_cols": "Columns to process",
+    "fill_selected": "{n} of {total} selected",
+    "fill_strategy_label": "Fill empty cells with",
+    "fill_value_label": "Replacement value",
+    "fill_hint": "Forward and backward reuse the nearest non-empty value above or below.",
+    "dedupe_keep_label": "When duplicates are found, keep",
+    "dedupe_first": "First row",
+    "dedupe_last": "Last row",
+    "dedupe_hint": "Rows are duplicates when all selected key columns match. Leave empty to use all columns.",
+    "replace_empty_title": "No replacements yet",
+    "replace_empty_sub": "Add a rule to find and replace values.",
+    "find": "Find",
+    "replace_with": "Replace with",
+    "clean_no_transform": "No transform",
+    "clean_empty_sub": "Add a clean action to trim, normalise case or strip characters.",
+    "filter_keep_matching": "Keep rows matching",
+    "filter_all": "All conditions",
+    "filter_any": "Any condition",
+    "filter_empty_title": "No conditions yet",
+    "filter_empty_sub": "All rows are kept until you add a condition.",
+    "op_contains": "contains",
+    "op_startswith": "starts with",
+    "op_endswith": "ends with",
+    "sort_hint": "Keys apply top to bottom — the first is the primary sort.",
+    "remove": "Remove",
+    "duplicate_target": "Duplicate target name",
+    "reorder": "Reorder",
+    "move_up": "Move up",
+    "move_down": "Move down"
+  },
+  "fill": {
+    "strategy_value": "A value",
+    "strategy_forward": "Value above",
+    "strategy_backward": "Value below"
+  },
+  "cast": {
+    "type_string": "Text",
+    "type_int": "Whole number",
+    "type_float": "Decimal number",
+    "type_bool": "Boolean (True/False)",
+    "type_date": "Date",
+    "type_datetime": "Date & time"
+  },
+  "clean": {
+    "cols": "Target columns",
+    "ops": "Operations",
+    "op_trim": "Trim whitespace",
+    "op_collapse": "Collapse spaces",
+    "op_accents": "Remove accents",
+    "op_special": "Remove special characters",
+    "case": "Case conversion",
+    "case_none": "None",
+    "case_lower": "lower",
+    "case_upper": "UPPER",
+    "case_title": "Title",
+    "configure": "Add clean action",
+    "new": "New clean action",
+    "edit": "Edit clean action",
+    "modal_sub": "Pick the columns and the transforms applied to them."
+  },
+  "computed": {
+    "add": "Add computed column",
+    "col_name": "New column name",
+    "edit_title": "Edit computed column",
+    "add_title": "New computed column",
+    "separators": "Separators",
+    "columns": "Columns",
+    "functions": "Functions",
+    "example": "Example",
+    "cat_text": "Text",
+    "cat_math": "Math",
+    "cat_date": "Date",
+    "cat_logic": "Logic"
+  },
+  "fn": {
+    "CONCATENER": {
+      "desc": "Joins several columns or texts into a single string.",
+      "example": "CONCAT(first_name, \" \", last_name)"
+    },
+    "MAJUSCULE": {
+      "desc": "Converts every character to upper case.",
+      "example": "UPPER(last_name)"
+    },
+    "MINUSCULE": {
+      "desc": "Converts every character to lower case.",
+      "example": "LOWER(email)"
+    },
+    "GAUCHE": {
+      "desc": "Returns the first n characters of the column.",
+      "example": "LEFT(code, 3)"
+    },
+    "DROITE": {
+      "desc": "Returns the last n characters of the column.",
+      "example": "RIGHT(reference, 4)"
+    },
+    "NBCAR": {
+      "desc": "Returns the number of characters in the column.",
+      "example": "LEN(description)"
+    },
+    "SUPPRESPACE": {
+      "desc": "Removes leading and trailing whitespace.",
+      "example": "TRIM(last_name)"
+    },
+    "ARRONDI": {
+      "desc": "Rounds to n decimal places (0 = whole number).",
+      "example": "ROUND(price, 2)"
+    },
+    "ABS": {
+      "desc": "Returns the absolute value (always positive).",
+      "example": "ABS(delta)"
+    },
+    "MULTIPLIER": {
+      "desc": "Multiplies every value by n.",
+      "example": "MULTIPLY(price, 1.2)"
+    },
+    "AJOUTER": {
+      "desc": "Adds two numeric columns together.",
+      "example": "ADD(base, bonus)"
+    },
+    "ANNEE": {
+      "desc": "Extracts the year from a date column.",
+      "example": "YEAR(birth_date)"
+    },
+    "MOIS": {
+      "desc": "Extracts the month (1–12) from a date column.",
+      "example": "MONTH(order_date)"
+    },
+    "JOUR": {
+      "desc": "Extracts the day of the month from a date column.",
+      "example": "DAY(delivery_date)"
+    },
+    "AUJOURD_HUI": {
+      "desc": "Returns today's date.",
+      "example": "TODAY()"
+    },
+    "SI": {
+      "desc": "Returns 'then' when the condition holds, otherwise 'else'. The condition may use ==, !=, <, >, <=, >=.",
+      "example": "IF(age >= 18, \"adult\", \"minor\")"
+    }
+  },
+  "modal": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add"
+  },
+  "mismatch": {
+    "title": "Column layout changed",
+    "subtitle": "The file structure differs from what is saved in this preset.",
+    "missing": "Columns no longer in file",
+    "added": "New columns in file",
+    "ignore": "Ignore differences",
+    "cleanup": "Load & clean up references",
+    "load": "Load file"
+  },
+  "log": {
+    "loading": "Loading {file}…",
+    "parsed": "Parsed {rows} rows × {cols} columns",
+    "preset_steps": "Preset '{name}' — {count} step | Preset '{name}' — {count} steps",
+    "run_stopped": "Run stopped by user.",
+    "skip_error": "Skipping file due to error in '{step}'",
+    "writing_output": "Writing output → {path}",
+    "run_failed": "Run failed after {elapsed}s: {error}",
+    "done": "Done in {elapsed}s → {path}",
+    "console_cleared": "Console cleared.",
+    "step": "{step} ✓ ({rows_in} → {rows_out} rows)"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "palette": "Color palette",
+    "mode": "Mode",
+    "mode_dark": "Dark",
+    "mode_light": "Light",
+    "language": "Language",
+    "csv": "CSV output",
+    "csv_separator": "Column separator",
+    "csv_sep_auto": "Auto",
+    "csv_sep_semicolon": "Semicolon ;",
+    "csv_sep_comma": "Comma ,",
+    "csv_sep_tab": "Tab",
+    "csv_decimal": "Decimal mark",
+    "csv_dec_auto": "Auto",
+    "csv_dec_comma": "Comma 1,5",
+    "csv_dec_dot": "Dot 1.5",
+    "csv_hint": "Auto follows your Windows regional settings — the same ones Excel reads, so the file opens in columns on a double-click.",
+    "preset_sources": "Read-only preset sources",
+    "preset_sources_hint": "Use presets from shared folders alongside your local presets.",
+    "preset_sources_empty": "No shared folders added yet.",
+    "preset_source_label": "Label",
+    "preset_source_label_example": "e.g. Finance",
+    "preset_source_path": "Folder path",
+    "preset_source_path_example": "Choose or enter a folder path",
+    "browse_preset_source": "Browse for a folder",
+    "add_preset_source": "Add source",
+    "edit_preset_source": "Edit",
+    "remove_preset_source": "Remove source",
+    "preset_source_read_only_hint": "Shared folders are read-only in Flash-Excel.",
+    "preset_source_required": "Enter a label and a folder path.",
+    "preset_source_browse_error": "Could not choose a folder: {error}",
+    "preset_source_save_error": "Could not save the source: {error}",
+    "delete_preset_source_title": "Remove shared source?",
+    "delete_preset_source_confirm": "Remove “{label}” from the list? The folder and its presets will not be deleted.",
+    "preset_source_delete_error": "Could not remove the source: {error}",
+    "close": "Close"
+  }
+}
