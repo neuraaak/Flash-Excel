@@ -76,9 +76,8 @@ function mountAppDemo(demo, signal) {
     );
     progress.value = elapsed;
     progress.setAttribute("aria-valuetext", `${chapters[current].label}. ${text}`);
-    button.textContent = frame
-      ? labels.pause
-      : elapsed >= duration ? labels.replay : labels.play;
+    const next = elapsed >= duration ? labels.replay : labels.play;
+    button.textContent = frame ? labels.pause : next;
   }
 
   function pause() {
@@ -138,7 +137,7 @@ function mountAppDemo(demo, signal) {
   signal.addEventListener("abort", () => {
     observer.disconnect();
     cancelAnimationFrame(frame);
-    images.forEach((image) => image.removeAttribute("data-current"));
+    for (const image of images) delete image.dataset.current;
     caption.textContent = still;
     delete demo.dataset.mounted;
     pointer.remove();

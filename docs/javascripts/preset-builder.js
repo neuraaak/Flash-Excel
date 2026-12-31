@@ -53,57 +53,57 @@ function isAsked(field, answers) {
 
 const isBlank = (cell) => cell.trim() === "";
 
-// Each way of writing the rows of a field. All but the last two give the value
-// of the option; these give whole steps, as the application saves them.
+// Each way of writing the rows of a field, as the tables a step takes in the
+// file. Two of them write one step per rule, as the application saves them.
 const ROW_WRITERS = {
-  table: (rows) => new Map(rows),
-  tables: (rows, { columns }) =>
-    rows.map((row) => new Map(row.map((cell, index) => [columns[index].option, cell]))),
+  table: (rows, { option }) => [{ [option]: new Map(rows) }],
+  tables: (rows, { option, columns }) => [{
+    [option]: rows.map((row) =>
+      new Map(row.map((cell, index) => [columns[index].option, cell]))),
+  }],
   steps: (rows, { columns }) =>
     rows.map((row) => Object.fromEntries(row.map((cell, i) => [columns[i].option, cell]))),
   grouped: (rows) => {
-    const byColumn = new Map();
-    for (const [column, find, replacement] of rows) {
-      if (!byColumn.has(column)) byColumn.set(column, new Map());
-      byColumn.get(column).set(find, replacement);
-    }
-    return [...byColumn].map(([column, mapping]) => ({ column, mapping }));
+    const byColumn = Map.groupBy(rows, ([column]) => column);
+    return [...byColumn].map(([column, group]) => ({
+      column,
+      mapping: new Map(group.map(([, find, replacement]) => [find, replacement])),
+    }));
+  },
+  sort: (rows) => {
+    const by = rows.map(([column]) => column);
+    const descending = rows.map(([, direction]) => direction === "true");
+    return [descending.includes(true) ? { by, descending } : { by }];
   },
 };
+
+// Return the tables a field of rules gives, and whether a cell is missing.
+function resolveRows(field, answers) {
+  const started = answerOf(field, answers).filter((row) => !row.every(isBlank));
+  const rows = started.filter((row) => !row.some(isBlank));
+  return {
+    tables: rows.length ? ROW_WRITERS[field.write](rows, field) : [],
+    isComplete: rows.length > 0 && rows.length === started.length,
+  };
+}
 
 // Return the tables a step takes in the file, and whether an answer is missing.
 function resolveStep(step, answers) {
   const options = {};
-  let isComplete = true;
-  for (const field of step.fields) {
-    if (!isAsked(field, answers)) continue;
-    let value = answerOf(field, answers);
-    if (field.kind === "list") value = splitList(value);
+  // Rules come last in a step: they complete the options asked before them.
+  let rules = { tables: [{}], isComplete: true };
+  for (const field of step.fields.filter((item) => isAsked(item, answers))) {
     if (field.kind === "rows") {
-      const started = value.filter((row) => !row.every(isBlank));
-      const rows = started.filter((row) => !row.some(isBlank));
-      if (rows.length < started.length) isComplete = false;
-      if (field.write === "steps" || field.write === "grouped") {
-        return {
-          tables: ROW_WRITERS[field.write](rows, field),
-          isComplete: isComplete && rows.length > 0,
-        };
-      }
-      if (field.write === "sort") {
-        if (!rows.length) return { tables: [], isComplete: false };
-        options.by = rows.map(([column]) => column);
-        const descending = rows.map(([, direction]) => direction === "true");
-        if (descending.includes(true)) options.descending = descending;
-        continue;
-      }
-      if (!rows.length) return { tables: [], isComplete: false };
-      value = ROW_WRITERS[field.write](rows, field);
+      rules = resolveRows(field, answers);
+      continue;
     }
-    const isEmpty = value === "" || (Array.isArray(value) && !value.length);
+    const answer = answerOf(field, answers);
+    const value = field.kind === "list" ? splitList(answer) : answer;
+    const isEmpty = value.length === 0;
     if (field.required && isEmpty) return { tables: [], isComplete: false };
     if (!isEmpty && value !== field.default) options[field.option] = value;
   }
-  return { tables: [options], isComplete };
+  return { ...rules, tables: rules.tables.map((table) => ({ ...options, ...table })) };
 }
 
 function chosenSteps(model, answers) {
