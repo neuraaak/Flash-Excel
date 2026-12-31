@@ -1,0 +1,77 @@
+name: Nuitka trial (temporary)
+
+on:
+  push:
+    branches: [cloud/project-thread-56q5cg]
+    paths: [".github/workflows/nuitka-trial.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --group dev
+      - run: uv run --frozen build.py --compiler Nuitka --skip-installer --skip-release
+        env:
+          PYTHONUTF8: "1"
+      - name: Compiler log
+        if: always()
+        shell: bash
+        run: |
+          for f in "$RUNNER_TEMP" "$TEMP" "$TMP"; do ls -t "$f"/ezcompiler-nuitka-*.log 2>/dev/null; done | sort -u | head -1 | xargs -r tail -n 60
+          find dist -maxdepth 3 | head -60
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist -Recurse -Include "Flash-Excel.exe", "main.exe" | Select-Object -First 1
+          Write-Host "exe: $($exe.FullName)"
+          "size MB: " + [int]((Get-ChildItem $exe.Directory -Recurse | Measure-Object Length -Sum).Sum / 1MB)
+          foreach ($f in "root.json", "bin/assets", "flash_excel/ui/web/index.html") { "$f : " + (Test-Path (Join-Path $exe.Directory $f)) }
+          @("Name;City", " ann ;Paris", "bob;Lyon", "bob;Lyon") | Set-Content -Encoding utf8 in.csv
+          @'
+          [meta]
+          name = "Smoke"
+          [[steps]]
+          action = "clean_text"
+          columns = ["Name"]
+          ops = ["trim"]
+          case = "title"
+          [[steps]]
+          action = "deduplicate_rows"
+          [[steps]]
+          action = "add_computed_column"
+          target = "Up"
+          expression = "UPPER(City)"
+          '@ | Set-Content -Encoding utf8 smoke.toml
+          $failed = 0
+          foreach ($a in @(@("--version"), @("--help"), @("--preset", "smoke.toml", "--input", "in.csv", "--output", "out.csv"), @("--preset", "smoke.toml", "--input", "in.csv", "--output", "out.xlsx"), @("--preset", "smoke.toml", "--input", "out.xlsx", "--output", "again.csv"))) {
+            $p = Start-Process $exe.FullName -ArgumentList $a -PassThru -Wait -NoNewWindow -RedirectStandardOutput o.txt -RedirectStandardError e.txt
+            "== $a -> exit $($p.ExitCode)"; Get-Content o.txt, e.txt | Select-Object -First 30
+            if ($p.ExitCode) { $failed++ }
+          }
+          Get-Content out.csv, again.csv
+          if (-not (Test-Path out.xlsx)) { $failed++ }
+          $app = Start-Process $exe.FullName -ArgumentList "--debug" -PassThru
+          Start-Sleep 25
+          "window alive: " + (-not $app.HasExited) + ", title: " + (Get-Process -Id $app.Id -ErrorAction SilentlyContinue).MainWindowTitle
+          if ($app.HasExited) { $failed++ }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD\window.png")
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          Get-Content "$env:LOCALAPPDATA\flash-excel\logs\flash-excel.log" -Tail 40
+          exit $failed
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: nuitka-window
+          path: window.png
