@@ -78,7 +78,7 @@ def fetch_latest_release(timeout: float = _TIMEOUT_S) -> dict[str, Any]:
     """
     try:
         tag, url = _release_from_api(timeout)
-    except Exception as exc:  # noqa: BLE001 - whatever the reason, the page may answer
+    except Exception as exc:  # noqa: BLE001 - the page may still answer
         try:
             tag, url = _release_from_page(timeout)
         except Exception:  # noqa: BLE001 - the first error says more

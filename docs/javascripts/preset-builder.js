@@ -30,9 +30,9 @@ function tomlValue(value) {
   }
   if (Array.isArray(value)) {
     const items = value.map(tomlValue);
-    return value[0] instanceof Map
-      ? `[\n${items.map((item) => `  ${item},\n`).join("")}]`
-      : `[${items.join(", ")}]`;
+    if (!(value[0] instanceof Map)) return `[${items.join(", ")}]`;
+    const lines = items.map((item) => `  ${item},\n`);
+    return `[\n${lines.join("")}]`;
   }
   return typeof value === "string" ? tomlString(value) : String(value);
 }

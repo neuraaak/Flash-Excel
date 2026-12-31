@@ -103,7 +103,7 @@ def _call_within(seconds: float, function: Callable[[], Any]) -> Any:
     def run() -> None:
         try:
             future.set_result(function())
-        except BaseException as exc:  # noqa: BLE001 - raised again by result()
+        except Exception as exc:  # noqa: BLE001 - raised again by result()
             future.set_exception(exc)
 
     threading.Thread(target=run, daemon=True).start()
