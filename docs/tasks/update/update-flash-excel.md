@@ -23,7 +23,7 @@ The version number at the bottom right of the window shows the new version.
 Your presets, settings and output files are kept: they are stored outside the installation folder. See [Data locations](../../reference/data-locations.md).
 
 !!! note "No update link"
-    Without a link, you already have the latest version, or the check could not reach the update server. You can also install a new version by running its installer from the [Releases page](https://github.com/neuraaak/Flash-Excel/releases/latest).
+    Without a link or a message, you already have the latest version. When the footer shows **Update server unreachable**, select **Download the v<version> installer** next to **Repository**, if a newer version exists, and run the installer. All the installers are on the [Releases page](https://github.com/neuraaak/Flash-Excel/releases/latest).
 
 To check manually and see errors in a console, close Flash-Excel and run `Flash-Excel.exe update --debug` from a terminal. The command displays download progress and opens the same native installation window when an update is available. See [Manual update](../../reference/command-line.md#manual-update).
 

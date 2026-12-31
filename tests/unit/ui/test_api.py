@@ -1,11 +1,14 @@
+import sys
 import threading
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from flash_excel.core.models import DropColumnsStep, Preset, PresetMeta
 from flash_excel.presets.parser import load_preset
 from flash_excel.presets.store import save_preset
+from flash_excel.ui import api as api_module
 from flash_excel.ui.api import FlashExcelAPI
 
 
@@ -41,6 +44,48 @@ def test_check_update_not_frozen_reports_no_update(api):
         "ok": True,
         "data": {"available": False, "version": None, "error": None},
     }
+
+
+def _packaged(monkeypatch, get_latest_version):
+    """Run as the packaged app, with a stand-in for the generated update module."""
+    monkeypatch.setattr(api_module, "packaged_executable", lambda: Path("app.exe"))
+    monkeypatch.setitem(
+        sys.modules, "update", SimpleNamespace(get_latest_version=get_latest_version)
+    )
+
+
+@pytest.mark.parametrize("latest", ["9.9.9", None])
+def test_check_update_reports_what_the_server_offers(api, monkeypatch, latest):
+    _packaged(monkeypatch, lambda: latest)
+    assert api.check_update()["data"] == {
+        "available": latest is not None,
+        "version": latest,
+        "error": None,
+    }
+
+
+def test_check_update_reports_an_unreachable_server(api, monkeypatch):
+    def refused():
+        raise ConnectionError("proxy refused")
+
+    _packaged(monkeypatch, refused)
+    assert api.check_update()["data"] == {
+        "available": False,
+        "version": None,
+        "error": "proxy refused",
+    }
+
+
+def test_check_update_does_not_wait_for_a_silent_server(api, monkeypatch):
+    release = threading.Event()
+    _packaged(monkeypatch, release.wait)
+    monkeypatch.setattr(api_module, "_UPDATE_CHECK_TIMEOUT_S", 0.05)
+    try:
+        result = api.check_update()["data"]
+    finally:
+        release.set()
+    assert result["available"] is False
+    assert "no answer" in result["error"]
 
 
 def test_apply_update_not_frozen_returns_error(api):

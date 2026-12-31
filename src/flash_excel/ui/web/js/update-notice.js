@@ -1,22 +1,18 @@
-// What the footer says about updates, from the two checks the app runs:
-// eztuf (`update`, can install) and the latest GitHub release (`release`, can
-// only point to its page). Both arrive before this is called.
+// What the footer says about updates. eztuf (`update`) installs them. When it
+// failed, the latest GitHub release (`release`) tells whether there is a newer
+// installer to download by hand.
 
 /**
- * @param {{available: boolean, version: ?string, error: ?string}|null} update
+ * @param {{available: boolean, version: ?string, error: ?string, failed?: boolean}} update
+ *   `failed`: the check had worked, but installing did not.
  * @param {{newer: boolean, version: ?string, url: ?string, error: ?string}|null} release
- *   null when the call itself failed.
- * @returns {null | {kind: 'apply'|'release'|'unreachable', version?: string, url?: string, reason?: ?string}}
+ *   null until GitHub has answered, or when it was not asked.
+ * @returns {null | {kind: 'apply', version: string}
+ *   | {kind: 'unreachable'|'failed', reason: string, installer: ?{version: string, url: string}}}
  */
 export function updateNotice(update, release) {
-  if (update?.available) return { kind: 'apply', version: update.version };
-  if (release?.newer) {
-    // Shown when eztuf has nothing to install: in dev, or when its server is
-    // down. The reason says why the user has to download it by hand.
-    return { kind: 'release', version: release.version, url: release.url, reason: update?.error ?? null };
-  }
-  // eztuf failed but GitHub answered and has nothing newer: the app is up to
-  // date, so a warning would only be noise.
-  if (update?.error && (!release || release.error)) return { kind: 'unreachable', reason: update.error };
-  return null;
+  if (update.available) return { kind: 'apply', version: update.version };
+  if (!update.error) return null;
+  const installer = release?.newer ? { version: release.version, url: release.url } : null;
+  return { kind: update.failed ? 'failed' : 'unreachable', reason: update.error, installer };
 }

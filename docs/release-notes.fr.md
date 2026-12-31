@@ -16,6 +16,7 @@ Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récen
 
 - Les préréglages des versions antérieures à 1.3.0 sont désormais déplacés hors du dossier d'installation : un préréglage supprimé ne revient plus au démarrage suivant. Voir [Emplacements des données](reference/data-locations.md#presets-from-versions-before-130).
 - **Conversion de types** convertit de nouveau le texte en **Date** et en **Date et heure**.
+- Quand le serveur de mise à jour est injoignable, le pied de page l'indique toujours, en 20 secondes au plus, et propose un lien vers le nouvel installateur à côté de **Dépôt** si GitHub a une version plus récente. Une mise à jour qui échoue est signalée de la même façon. Voir [Mises à jour automatiques](concepts/automatic-updates.md).
 
 ## 1.7.0 — 2026-12-17 {#170-2026-12-17}
 

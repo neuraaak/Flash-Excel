@@ -16,6 +16,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 
 - Presets from versions before 1.3.0 are now moved out of the installation folder, so a preset you delete no longer comes back at the next start. See [Data locations](reference/data-locations.md#presets-from-versions-before-130).
 - **Type casting** converts text to **Date** and **Date & time** again.
+- When the update server cannot be reached, the footer always says so, within 20 seconds, and links to the new installer next to **Repository** when GitHub has a newer version. An update that fails is reported the same way. See [Automatic updates](concepts/automatic-updates.md).
 
 ## 1.7.0 — 2026-12-17
 

@@ -9,29 +9,28 @@ const LATEST = { newer: false, version: '1.6.1', url: 'u', error: null };
 const NEWER = { newer: true, version: '1.7.0', url: 'https://github.com/r/v1.7.0', error: null };
 const OFFLINE = { newer: false, version: null, url: null, error: 'offline' };
 
-test('an installable update wins over the release page', () => {
-  assert.deepEqual(updateNotice({ available: true, version: '1.7.0', error: null }, NEWER), { kind: 'apply', version: '1.7.0' });
+test('server reachable with a new version: it can be installed', () => {
+  assert.deepEqual(updateNotice({ available: true, version: '1.7.0', error: null }, null), { kind: 'apply', version: '1.7.0' });
 });
 
-test('a newer release is shown when eztuf has nothing to install', () => {
-  assert.deepEqual(updateNotice(NONE, NEWER), { kind: 'release', version: '1.7.0', url: NEWER.url, reason: null });
+test('server reachable and up to date: nothing to say', () => {
+  assert.equal(updateNotice(NONE, null), null);
 });
 
-test('a newer release says why when the update server is down', () => {
-  assert.equal(updateNotice(DOWN, NEWER).reason, 'timeout');
+test('server down with a newer release: both the failure and the installer', () => {
+  assert.deepEqual(updateNotice(DOWN, NEWER), {
+    kind: 'unreachable', reason: 'timeout', installer: { version: '1.7.0', url: NEWER.url },
+  });
 });
 
-test('server down but up to date on GitHub: nothing to say', () => {
-  assert.equal(updateNotice(DOWN, LATEST), null);
+test('server down without a newer release known: only the failure', () => {
+  for (const release of [LATEST, OFFLINE, null]) {
+    assert.deepEqual(updateNotice(DOWN, release), { kind: 'unreachable', reason: 'timeout', installer: null });
+  }
 });
 
-test('both checks failing reports the update server as unreachable', () => {
-  assert.deepEqual(updateNotice(DOWN, OFFLINE), { kind: 'unreachable', reason: 'timeout' });
-  assert.deepEqual(updateNotice(DOWN, null), { kind: 'unreachable', reason: 'timeout' });
-});
-
-test('up to date everywhere, or only GitHub offline: nothing to say', () => {
-  assert.equal(updateNotice(NONE, LATEST), null);
-  assert.equal(updateNotice(NONE, OFFLINE), null);
-  assert.equal(updateNotice(null, null), null);
+test('a failed installation is not reported as an unreachable server', () => {
+  const notice = updateNotice({ ...DOWN, failed: true }, NEWER);
+  assert.equal(notice.kind, 'failed');
+  assert.equal(notice.installer.version, '1.7.0');
 });

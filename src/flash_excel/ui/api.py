@@ -18,6 +18,8 @@ import sys
 import threading
 import time
 import traceback
+from collections.abc import Callable
+from concurrent.futures import Future
 from pathlib import Path
 from typing import Any
 
@@ -48,6 +50,9 @@ from flash_excel.ui.release_check import check_latest_release
 _step_adapter: TypeAdapter[Step] = TypeAdapter(Step)
 
 _NO_ACTIVE_WINDOW = "No active window"
+# Behind a proxy that drops packets, eztuf retries for up to two minutes: past
+# this delay, the footer reports the server as unreachable.
+_UPDATE_CHECK_TIMEOUT_S = 20.0
 # Logged when a stop request ends a run before its file is written.
 _RUN_STOPPED_LOG = {"level": "warn", "key": "log.run_stopped"}
 
@@ -86,6 +91,28 @@ def _ok(data: Any = None) -> dict:
 
 def _err(message: str) -> dict:
     return {"ok": False, "error": message}
+
+
+def _call_within(seconds: float, function: Callable[[], Any]) -> Any:
+    """Call ``function`` in a thread, and raise ``TimeoutError`` past the delay.
+
+    The thread is a daemon: a call that never ends does not keep the app open.
+    """
+    future: Future[Any] = Future()
+
+    def run() -> None:
+        try:
+            future.set_result(function())
+        except BaseException as exc:  # noqa: BLE001 - raised again by result()
+            future.set_exception(exc)
+
+    threading.Thread(target=run, daemon=True).start()
+    try:
+        return future.result(timeout=seconds)
+    except TimeoutError as exc:
+        if future.done():
+            raise
+        raise TimeoutError(f"no answer after {seconds:g} s") from exc
 
 
 class FlashExcelAPI:
@@ -130,14 +157,15 @@ class FlashExcelAPI:
         bundled at build time), so in dev (not packaged) this always reports no
         update. A failed check (offline, signature error, non-writable cache) is
         logged with a full traceback to the application log and surfaced via
-        the ``error`` field, but never raises.
+        the ``error`` field, but never raises. A server that does not answer
+        in time counts as a failed check.
         """
         if packaged_executable() is None:
             return _ok({"available": False, "version": None, "error": None})
         try:
             import update  # ty: ignore[import-not-found]  # generated at build time, bundled at the archive root
 
-            latest = update.get_latest_version()
+            latest = _call_within(_UPDATE_CHECK_TIMEOUT_S, update.get_latest_version)
             log("INFO", f"update check ok: current={__version__} latest={latest!r}")
             return _ok(
                 {"available": latest is not None, "version": latest, "error": None}
@@ -149,9 +177,9 @@ class FlashExcelAPI:
     def check_release(self) -> dict:
         """Compare the running version with the latest GitHub release.
 
-        Complements :meth:`check_update`: it works in dev and when the eztuf
-        server is unreachable, but only points to the release page, since
-        installing still goes through eztuf. Returns ``{"newer": bool,
+        The UI asks for it when :meth:`check_update` or :meth:`apply_update`
+        failed: it only points to the release page, where the user downloads
+        the installer. Returns ``{"newer": bool,
         "version": str | None, "url": str | None, "error": str | None}``.
         """
         result = check_latest_release()

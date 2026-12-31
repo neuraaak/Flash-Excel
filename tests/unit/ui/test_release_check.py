@@ -94,3 +94,26 @@ def test_offline_is_reported_not_raised(monkeypatch):
         "url": None,
         "error": "network unreachable",
     }
+
+
+def test_the_release_page_answers_when_the_api_does_not(monkeypatch):
+    page = "https://github.com/neuraaak/Flash-Excel/releases/tag/v1.7.0"
+
+    class Reply(io.BytesIO):
+        def geturl(self):
+            return page
+
+    def fake_urlopen(request, timeout):
+        assert timeout > 0
+        if request.full_url == release_check.LATEST_RELEASE_API:
+            raise OSError("rate limit exceeded")
+        assert request.full_url == release_check.LATEST_RELEASE_PAGE
+        return Reply()
+
+    monkeypatch.setattr(release_check.urllib.request, "urlopen", fake_urlopen)
+    assert check_latest_release("1.6.1") == {
+        "newer": True,
+        "version": "1.7.0",
+        "url": page,
+        "error": None,
+    }

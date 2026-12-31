@@ -286,14 +286,14 @@ Consultez [Planifier un préréglage](tasks/automate/schedule-a-preset.md).
 
 ## Le lien de mise à jour n'apparaît jamais, ou la mise à jour échoue {#the-update-link-never-appears-or-the-update-fails}
 
-**Symptôme** — Aucun lien **Mettre à jour vers v…** n'apparaît alors qu'une version plus récente existe, ou le sélectionner affiche **Mise à jour…** puis rien ne change.
+**Symptôme** — Le pied de page affiche **Serveur de mise à jour injoignable** au lieu du lien **Mettre à jour vers v…**, ou **Échec de la mise à jour** après la sélection de ce lien.
 
 **Cause** — Le serveur de mise à jour n'a pas pu être joint (pas de connexion internet, proxy ou pare-feu), ou la mise à jour téléchargée n'a pas passé la vérification de signature. Le journal enregistre *update check FAILED* ou *update apply FAILED* avec la raison.
 
 **Solution**
 
 1. Vérifiez votre connexion internet et redémarrez Flash-Excel : la vérification a lieu à chaque démarrage.
-2. Si l'échec persiste, téléchargez le dernier `Flash-Excel-<version>-setup.exe` depuis la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases) et lancez-le. Vos préréglages et paramètres sont conservés.
+2. Si l'échec persiste, sélectionnez **Télécharger l'installateur v…** à côté de **Dépôt** dans le pied de page, ou téléchargez le dernier `Flash-Excel-<version>-setup.exe` depuis la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases) et lancez-le. Vos préréglages et paramètres sont conservés.
 
 Consultez [Mises à jour automatiques](concepts/automatic-updates.md) et [Mettre à jour Flash-Excel](tasks/update/update-flash-excel.md).
 

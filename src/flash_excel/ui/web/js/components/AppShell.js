@@ -24,7 +24,6 @@ export default {
       update: { available: false, version: null, error: null },
       release: null,
       updating: false,
-      updateChecked: false,
       now: Date.now(),
     };
   },
@@ -70,7 +69,7 @@ export default {
   },
 
   computed: {
-    notice() { return this.updateChecked ? updateNotice(this.update, this.release) : null; },
+    notice() { return updateNotice(this.update, this.release); },
     t() {
       return this.i18n.t;
     },
@@ -97,28 +96,42 @@ export default {
       } catch (e) {
         console.debug("getVersion failed", e);
       }
-      // Both checks run together; the footer waits for the pair so it never
-      // flashes "unreachable" before GitHub has had its say.
-      const [update, release] = await Promise.allSettled([api.checkUpdate(), api.checkRelease()]);
-      if (update.status === "fulfilled") this.update = update.value;
-      else {
-        console.debug("checkUpdate failed", update.reason);
-        this.update = { available: false, version: null, error: String(update.reason?.message || update.reason) };
+      try {
+        this.update = await api.checkUpdate();
+      } catch (e) {
+        this._updateFailed(e);
       }
-      if (release.status === "fulfilled") this.release = release.value;
-      else console.debug("checkRelease failed", release.reason);
-      this.updateChecked = true;
+      if (this.update.error) await this._checkRelease();
+    },
+
+    _updateFailed(error) {
+      console.debug("update failed", error);
+      this.update = { available: false, version: null, error: String(error?.message || error) };
+    },
+
+    // Without the update server, GitHub says whether there is a new installer
+    // to download by hand.
+    async _checkRelease() {
+      try {
+        this.release = await api.checkRelease();
+      } catch (e) {
+        console.debug("checkRelease failed", e);
+      }
     },
 
     async applyUpdate() {
       if (this.updating) return;
       this.updating = true;
       try {
-        await api.applyUpdate();
-        // When the update applies, the app closes for the separate installer.
+        const { applied } = await api.applyUpdate();
+        // Applied: the app closes for the separate installer. Otherwise its
+        // window was closed, and the update can be started again.
+        if (!applied) this.updating = false;
       } catch (e) {
-        console.debug("applyUpdate failed", e);
         this.updating = false;
+        this._updateFailed(e);
+        this.update.failed = true;
+        await this._checkRelease();
       }
     },
   },
@@ -191,6 +204,10 @@ export default {
           <span>{{ t('footer.made_with') }} <span class="heart">&#10084;</span> {{ t('footer.by') }} Neuraaak</span>
           <span class="footer-dot">&#8226;</span>
           <a class="footer-link" href="https://github.com/neuraaak/Flash-Excel" target="_blank" rel="noopener">{{ t('footer.repository') }}</a>
+          <a v-if="notice?.installer" class="update-link" :href="notice.installer.url" target="_blank" rel="noopener"
+             :title="t('update.release_title')">
+            {{ t('update.release', { version: notice.installer.version }) }}
+          </a>
           <span class="footer-dot">&#8226;</span>
           <a class="footer-link" :href="docsUrl" target="_blank" rel="noopener">{{ t('footer.documentation') }}</a>
         </div>
@@ -204,12 +221,8 @@ export default {
              :title="t('update.to') + ' v' + notice.version">
             {{ updating ? t('update.updating') : t('update.to') + ' v' + notice.version }}
           </a>
-          <a v-else-if="notice?.kind === 'release'" class="update-link" :href="notice.url" target="_blank" rel="noopener"
-             :title="notice.reason ? t('update.release_manual') + ' (' + notice.reason + ')' : t('update.release_title')">
-            {{ t('update.release', { version: notice.version }) }}
-          </a>
-          <span v-else-if="notice?.kind === 'unreachable'" class="update-error" :title="notice.reason">
-            {{ t('update.unreachable') }}
+          <span v-else-if="notice" class="update-error" :title="notice.reason">
+            {{ t('update.' + notice.kind) }}
           </span>
           <span>v{{ version || '—' }}</span>
         </div>

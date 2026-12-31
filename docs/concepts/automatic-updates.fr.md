@@ -8,14 +8,13 @@ Flash-Excel se tient à jour depuis l'application. Vous n'avez pas besoin de té
 
 Quand une version plus récente est disponible, le coin inférieur droit de la fenêtre affiche **Mettre à jour vers v*X.Y.Z*** à côté du numéro de version actuel. Rien n'est installé tant que vous ne le sélectionnez pas. Quand aucune mise à jour n'est disponible, seul le numéro de version est affiché.
 
-En même temps, Flash-Excel consulte la dernière version publiée sur [GitHub](https://github.com/neuraaak/Flash-Excel/releases) et compare son numéro au vôtre. Cette seconde vérification couvre le cas où le serveur de mise à jour est injoignable :
+Quand le serveur de mise à jour est injoignable (pas de connexion internet, proxy ou pare-feu) ou ne répond pas en 20 secondes, le coin inférieur droit affiche **Serveur de mise à jour injoignable**. Survolez-le pour voir l'erreur. Flash-Excel consulte alors la dernière version publiée sur [GitHub](https://github.com/neuraaak/Flash-Excel/releases) et compare son numéro au vôtre :
 
-| Serveur de mise à jour | GitHub | Le coin inférieur droit affiche |
-| :--------------------- | :----- | :------------------------------ |
-| A une version plus récente | — | **Mettre à jour vers v*X.Y.Z*** : l'installe |
-| Injoignable | Version plus récente | **v*X.Y.Z* disponible** : ouvre la page de la version, pour télécharger l'installateur vous-même |
-| Injoignable | Même version que la vôtre | Seulement le numéro de version : vous êtes à jour |
-| Injoignable | Injoignable aussi | **Serveur de mise à jour injoignable**. Survolez-le pour voir l'erreur |
+| Serveur de mise à jour | GitHub | Le pied de page affiche |
+| :--- | :--- | :--- |
+| Joignable | Non consulté | **Mettre à jour vers v*X.Y.Z*** à côté de la version, ou seulement la version si vous êtes à jour |
+| Injoignable | Version plus récente | **Serveur de mise à jour injoignable**, et **Télécharger l'installateur v*X.Y.Z*** à côté du lien **Dépôt**. Il ouvre la page de la version |
+| Injoignable | Même version que la vôtre, ou injoignable aussi | **Serveur de mise à jour injoignable** |
 
 ## Comment une mise à jour est installée
 
@@ -37,7 +36,7 @@ Une mise à jour ne remplace que le dossier d'installation. Vos paramètres, pr�
 
 ## Quand les mises à jour automatiques ne s'appliquent pas
 
-Les mises à jour ne fonctionnent que dans l'application installée. Si une mise à jour échoue, la raison est écrite dans le journal de l'application, et vous pouvez toujours installer la dernière version à la main depuis la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases). Consultez [Dépannage](../troubleshooting.md#the-update-link-never-appears-or-the-update-fails).
+Les mises à jour ne fonctionnent que dans l'application installée. Si une mise à jour échoue, le pied de page affiche **Échec de la mise à jour** et le même lien vers l'installateur, et la raison est écrite dans le journal de l'application. Vous pouvez toujours installer la dernière version à la main depuis la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases). Consultez [Dépannage](../troubleshooting.md#the-update-link-never-appears-or-the-update-fails).
 
 ## ➡️ Étapes suivantes
 

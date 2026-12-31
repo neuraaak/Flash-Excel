@@ -284,14 +284,14 @@ See [Schedule a preset](tasks/automate/schedule-a-preset.md).
 
 ## The update link never appears, or the update fails {#the-update-link-never-appears-or-the-update-fails}
 
-**Symptom** — No **Update to v…** link appears although a newer version exists, or selecting it shows **Updating…** and then nothing changes.
+**Symptom** — The footer shows **Update server unreachable** instead of the **Update to v…** link, or **Update failed** after you select that link.
 
 **Cause** — The update server could not be reached (no internet connection, proxy or firewall), or the downloaded update did not pass the signature check. The log records *update check FAILED* or *update apply FAILED* with the reason.
 
 **Fix**
 
 1. Check your internet connection and restart Flash-Excel: the check runs at each start.
-2. If it still fails, download the latest `Flash-Excel-<version>-setup.exe` from the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases) and run it. Your presets and settings are kept.
+2. If it still fails, select **Download the v… installer** next to **Repository** in the footer, or download the latest `Flash-Excel-<version>-setup.exe` from the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases) and run it. Your presets and settings are kept.
 
 See [Automatic updates](concepts/automatic-updates.md) and [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
