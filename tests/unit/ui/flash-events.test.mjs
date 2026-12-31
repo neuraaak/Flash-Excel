@@ -17,7 +17,7 @@ test('every subscribed page receives the events pushed by Python', () => {
 
 test('an unsubscribed page stops receiving events', () => {
   const seen = [];
-  const stop = onFlashEvent(type => seen.push(type));
+  const stop = onFlashEvent((type) => seen.push(type));
   stop();
   globalThis.flashEvent('log', {});
   assert.deepEqual(seen, []);
@@ -26,8 +26,10 @@ test('an unsubscribed page stops receiving events', () => {
 test('a failing listener does not keep the event from the others', (t) => {
   t.mock.method(console, 'error', () => {});
   const seen = [];
-  const stopBad = onFlashEvent(() => { throw new Error('boom'); });
-  const stopGood = onFlashEvent(type => seen.push(type));
+  const stopBad = onFlashEvent(() => {
+    throw new Error('boom');
+  });
+  const stopGood = onFlashEvent((type) => seen.push(type));
   globalThis.flashEvent('done', {});
   assert.deepEqual(seen, ['done']);
   stopBad();
@@ -37,7 +39,7 @@ test('a failing listener does not keep the event from the others', (t) => {
 test('the Presets page still gets the dropped file once Processing is mounted', async () => {
   const { default: Presets } = await import('../../../src/flash_excel/ui/web/js/pages/Presets.js');
   const accepted = [];
-  const presets = { acceptFile: file => accepted.push(file) };
+  const presets = { acceptFile: (file) => accepted.push(file) };
   Presets.mounted.call(presets);
   // Processing mounts after Presets, as in index.html.
   const stopProcessing = onFlashEvent(() => {});

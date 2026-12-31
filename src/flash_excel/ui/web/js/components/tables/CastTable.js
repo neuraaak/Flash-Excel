@@ -3,39 +3,60 @@ const CAST_TYPES = ['string', 'int', 'float', 'bool', 'date', 'datetime'];
 
 export default defineComponent({
   name: 'CastTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
-  data() { return { rows: [], castTypes: CAST_TYPES }; },
+  data() {
+    return { rows: [], castTypes: CAST_TYPES };
+  },
   computed: {
-    usedCols() { return new Set(this.rows.map(r => r.col).filter(Boolean)); },
-    availableForNew() { return this.columns.filter(c => !this.usedCols.has(c)); },
+    usedCols() {
+      return new Set(this.rows.map((r) => r.col).filter(Boolean));
+    },
+    availableForNew() {
+      return this.columns.filter((c) => !this.usedCols.has(c));
+    },
   },
   watch: {
     payload: {
-      immediate: true, handler(v) {
+      immediate: true,
+      handler(v) {
         if (this._emitting) return;
         const casts = v.casts || {};
         const entries = Object.entries(casts);
         this.rows = entries.length ? entries.map(([col, type]) => ({ col, type })) : [];
-      }
+      },
     },
   },
   methods: {
-    typeLabel(ct) { return this.$t('cast.type_' + ct); },
+    typeLabel(ct) {
+      return this.$t('cast.type_' + ct);
+    },
     emit() {
       this._emitting = true;
       const casts = {};
-      for (const r of this.rows) { if (r.col) casts[r.col] = r.type; }
+      for (const r of this.rows) {
+        if (r.col) casts[r.col] = r.type;
+      }
       this.$emit('update:payload', { action: 'cast_types', casts });
-      this.$nextTick(() => { this._emitting = false; });
+      this.$nextTick(() => {
+        this._emitting = false;
+      });
     },
-    availableForRow(row) { return this.columns.filter(c => c === row.col || !this.usedCols.has(c)); },
+    availableForRow(row) {
+      return this.columns.filter((c) => c === row.col || !this.usedCols.has(c));
+    },
     addRow() {
       const next = this.availableForNew[0] || this.columns[0] || '';
       this.rows.push({ col: next, type: CAST_TYPES[0] });
       this.emit();
     },
-    removeRow(i) { this.rows.splice(i, 1); this.emit(); },
+    removeRow(i) {
+      this.rows.splice(i, 1);
+      this.emit();
+    },
   },
   template: `
     <div>

@@ -53,9 +53,7 @@ function mountAppDemo(demo, signal) {
   function render() {
     const index = screens.findLastIndex(({ start }) => start <= elapsed);
     const { image, start, end, click, text } = screens[index];
-    images.forEach((item, position) =>
-      item.toggleAttribute("data-current", position === image),
-    );
+    images.forEach((item, position) => item.toggleAttribute("data-current", position === image));
     if (caption.textContent !== text) caption.textContent = text;
 
     // The pointer leaves the last click, and reaches the next one in time for
@@ -103,34 +101,49 @@ function mountAppDemo(demo, signal) {
   }
 
   button.addEventListener("click", () => (frame ? pause() : play()), { signal });
-  progress.addEventListener("input", () => {
-    elapsed = Number(progress.value);
-    pause();
-  }, { signal });
+  progress.addEventListener(
+    "input",
+    () => {
+      elapsed = Number(progress.value);
+      pause();
+    },
+    { signal },
+  );
   // An arrow key moves by one screen: a tenth of a second is not noticeable.
-  progress.addEventListener("keydown", (event) => {
-    const forward = ["ArrowRight", "ArrowUp"].includes(event.key);
-    if (!forward && !["ArrowLeft", "ArrowDown"].includes(event.key)) return;
-    event.preventDefault();
-    elapsed = forward
-      ? screens.find(({ start }) => start > elapsed)?.start ?? duration
-      : screens.findLast(({ start }) => start < elapsed)?.start ?? 0;
-    pause();
-  }, { signal });
+  progress.addEventListener(
+    "keydown",
+    (event) => {
+      const forward = ["ArrowRight", "ArrowUp"].includes(event.key);
+      if (!forward && !["ArrowLeft", "ArrowDown"].includes(event.key)) return;
+      event.preventDefault();
+      elapsed = forward
+        ? (screens.find(({ start }) => start > elapsed)?.start ?? duration)
+        : (screens.findLast(({ start }) => start < elapsed)?.start ?? 0);
+      pause();
+    },
+    { signal },
+  );
   chapterButtons.forEach((chapter, index) =>
-    chapter.addEventListener("click", () => {
-      elapsed = chapters[index].start;
-      play();
-    }, { signal }),
+    chapter.addEventListener(
+      "click",
+      () => {
+        elapsed = chapters[index].start;
+        play();
+      },
+      { signal },
+    ),
   );
 
   // Start once, when the reader reaches the demo.
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
-      observer.disconnect();
-      if (!frame && elapsed >= duration) play();
-    }
-  }, { threshold: 0.4 });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        if (!frame && elapsed >= duration) play();
+      }
+    },
+    { threshold: 0.4 },
+  );
   observer.observe(demo);
   render();
 

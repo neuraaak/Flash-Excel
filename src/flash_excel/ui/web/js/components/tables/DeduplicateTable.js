@@ -1,24 +1,41 @@
 import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 export default defineComponent({
   name: 'DeduplicateTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
   computed: {
-    keep() { return this.payload.keep || 'first'; },
-    subset() { return this.payload.subset || []; },
+    keep() {
+      return this.payload.keep || 'first';
+    },
+    subset() {
+      return this.payload.subset || [];
+    },
     effectiveColumns() {
       return this.columns.length ? this.columns : this.subset;
     },
   },
   methods: {
-    isOn(col) { return this.subset.includes(col); },
-    emit(subset, keep) { this.$emit('update:payload', { action: 'deduplicate_rows', subset, keep }); },
+    isOn(col) {
+      return this.subset.includes(col);
+    },
+    emit(subset, keep) {
+      this.$emit('update:payload', { action: 'deduplicate_rows', subset, keep });
+    },
     toggle(col) {
       const set = new Set(this.subset);
-      if (set.has(col)) set.delete(col); else set.add(col);
-      this.emit(this.effectiveColumns.filter(c => set.has(c)), this.keep);
+      if (set.has(col)) set.delete(col);
+      else set.add(col);
+      this.emit(
+        this.effectiveColumns.filter((c) => set.has(c)),
+        this.keep,
+      );
     },
-    setKeep(v) { this.emit(this.subset, v); },
+    setKeep(v) {
+      this.emit(this.subset, v);
+    },
   },
   template: `
     <div>

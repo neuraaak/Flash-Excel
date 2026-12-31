@@ -7,9 +7,18 @@
 // (core/models.py); the relative order of the pre-existing steps is left as it
 // was, since it decides the execution order of every preset saved from the UI.
 export const STEP_ACTIONS = [
-  'rename_columns', 'select_columns', 'drop_columns', 'cast_types',
-  'replace_values', 'clean_text', 'fill_nulls', 'add_computed_column',
-  'filter_rows', 'deduplicate_rows', 'sort_rows', 'reorder_columns',
+  'rename_columns',
+  'select_columns',
+  'drop_columns',
+  'cast_types',
+  'replace_values',
+  'clean_text',
+  'fill_nulls',
+  'add_computed_column',
+  'filter_rows',
+  'deduplicate_rows',
+  'sort_rows',
+  'reorder_columns',
 ];
 
 const STEP_I18N_KEYS = {

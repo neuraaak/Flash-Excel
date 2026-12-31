@@ -1,11 +1,14 @@
 import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 export default defineComponent({
   name: 'DropTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
   computed: {
     effectiveColumns() {
-      return this.columns.length ? this.columns : (this.payload.columns || []);
+      return this.columns.length ? this.columns : this.payload.columns || [];
     },
     // Unlike select_columns, the default is an empty selection: an unconfigured
     // step must drop nothing.
@@ -15,11 +18,14 @@ export default defineComponent({
     },
   },
   methods: {
-    isOn(col) { return this.dropped.includes(col); },
+    isOn(col) {
+      return this.dropped.includes(col);
+    },
     toggle(col) {
       const set = new Set(this.dropped);
-      if (set.has(col)) set.delete(col); else set.add(col);
-      const cols = this.effectiveColumns.filter(c => set.has(c));
+      if (set.has(col)) set.delete(col);
+      else set.add(col);
+      const cols = this.effectiveColumns.filter((c) => set.has(c));
       this.$emit('update:payload', { action: 'drop_columns', columns: cols });
     },
   },

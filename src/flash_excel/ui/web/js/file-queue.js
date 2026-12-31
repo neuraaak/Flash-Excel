@@ -4,7 +4,7 @@
 
 /** @typedef {{ path: string, columns?: any[] }} QueuedFile */
 
-const keyOf = file => String(file.path).toLowerCase();
+const keyOf = (file) => String(file.path).toLowerCase();
 
 /**
  * Append the files not already in the list.
@@ -19,7 +19,10 @@ export function mergeFiles(current, incoming) {
   let dupes = 0;
   for (const file of incoming) {
     const key = keyOf(file);
-    if (seen.has(key)) { dupes++; continue; }
+    if (seen.has(key)) {
+      dupes++;
+      continue;
+    }
     seen.add(key);
     added.push(file);
   }

@@ -3,28 +3,41 @@ const STRATEGIES = ['value', 'forward', 'backward'];
 
 export default defineComponent({
   name: 'FillTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
-  data() { return { strategies: STRATEGIES, draftValue: '' }; },
+  data() {
+    return { strategies: STRATEGIES, draftValue: '' };
+  },
   computed: {
     effectiveColumns() {
-      return this.columns.length ? this.columns : (this.payload.columns || []);
+      return this.columns.length ? this.columns : this.payload.columns || [];
     },
     selected() {
       const s = this.payload.columns;
       return Array.isArray(s) ? s : [];
     },
-    strategy() { return this.payload.strategy || 'value'; },
+    strategy() {
+      return this.payload.strategy || 'value';
+    },
   },
   watch: {
     payload: {
       immediate: true,
-      handler(v) { this.draftValue = v.value ?? ''; },
+      handler(v) {
+        this.draftValue = v.value ?? '';
+      },
     },
   },
   methods: {
-    isOn(col) { return this.selected.includes(col); },
-    strategyLabel(s) { return this.$t('fill.strategy_' + s); },
+    isOn(col) {
+      return this.selected.includes(col);
+    },
+    strategyLabel(s) {
+      return this.$t('fill.strategy_' + s);
+    },
     // The model requires `value` when strategy is "value", and ignores it
     // otherwise: send null rather than an empty string for the other two.
     emit(columns, strategy, value) {
@@ -37,11 +50,20 @@ export default defineComponent({
     },
     toggle(col) {
       const set = new Set(this.selected);
-      if (set.has(col)) set.delete(col); else set.add(col);
-      this.emit(this.effectiveColumns.filter(c => set.has(c)), this.strategy, this.draftValue);
+      if (set.has(col)) set.delete(col);
+      else set.add(col);
+      this.emit(
+        this.effectiveColumns.filter((c) => set.has(c)),
+        this.strategy,
+        this.draftValue,
+      );
     },
-    setStrategy(s) { this.emit(this.selected, s, this.draftValue); },
-    onValue() { this.emit(this.selected, this.strategy, this.draftValue); },
+    setStrategy(s) {
+      this.emit(this.selected, s, this.draftValue);
+    },
+    onValue() {
+      this.emit(this.selected, this.strategy, this.draftValue);
+    },
   },
   template: `
     <div>

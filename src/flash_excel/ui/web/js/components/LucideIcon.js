@@ -13,8 +13,8 @@ import { ICONS } from '../vendor/icons.js';
 export default defineComponent({
   name: 'LucideIcon',
   props: {
-    name:   { type: String, required: true },
-    size:   { type: [Number, String], default: 16 },
+    name: { type: String, required: true },
+    size: { type: [Number, String], default: 16 },
     stroke: { type: [Number, String], default: 1.7 },
   },
   computed: {

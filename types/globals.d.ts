@@ -6,7 +6,12 @@ declare global {
   // Injected by pywebview; every method answers with the {ok, data|error} dict
   // of FlashExcelAPI (ui/api.py).
   var pywebview:
-    | { api?: Record<string, (...args: unknown[]) => Promise<{ ok: boolean; data?: any; error?: string }>> }
+    | {
+        api?: Record<
+          string,
+          (...args: unknown[]) => Promise<{ ok: boolean; data?: any; error?: string }>
+        >;
+      }
     | undefined;
   // Called by Python for every run event (FlashExcelAPI._push).
   var flashEvent: ((type: string, data: any) => void) | undefined;

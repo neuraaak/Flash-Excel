@@ -1,23 +1,34 @@
 import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 export default defineComponent({
   name: 'RenameTable',
-  props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
+  props: {
+    columns: { type: Array, default: () => [] },
+    payload: { type: Object, default: () => ({}) },
+  },
   emits: ['update:payload'],
-  data() { return { rows: [] }; },
+  data() {
+    return { rows: [] };
+  },
   watch: {
-    payload: { immediate: true, handler(v) {
-      if (this._emitting) return;
-      const mapping = v.mapping || {};
-      const entries = Object.entries(mapping);
-      this.rows = entries.length ? entries.map(([src, val]) => ({ src, val })) : [];
-    }},
+    payload: {
+      immediate: true,
+      handler(v) {
+        if (this._emitting) return;
+        const mapping = v.mapping || {};
+        const entries = Object.entries(mapping);
+        this.rows = entries.length ? entries.map(([src, val]) => ({ src, val })) : [];
+      },
+    },
   },
   computed: {
     // Columns already assigned to an existing rule
-    usedSources() { return new Set(this.rows.map(r => r.src).filter(Boolean)); },
+    usedSources() {
+      return new Set(this.rows.map((r) => r.src).filter(Boolean));
+    },
     // Duplicate targets: targets appearing more than once
     duplicateTargets() {
-      const seen = {}, dupes = new Set();
+      const seen = {},
+        dupes = new Set();
       for (const r of this.rows) {
         const v = r.val.trim();
         if (!v) continue;
@@ -27,26 +38,35 @@ export default defineComponent({
       return dupes;
     },
     // Columns available for a new rule
-    availableForNew() { return this.columns.filter(c => !this.usedSources.has(c)); },
+    availableForNew() {
+      return this.columns.filter((c) => !this.usedSources.has(c));
+    },
   },
   methods: {
     emit() {
       this._emitting = true;
       const mapping = {};
-      for (const r of this.rows) { if (r.src && r.val.trim()) mapping[r.src] = r.val.trim(); }
+      for (const r of this.rows) {
+        if (r.src && r.val.trim()) mapping[r.src] = r.val.trim();
+      }
       this.$emit('update:payload', { action: 'rename_columns', mapping });
-      this.$nextTick(() => { this._emitting = false; });
+      this.$nextTick(() => {
+        this._emitting = false;
+      });
     },
     // Columns available to an existing row (its own source included)
     availableForRow(row) {
-      return this.columns.filter(c => c === row.src || !this.usedSources.has(c));
+      return this.columns.filter((c) => c === row.src || !this.usedSources.has(c));
     },
     addRow() {
       const next = this.availableForNew[0] || this.columns[0] || '';
       this.rows.push({ src: next, val: '' });
       this.emit();
     },
-    removeRow(i) { this.rows.splice(i, 1); this.emit(); },
+    removeRow(i) {
+      this.rows.splice(i, 1);
+      this.emit();
+    },
   },
   template: `
     <div>

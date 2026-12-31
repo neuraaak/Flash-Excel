@@ -11,6 +11,6 @@ export function outputName(sourceName, format, pattern) {
   const dot = sourceName.lastIndexOf('.');
   const stem = dot > 0 ? sourceName.slice(0, dot) : sourceName;
   const sourceExt = dot > 0 ? sourceName.slice(dot + 1) : '';
-  const extension = format === 'keep' ? (sourceExt || 'xlsx') : format;
+  const extension = format === 'keep' ? sourceExt || 'xlsx' : format;
   return `${pattern.replaceAll('{name}', stem)}.${extension}`;
 }

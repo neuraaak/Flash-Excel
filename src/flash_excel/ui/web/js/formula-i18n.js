@@ -25,8 +25,8 @@ export const FUNCTIONS = [
   { name: 'SI', en: 'IF', cat: 'logic', args: 'cond, then, else', argsFr: 'cond, alors, sinon' },
 ];
 
-const TO_FR = new Map(FUNCTIONS.map(f => [f.en, f.name]));
-const TO_EN = new Map(FUNCTIONS.map(f => [f.name, f.en]));
+const TO_FR = new Map(FUNCTIONS.map((f) => [f.en, f.name]));
+const TO_EN = new Map(FUNCTIONS.map((f) => [f.name, f.en]));
 
 /** The function's name as typed in the given locale. */
 export function fnName(fn, locale) {
@@ -35,12 +35,12 @@ export function fnName(fn, locale) {
 
 /** The name shown on a chip: AUJOURD'HUI reads better than AUJOURD_HUI. */
 export function fnLabel(fn, locale) {
-  return locale === 'fr' ? (fn.label || fn.name) : fn.en;
+  return locale === 'fr' ? fn.label || fn.name : fn.en;
 }
 
 /** The call signature shown as a hint, e.g. "LEFT(col, n)". */
 export function fnHint(fn, locale) {
-  const args = locale === 'fr' ? (fn.argsFr || fn.args) : fn.args;
+  const args = locale === 'fr' ? fn.argsFr || fn.args : fn.args;
   return `${fnName(fn, locale)}(${args})`;
 }
 
