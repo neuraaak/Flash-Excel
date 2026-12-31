@@ -1,0 +1,192 @@
+/* Flash-Excel theme: what differs from the ez* sites (see ez-base.css). */
+
+:root {
+  --ez-primary: #1f6fd0;
+  --ez-secondary: #7048e8;
+  --ez-button: linear-gradient(100deg, #1c64bd, #6741d9);
+  --ez-terminal-accent: #96cd32;
+}
+
+[data-md-color-scheme="slate"] {
+  --ez-primary: #4dabf7;
+  --ez-secondary: #b197fc;
+}
+
+/* ---- Hero background ---- */
+
+/* A worksheet around the title: the mask keeps its lines away from the text. */
+.ez-hero::before {
+  background-image:
+    linear-gradient(var(--ez-primary) 0.05rem, transparent 0.05rem),
+    linear-gradient(90deg, var(--ez-primary) 0.05rem, transparent 0.05rem);
+  background-position: 50% 0;
+  background-size: 6rem 1.6rem;
+  content: "";
+  inset: 0;
+  mask-image:
+    linear-gradient(100deg, #0005 40%, #000 50%, #0005 60%),
+    radial-gradient(farthest-side, #000 50%, transparent),
+    radial-gradient(26rem 12rem at 50% 50%, #0000 55%, #000);
+  mask-composite: intersect;
+  mask-position: 50% 0, 0 0, 0 0;
+  mask-size: 300% 100%, 100% 100%, 100% 100%;
+  opacity: 0.45;
+  position: absolute;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ez-hero::before {
+    animation: ez-read 9s linear infinite;
+  }
+}
+
+@keyframes ez-read {
+  from { mask-position: 100% 0, 0 0, 0 0; }
+  to { mask-position: 0 0, 0 0, 0 0; }
+}
+
+/* The logo has its own dark background. */
+.ez-hero__logo {
+  border-radius: 1rem;
+}
+
+/* ---- Recorded application ---- */
+
+.ez-demo__screen {
+  position: relative;
+}
+
+.md-typeset .ez-demo__screen p {
+  display: grid;
+  margin: 0;
+}
+
+.md-typeset .ez-demo__screen img {
+  display: block;
+  grid-area: 1 / 1;
+  height: auto;
+  width: 100%;
+}
+
+/* Only the last screen without the script, only the current one with it. All of
+   them stay laid out, so that a change of screen loads nothing. */
+.ez-demo:not([data-mounted]) .ez-demo__screen img:not(:last-of-type),
+.ez-demo[data-mounted] .ez-demo__screen img:not([data-current]) {
+  visibility: hidden;
+}
+
+.md-typeset .ez-demo .ez-window {
+  margin-bottom: 0.8rem;
+}
+
+.md-typeset .ez-demo figcaption {
+  font-size: 0.72rem;
+}
+
+.ez-demo__pointer {
+  background-color: #fff;
+  border: 0.1rem solid #1b1826;
+  border-radius: 50%;
+  box-shadow: 0 0.1rem 0.4rem #0006;
+  height: 1rem;
+  pointer-events: none;
+  position: absolute;
+  translate: -50% -50%;
+  width: 1rem;
+}
+
+.ez-demo__pointer[data-click] {
+  box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--ez-terminal-accent) 60%, transparent);
+  scale: 0.8;
+}
+
+/* ---- Preset builder ---- */
+
+/* The steps are many: chips that wrap, instead of one segmented control. */
+.ez-generator__steps .ez-choices {
+  background-color: transparent;
+  gap: 0.35rem;
+  padding: 0;
+}
+
+.ez-generator__steps .ez-choices label {
+  flex: none;
+}
+
+.ez-generator__steps .ez-choices span {
+  border: 0.05rem solid var(--ez-line);
+  border-radius: 1rem;
+  padding: 0.3rem 0.75rem;
+}
+
+.ez-generator__steps .ez-choices label:hover span {
+  border-color: var(--ez-primary);
+}
+
+.ez-generator__steps .ez-choices :checked + span {
+  background-color: color-mix(in srgb, var(--ez-primary) 12%, transparent);
+  border-color: var(--ez-primary);
+  box-shadow: none;
+}
+
+.ez-rows > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ez-rows__row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.ez-rows__row :is(input, select) {
+  background-color: var(--md-default-bg-color);
+  border: 0.05rem solid var(--md-default-fg-color--light);
+  border-radius: 0.4rem;
+  color: var(--md-default-fg-color);
+  flex: 1 1 0;
+  font: 0.66rem var(--md-code-font-family, monospace);
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+}
+
+.ez-rows__row ::placeholder {
+  color: var(--md-default-fg-color--light);
+}
+
+.ez-rows button {
+  border: 0.05rem solid var(--ez-line);
+  border-radius: 0.4rem;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+  font-size: 0.66rem;
+  min-width: 1.8rem;
+  padding: 0.35rem 0.6rem;
+}
+
+.ez-rows > button {
+  margin-top: 0.4rem;
+}
+
+.ez-rows button:hover {
+  border-color: var(--ez-primary);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .ez-generator__result > .md-button {
+  font-size: 0.68rem;
+  justify-self: start;
+  padding: 0.45em 1.2em;
+}
+
+/* Four cells do not fit side by side on a phone. */
+@container (max-width: 30rem) {
+  .ez-rows__row {
+    flex-wrap: wrap;
+  }
+
+  .ez-rows__row :is(input, select) {
+    flex-basis: 40%;
+  }
+}
