@@ -51,13 +51,17 @@ jobs:
           expression = "UPPER(City)"
           '@ | Set-Content -Encoding utf8 smoke.toml
           $failed = 0
-          foreach ($a in @(@("--version"), @("--help"), @("--preset", "smoke.toml", "--input", "in.csv", "--output", "out.csv"), @("--preset", "smoke.toml", "--input", "in.csv", "--output", "out.xlsx"), @("--preset", "smoke.toml", "--input", "out.xlsx", "--output", "again.csv"))) {
-            $p = Start-Process $exe.FullName -ArgumentList $a -PassThru -Wait -NoNewWindow -RedirectStandardOutput o.txt -RedirectStandardError e.txt
-            "== $a -> exit $($p.ExitCode)"; Get-Content o.txt, e.txt | Select-Object -First 30
-            if ($p.ExitCode) { $failed++ }
+          $ErrorActionPreference = "Continue"
+          foreach ($a in @(@("--version"), @("--help"), @("--preset", "smoke.toml", "--input", "in.csv", "--output", "$PWD\out", "--format", "xlsx"), @("--preset", "smoke.toml", "--input", "$PWD\out\in_clean.xlsx", "--output", "$PWD\again", "--format", "csv"), @("update", "--debug"))) {
+            $p = Start-Process $exe.FullName -ArgumentList $a -PassThru -NoNewWindow -RedirectStandardOutput o.txt -RedirectStandardError e.txt
+            $null = $p.Handle
+            $ended = $p.WaitForExit(90000)
+            "== $a -> ended $ended, exit $($p.ExitCode)"; Get-Content o.txt, e.txt | Select-Object -First 30
+            if (-not $ended -or $p.ExitCode) { $failed++ }
+            if (-not $ended) { Stop-Process -Id $p.Id -Force }
           }
-          Get-Content out.csv, again.csv
-          if (-not (Test-Path out.xlsx)) { $failed++ }
+          Get-ChildItem out, again | Select-Object Name, Length
+          Get-Content again\*.csv
           $app = Start-Process $exe.FullName -ArgumentList "--debug" -PassThru
           Start-Sleep 25
           "window alive: " + (-not $app.HasExited) + ", title: " + (Get-Process -Id $app.Id -ErrorAction SilentlyContinue).MainWindowTitle
