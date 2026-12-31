@@ -2,7 +2,7 @@
 
 What changed for you in each version of Flash-Excel, newest first. Installers for every version are on the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases). To install the latest one, see [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
-## Unreleased
+## 1.8.0 — 2026-12-31
 
 ### New
 
@@ -12,6 +12,7 @@ What changed for you in each version of Flash-Excel, newest first. Installers fo
 
 - The update window has a new compact design with the Flash-Excel icon and colours. It follows the language and the light or dark theme of Windows.
 - The interface writes real singulars and plurals (`1 file`, `2 files`), and **Settings** shows each language in its own name.
+- Flash-Excel is now compiled to native code.
 
 ### Fixed
 
