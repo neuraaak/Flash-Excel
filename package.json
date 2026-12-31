@@ -13,7 +13,7 @@
     "test": "node --test \"tests/**/*.test.mjs\""
   },
   "dependencies": {
-    "vue": "3.4.21",
+    "vue": "3.5.48",
     "vue-i18n": "11.7.3"
   },
   "devDependencies": {

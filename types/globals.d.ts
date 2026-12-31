@@ -26,8 +26,13 @@ declare module 'vue' {
     // Provided by the root component in index.html.
     showToast(message: string, type?: string): void;
     runStatus: ReturnType<typeof createRunStatus>;
-    // Set in mounted(), outside data(): they must not be reactive.
+    // Set on the instance, outside data(): they must not be reactive.
     stopFlashEvents?: () => void;
     addNoteTimer?: ReturnType<typeof setTimeout>;
+    // AppShell: resize observer and clock of the footer.
+    _ro?: ResizeObserver;
+    _clock?: ReturnType<typeof setInterval>;
+    // Step tables: set while a table emits its own payload.
+    _emitting?: boolean;
   }
 }
