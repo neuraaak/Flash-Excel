@@ -26,8 +26,8 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for f in "$RUNNER_TEMP" "$TEMP" "$TMP"; do ls -t "$f"/ezcompiler-nuitka-*.log 2>/dev/null; done | sort -u | head -1 | xargs -r tail -n 60
-          find dist -maxdepth 3 | head -60
+          for f in "$RUNNER_TEMP" "$TEMP" "$TMP"; do ls -t "$f"/ezcompiler-nuitka-*.log 2>/dev/null; done | sort -u | head -1 | xargs -r tail -n 60 || true
+          find dist -maxdepth 2 | head -60 || true
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
