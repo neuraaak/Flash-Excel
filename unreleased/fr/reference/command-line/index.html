@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2825,7 +2848,7 @@
 
 
 <h1 id="ligne-de-commande">Ligne de commande<a class="headerlink" href="#ligne-de-commande" title="Anchor link to this section">&para;</a></h1>
-<p>Flash-Excel peut appliquer un préréglage sans ouvrir sa fenêtre. C'est ce qu'utilisent les lanceurs et les tâches planifiées, et vous pouvez l'appeler vous-même depuis une invite de commandes, un fichier batch ou un autre outil. Pour un guide pas à pas, consultez <a href="../../tasks/automate/run-from-the-command-line/">Lancer en ligne de commande</a>.</p>
+<p>Flash-Excel peut appliquer un préréglage sans ouvrir sa fenêtre. C'est ce qu'utilisent les lanceurs et les tâches planifiées, et vous pouvez l'appeler vous-même depuis une invite de commandes, un fichier batch ou un autre outil. Pour un guide pas à pas, consultez <a data-preview="" href="../../tasks/automate/run-from-the-command-line/">Lancer en ligne de commande</a>.</p>
 <h2 id="syntax">Syntaxe<a class="headerlink" href="#syntax" title="Anchor link to this section">&para;</a></h2>
 <div class="language-bat highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Flash-Excel.exe --preset <span class="p">&lt;</span>preset.toml<span class="p">&gt;</span> --input <span class="p">&lt;</span>fichier<span class="p">&gt;</span> [<span class="p">&lt;</span>fichier<span class="p">&gt;</span> …] [--output <span class="p">&lt;</span>dossier<span class="p">&gt;</span>] [--format keep<span class="p">|</span>xlsx<span class="p">|</span>csv<span class="p">|</span>parquet] [--pattern <span class="p">&lt;</span>modèle<span class="p">&gt;</span>] [--debug]
 </span></code></pre></div>
@@ -2905,14 +2928,14 @@
 <p>La mise à jour exige une version installée. Le code de sortie <code>0</code> indique qu'aucune version plus récente n'a été trouvée ou que l'installateur natif a accepté la mise à jour. Le code <code>1</code> indique un échec de vérification, de téléchargement ou d'installation, ou une annulation. L'absence de l'installateur Rust est une erreur ; cette commande ne bascule pas sur un installateur en console.</p>
 <h3 id="output-file-names">Noms des fichiers de sortie<a class="headerlink" href="#output-file-names" title="Anchor link to this section">&para;</a></h3>
 <p>Avec les valeurs par défaut, <code>C:\Data\ventes.xlsx</code> donne <code>Documents\flash-excel\output\ventes_clean.xlsx</code>. Un fichier existant de même nom est remplacé.</p>
-<p><code>keep</code> reprend l'extension du fichier source. Cela fonctionne pour les sources <code>.xlsx</code> et <code>.csv</code>. Pour les sources <code>.xls</code> et <code>.xlsm</code>, Flash-Excel ne sait pas écrire ce format et le fichier échoue avec <em>Unsupported format: 'xls'</em> : passez <code>--format xlsx</code>. Consultez <a href="../file-formats/">Formats de fichier</a>.</p>
+<p><code>keep</code> reprend l'extension du fichier source. Cela fonctionne pour les sources <code>.xlsx</code> et <code>.csv</code>. Pour les sources <code>.xls</code> et <code>.xlsm</code>, Flash-Excel ne sait pas écrire ce format et le fichier échoue avec <em>Unsupported format: 'xls'</em> : passez <code>--format xlsx</code>. Consultez <a data-preview="" href="../file-formats/">Formats de fichier</a>.</p>
 <h3 id="settings-used-from-the-app">Paramètres repris de l'application<a class="headerlink" href="#settings-used-from-the-app" title="Anchor link to this section">&para;</a></h3>
 <p>Une exécution en ligne de commande utilise les paramètres enregistrés dans l'application :</p>
 <ul>
 <li>les réglages <strong>Sortie CSV</strong> (<strong>Séparateur de colonnes</strong> et <strong>Séparateur décimal</strong>) pour les fichiers CSV produits ;</li>
 <li>la <strong>Langue</strong>, pour les libellés vrai/faux des fichiers Excel produits (<code>True</code>/<code>False</code> en anglais, <code>VRAI</code>/<code>FAUX</code> en français).</li>
 </ul>
-<p>Les options <code>[meta]</code> du préréglage lui-même décident de la lecture des fichiers sources CSV. Consultez <a href="../settings/">Paramètres</a> et <a href="../preset-file/">Fichier de préréglage</a>.</p>
+<p>Les options <code>[meta]</code> du préréglage lui-même décident de la lecture des fichiers sources CSV. Consultez <a data-preview="" href="../settings/">Paramètres</a> et <a data-preview="" href="../preset-file/">Fichier de préréglage</a>.</p>
 <h2 id="behaviour">Comportement<a class="headerlink" href="#behaviour" title="Anchor link to this section">&para;</a></h2>
 <ul>
 <li>Les fichiers sont traités l'un après l'autre, dans l'ordre indiqué.</li>
@@ -2920,7 +2943,7 @@
 <li>Si le préréglage lui-même ne peut pas être chargé, rien n'est traité.</li>
 </ul>
 <h3 id="messages">Messages<a class="headerlink" href="#messages" title="Anchor link to this section">&para;</a></h3>
-<p>Pour chaque fichier, une ligne (en anglais) est affichée et écrite dans le <a href="../data-locations/#logs">fichier journal</a> :</p>
+<p>Pour chaque fichier, une ligne (en anglais) est affichée et écrite dans le <a data-preview="" href="../data-locations/#logs">fichier journal</a> :</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ventes.xlsx -&gt; C:\Users\moi\Documents\flash-excel\output\ventes_clean.xlsx (1250 rows)
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>mars.csv FAILED: No such file or directory (os error 2): ...
 </span></code></pre></div>
@@ -2971,8 +2994,8 @@
 </span></code></pre></div>
 <h2 id="related">Voir aussi<a class="headerlink" href="#related" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../tasks/automate/run-from-the-command-line/">Lancer en ligne de commande</a></li>
-<li><a href="../../tasks/automate/schedule-a-preset/">Planifier un préréglage</a> et <a href="../../tasks/automate/create-a-launcher/">Créer un lanceur</a> — tous deux appellent cette ligne de commande pour vous.</li>
+<li><a data-preview="" href="../../tasks/automate/run-from-the-command-line/">Lancer en ligne de commande</a></li>
+<li><a data-preview="" href="../../tasks/automate/schedule-a-preset/">Planifier un préréglage</a> et <a data-preview="" href="../../tasks/automate/create-a-launcher/">Créer un lanceur</a> — tous deux appellent cette ligne de commande pour vous.</li>
 </ul>
 
 
@@ -3087,6 +3110,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -3095,10 +3121,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

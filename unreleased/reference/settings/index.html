@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    What is new in each version is in the
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/release-notes/">release notes</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Download the latest version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2670,7 +2693,7 @@
 
 <h1 id="settings">Settings<a class="headerlink" href="#settings" title="Anchor link to this section">&para;</a></h1>
 <p>Open the settings with <strong>Settings</strong> in the sidebar. Theme, language and CSV changes apply and are saved as soon as you select them. A read-only preset source is saved only when you select <strong>Save</strong> in its dialog. Close the window with <strong>×</strong> or <strong>Esc</strong>.</p>
-<p>The settings are stored in <code>app.config.yaml</code>, in <code>%APPDATA%\flash-excel</code>. You can also edit that file by hand: changes are read on the next start. See <a href="../data-locations/">Data locations</a>.</p>
+<p>The settings are stored in <code>app.config.yaml</code>, in <code>%APPDATA%\flash-excel</code>. You can also edit that file by hand: changes are read on the next start. See <a data-preview="" href="../data-locations/">Data locations</a>.</p>
 <h2 id="appearance">Appearance<a class="headerlink" href="#appearance" title="Anchor link to this section">&para;</a></h2>
 <table>
 <thead>
@@ -2715,7 +2738,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Language</strong></td>
-<td style="text-align: left;"><strong>English</strong>, <strong>French</strong></td>
+<td style="text-align: left;"><strong>English</strong>, <strong>Français</strong></td>
 <td style="text-align: left;">The language chosen in the installer; English otherwise</td>
 <td style="text-align: left;"><code>locale</code></td>
 <td style="text-align: left;"><code>en</code>, <code>fr</code></td>
@@ -2723,9 +2746,9 @@
 </tbody>
 </table>
 <p>The language applies to the whole interface. It also sets the true/false labels written in Excel output files: <code>True</code>/<code>False</code> in English, <code>VRAI</code>/<code>FAUX</code> in French.</p>
-<p>Function names of computed columns stay in French whatever the language. See <a href="../computed-functions/">Computed column functions</a>.</p>
+<p>Function names of computed columns stay in French whatever the language. See <a data-preview="" href="../computed-functions/">Computed column functions</a>.</p>
 <h2 id="csv-output">CSV output<a class="headerlink" href="#csv-output" title="Anchor link to this section">&para;</a></h2>
-<p>These settings apply to the CSV files Flash-Excel <strong>writes</strong>, from the window, launchers, scheduled tasks and the command line. They do not change how CSV source files are read: that is set per preset (see <a href="../preset-file/">Preset file format</a>).</p>
+<p>These settings apply to the CSV files Flash-Excel <strong>writes</strong>, from the window, launchers, scheduled tasks and the command line. They do not change how CSV source files are read: that is set per preset (see <a data-preview="" href="../preset-file/">Preset file format</a>).</p>
 <table>
 <thead>
 <tr>
@@ -2758,9 +2781,9 @@
 <li>A comma cannot be both the separator and the decimal mark. When the separator resolves to a comma, decimals are always written with a dot.</li>
 <li>In <code>app.config.yaml</code>, an unknown value is treated as <code>auto</code>.</li>
 </ul>
-<p>See <a href="../../tasks/settings/set-the-csv-output-format/">Set the CSV output format</a>.</p>
+<p>See <a data-preview="" href="../../tasks/settings/set-the-csv-output-format/">Set the CSV output format</a>.</p>
 <h2 id="read-only-preset-sources">Read-only preset sources<a class="headerlink" href="#read-only-preset-sources" title="Anchor link to this section">&para;</a></h2>
-<p>Shared folders whose presets appear next to your local ones. Flash-Excel only reads them. See <a href="../../tasks/presets/use-shared-preset-folders/">Use shared preset folders</a>.</p>
+<p>Shared folders whose presets appear next to your local ones. Flash-Excel only reads them. See <a data-preview="" href="../../tasks/presets/use-shared-preset-folders/">Use shared preset folders</a>.</p>
 <table>
 <thead>
 <tr>
@@ -2800,7 +2823,7 @@
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\\server\share\flash-excel\presets</span>
 </span></code></pre></div>
 <h2 id="settings-that-are-not-in-this-window">Settings that are not in this window<a class="headerlink" href="#settings-that-are-not-in-this-window" title="Anchor link to this section">&para;</a></h2>
-<p>The output format, destination folder, naming pattern and error choice are set for each run on the <strong>Processing</strong> page, under <strong>Output</strong> and <strong>On error</strong>. They are not saved between sessions. See <a href="../../tasks/run/run-a-preset/">Run a preset</a>.</p>
+<p>The output format, destination folder, naming pattern and error choice are set for each run on the <strong>Processing</strong> page, under <strong>Output</strong> and <strong>On error</strong>. They are not saved between sessions. See <a data-preview="" href="../../tasks/run/run-a-preset/">Run a preset</a>.</p>
 
 
 
@@ -2914,6 +2937,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2922,10 +2948,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

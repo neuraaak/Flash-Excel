@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2489,17 +2512,17 @@
 <h1 id="glossaire">Glossaire<a class="headerlink" href="#glossaire" title="Anchor link to this section">&para;</a></h1>
 <dl>
 <dt>Aperçu</dt>
-<dd>Le résultat d'un préréglage sur les 100 premières lignes d'un fichier, affiché sans rien écrire. Consultez <a href="../../tasks/run/preview-a-transformation/">Prévisualiser une transformation</a>.</dd>
+<dd>Le résultat d'un préréglage sur les 100 premières lignes d'un fichier, affiché sans rien écrire. Consultez <a data-preview="" href="../../tasks/run/preview-a-transformation/">Prévisualiser une transformation</a>.</dd>
 <dt>Colonne calculée</dt>
-<dd>Une colonne créée par l'étape <strong>Ajouter une colonne calculée</strong> à partir d'une expression. Consultez <a href="../computed-functions/">Fonctions des colonnes calculées</a>.</dd>
+<dd>Une colonne créée par l'étape <strong>Ajouter une colonne calculée</strong> à partir d'une expression. Consultez <a data-preview="" href="../computed-functions/">Fonctions des colonnes calculées</a>.</dd>
 <dt>Console</dt>
 <dd>Le panneau en bas de la page <strong>Traitement</strong> qui affiche les messages d'une exécution : fichiers chargés, étapes appliquées, avertissements et erreurs.</dd>
 <dt>Dossier de destination</dt>
 <dd>Le dossier où une exécution écrit ses fichiers de sortie. Par défaut : <code>Documents\flash-excel\output</code>.</dd>
 <dt>Étape</dt>
-<dd>Une transformation d'un préréglage, comme <strong>Renommer les colonnes</strong> ou <strong>Trier les lignes</strong>. Flash-Excel propose 12 types d'étapes. Consultez <a href="../../concepts/steps-and-order/">Étapes et ordre</a>.</dd>
+<dd>Une transformation d'un préréglage, comme <strong>Renommer les colonnes</strong> ou <strong>Trier les lignes</strong>. Flash-Excel propose 12 types d'étapes. Consultez <a data-preview="" href="../../concepts/steps-and-order/">Étapes et ordre</a>.</dd>
 <dt>Exécution sans fenêtre</dt>
-<dd>Une exécution lancée depuis la ligne de commande, un lanceur ou une tâche planifiée, sans ouvrir la fenêtre. Consultez <a href="../command-line/">Ligne de commande</a>.</dd>
+<dd>Une exécution lancée depuis la ligne de commande, un lanceur ou une tâche planifiée, sans ouvrir la fenêtre. Consultez <a data-preview="" href="../command-line/">Ligne de commande</a>.</dd>
 <dt>Expression</dt>
 <dd>La formule d'une colonne calculée, par exemple <code>CONCATENER(prenom, " ", nom)</code>.</dd>
 <dt>File</dt>
@@ -2511,27 +2534,27 @@
 <dt>Fichier source</dt>
 <dd>Un fichier Excel ou CSV auquel vous appliquez un préréglage.</dd>
 <dt>Lanceur</dt>
-<dd>Un fichier <code>.cmd</code> créé par Flash-Excel qui lance un préréglage sur des fichiers fixes d'un double-clic. Consultez <a href="../../tasks/automate/create-a-launcher/">Créer un lanceur</a>.</dd>
+<dd>Un fichier <code>.cmd</code> créé par Flash-Excel qui lance un préréglage sur des fichiers fixes d'un double-clic. Consultez <a data-preview="" href="../../tasks/automate/create-a-launcher/">Créer un lanceur</a>.</dd>
 <dt>Lot</dt>
 <dd>Plusieurs fichiers sources traités en une exécution avec le même préréglage. Chaque fichier est traité et écrit séparément.</dd>
 <dt>Mode d'erreur</dt>
-<dd>Ce que fait une exécution quand un fichier ou une étape échoue, réglé sous <strong>En cas d'erreur</strong> : <strong>Passer</strong>, <strong>Arrêter</strong> ou <strong>Ignorer</strong>. Consultez <a href="../../concepts/error-handling/">Gestion des erreurs</a>.</dd>
+<dd>Ce que fait une exécution quand un fichier ou une étape échoue, réglé sous <strong>En cas d'erreur</strong> : <strong>Passer</strong>, <strong>Arrêter</strong> ou <strong>Ignorer</strong>. Consultez <a data-preview="" href="../../concepts/error-handling/">Gestion des erreurs</a>.</dd>
 <dt>Modèle de nom</dt>
 <dd>Le nom donné aux fichiers de sortie, sans extension. <code>{name}</code> représente le nom du fichier source. Par défaut : <code>{name}_clean</code>.</dd>
 <dt>Nom d'action</dt>
-<dd>Le nom technique d'un type d'étape dans un fichier de préréglage, comme <code>filter_rows</code> pour <strong>Filtrer les lignes</strong>. Consultez <a href="../steps/">Étapes</a>.</dd>
+<dd>Le nom technique d'un type d'étape dans un fichier de préréglage, comme <code>filter_rows</code> pour <strong>Filtrer les lignes</strong>. Consultez <a data-preview="" href="../steps/">Étapes</a>.</dd>
 <dt>Palette</dt>
 <dd>Un jeu de couleurs de l'interface (<strong>Blue Gray</strong>, <strong>GitHub</strong>, <strong>Warm Dark</strong>), chacun avec un mode sombre et un mode clair.</dd>
 <dt>Préréglage (preset)</dt>
-<dd>Une liste d'étapes enregistrée sous forme de fichier <code>.toml</code>, que vous appliquez à des fichiers sources. L'interface l'appelle aussi <strong>Preset</strong>. Consultez <a href="../../concepts/presets/">Préréglages</a>.</dd>
+<dd>Une liste d'étapes enregistrée sous forme de fichier <code>.toml</code>, que vous appliquez à des fichiers sources. L'interface l'appelle aussi <strong>Preset</strong>. Consultez <a data-preview="" href="../../concepts/presets/">Préréglages</a>.</dd>
 <dt>Préréglage local</dt>
 <dd>Un préréglage stocké dans <code>Documents\flash-excel\presets</code>, que vous pouvez modifier, enregistrer, supprimer et exporter.</dd>
 <dt>Source de préréglages en lecture seule</dt>
-<dd>Un dossier partagé ajouté dans <strong>Paramètres</strong> dont les préréglages sont listés à côté des vôtres, sans pouvoir être modifiés depuis Flash-Excel. Consultez <a href="../../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</dd>
+<dd>Un dossier partagé ajouté dans <strong>Paramètres</strong> dont les préréglages sont listés à côté des vôtres, sans pouvoir être modifiés depuis Flash-Excel. Consultez <a data-preview="" href="../../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</dd>
 <dt>Tâche planifiée</dt>
-<dd>Une tâche du Planificateur de tâches Windows qui lance un préréglage chaque jour à heure fixe. Consultez <a href="../../tasks/automate/schedule-a-preset/">Planifier un préréglage</a>.</dd>
+<dd>Une tâche du Planificateur de tâches Windows qui lance un préréglage chaque jour à heure fixe. Consultez <a data-preview="" href="../../tasks/automate/schedule-a-preset/">Planifier un préréglage</a>.</dd>
 <dt>TOML</dt>
-<dd>Le format texte des fichiers de préréglage. Consultez <a href="../preset-file/">Fichier de préréglage</a>.</dd>
+<dd>Le format texte des fichiers de préréglage. Consultez <a data-preview="" href="../preset-file/">Fichier de préréglage</a>.</dd>
 </dl>
 
 
@@ -2646,6 +2669,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2654,10 +2680,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

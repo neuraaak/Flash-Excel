@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    What is new in each version is in the
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/release-notes/">release notes</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Download the latest version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2682,7 +2705,7 @@
 <p>Add the transformations a preset applies: renaming, selecting or dropping columns, converting types, cleaning text, filtering, sorting and more. Each action has its own panel in the editor, and Flash-Excel runs the actions in a fixed order.</p>
 <h2 id="prerequisites">🔧 Prerequisites<a class="headerlink" href="#prerequisites" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li>A preset open on the <strong>Presets</strong> page. See <a href="../create-a-preset/">Create a preset</a>.</li>
+<li>A preset open on the <strong>Presets</strong> page. See <a data-preview="" href="../create-a-preset/">Create a preset</a>.</li>
 <li>A template file loaded under <strong>Load the Excel template</strong>, so that the steps can list the columns. Without it, the hint <strong>Load a file to enable column mapping</strong> is shown.</li>
 </ul>
 <h2 id="steps">📝 Steps<a class="headerlink" href="#steps" title="Anchor link to this section">&para;</a></h2>
@@ -2765,13 +2788,13 @@
 </tr>
 </tbody>
 </table>
-<p>The column lists of each action show the columns as they are at that point of the run, and renaming a column updates the later actions that use it. See <a href="../../../concepts/steps-and-order/">Steps and order</a>.</p>
+<p>The column lists of each action show the columns as they are at that point of the run, and renaming a column updates the later actions that use it. See <a data-preview="" href="../../../concepts/steps-and-order/">Steps and order</a>.</p>
 <p><strong>Reorder columns</strong> lists every column available after the preceding actions. Newly available columns are appended at the end; columns removed upstream disappear, while the order chosen for the others is preserved. Its panel count shows the number of columns. Older presets with a partial order are completed when opened and saved with the full list the next time you select <strong>Save</strong>.</p>
 <h2 id="result">✅ Result<a class="headerlink" href="#result" title="Anchor link to this section">&para;</a></h2>
 <p>The message <strong>Preset saved</strong> appears and the step count of the preset is updated in the list. If a step is incomplete, the message <strong>Preset saved, but these steps were refused and are not in the file: …</strong> names it: complete it and save again.</p>
 <div class="admonition note">
 <p class="admonition-title">Changing the order of the steps</p>
-<p>You cannot move a step in the editor: the <strong>Presets</strong> page always saves the actions in the order of the table above. See <a href="../../../concepts/steps-and-order/">Steps and order</a>.</p>
+<p>You cannot move a step in the editor: the <strong>Presets</strong> page always saves the actions in the order of the table above. See <a data-preview="" href="../../../concepts/steps-and-order/">Steps and order</a>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Column order in the output</p>
@@ -2783,10 +2806,10 @@
 </div>
 <h2 id="next-steps">➡️ Next steps<a class="headerlink" href="#next-steps" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../add-a-computed-column/">Add a computed column</a></li>
-<li><a href="../filter-rows/">Filter rows</a></li>
-<li><a href="../../run/preview-a-transformation/">Preview a transformation</a></li>
-<li><a href="../../../reference/steps/">Steps</a> — every option of every action.</li>
+<li><a data-preview="" href="../add-a-computed-column/">Add a computed column</a></li>
+<li><a data-preview="" href="../filter-rows/">Filter rows</a></li>
+<li><a data-preview="" href="../../run/preview-a-transformation/">Preview a transformation</a></li>
+<li><a data-preview="" href="../../../reference/steps/">Steps</a> — every option of every action.</li>
 </ul>
 
 
@@ -2901,6 +2924,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2909,10 +2935,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../../javascripts/tablesort.js"></script>
+      
+        <script src="../../../javascripts/app-demo.js"></script>
+      
+        <script src="../../../javascripts/preset-builder.js"></script>
       
     
   </body>

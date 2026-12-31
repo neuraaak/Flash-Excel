@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css">
+      <link rel="stylesheet" href="../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../stylesheets/theme.css">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2906,43 +2929,43 @@
 
 <h1 id="faq">FAQ<a class="headerlink" href="#faq" title="Anchor link to this section">&para;</a></h1>
 <h2 id="does-flash-excel-change-my-source-file">Flash-Excel modifie-t-il mon fichier source ?<a class="headerlink" href="#does-flash-excel-change-my-source-file" title="Anchor link to this section">&para;</a></h2>
-<p>Non. Chaque exécution écrit un nouveau fichier de sortie, par défaut <code>Documents\flash-excel\output\&lt;nom&gt;_clean.&lt;extension&gt;</code>, et laisse la source telle quelle. Seule exception : un modèle de nom <code>{name}</code> avec le dossier et le format de la source : la sortie remplace alors la source. Consultez <a href="../reference/file-formats/#name-and-location">Formats de fichier</a>.</p>
+<p>Non. Chaque exécution écrit un nouveau fichier de sortie, par défaut <code>Documents\flash-excel\output\&lt;nom&gt;_clean.&lt;extension&gt;</code>, et laisse la source telle quelle. Seule exception : un modèle de nom <code>{name}</code> avec le dossier et le format de la source : la sortie remplace alors la source. Consultez <a data-preview="" href="../reference/file-formats/#name-and-location">Formats de fichier</a>.</p>
 <h2 id="does-flash-excel-run-on-macos-or-linux">Flash-Excel fonctionne-t-il sous macOS ou Linux ?<a class="headerlink" href="#does-flash-excel-run-on-macos-or-linux" title="Anchor link to this section">&para;</a></h2>
 <p>Non. Flash-Excel est une application Windows : son installateur, ses paramètres et sa planification reposent tous sur Windows.</p>
 <h2 id="do-i-need-administrator-rights">Ai-je besoin de droits administrateur ?<a class="headerlink" href="#do-i-need-administrator-rights" title="Anchor link to this section">&para;</a></h2>
-<p>Non. Flash-Excel s'installe pour votre seul utilisateur Windows, et les mises à jour s'installent de la même façon. Consultez la <a href="../get-started/">prise en main</a>.</p>
+<p>Non. Flash-Excel s'installe pour votre seul utilisateur Windows, et les mises à jour s'installent de la même façon. Consultez la <a data-preview="" href="../get-started/">prise en main</a>.</p>
 <h2 id="are-my-files-sent-anywhere">Mes fichiers sont-ils envoyés quelque part ?<a class="headerlink" href="#are-my-files-sent-anywhere" title="Anchor link to this section">&para;</a></h2>
-<p>Non. Les fichiers sont lus, transformés et écrits sur votre PC. Le seul accès réseau est la recherche d'une nouvelle version au démarrage de Flash-Excel, et le téléchargement d'une mise à jour quand vous la sélectionnez. Consultez <a href="../concepts/automatic-updates/">Mises à jour automatiques</a>.</p>
+<p>Non. Les fichiers sont lus, transformés et écrits sur votre PC. Le seul accès réseau est la recherche d'une nouvelle version au démarrage de Flash-Excel, et le téléchargement d'une mise à jour quand vous la sélectionnez. Consultez <a data-preview="" href="../concepts/automatic-updates/">Mises à jour automatiques</a>.</p>
 <h2 id="which-files-can-flash-excel-read-and-write">Quels fichiers Flash-Excel sait-il lire et écrire ?<a class="headerlink" href="#which-files-can-flash-excel-read-and-write" title="Anchor link to this section">&para;</a></h2>
-<p>Il lit les fichiers <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code> et <code>.csv</code>, et écrit des fichiers <code>.xlsx</code>, <code>.csv</code> et <code>.parquet</code>. Consultez <a href="../reference/file-formats/">Formats de fichier</a>.</p>
+<p>Il lit les fichiers <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code> et <code>.csv</code>, et écrit des fichiers <code>.xlsx</code>, <code>.csv</code> et <code>.parquet</code>. Consultez <a data-preview="" href="../reference/file-formats/">Formats de fichier</a>.</p>
 <h2 id="can-i-process-another-sheet-than-the-first-one">Puis-je traiter une autre feuille que la première ?<a class="headerlink" href="#can-i-process-another-sheet-than-the-first-one" title="Anchor link to this section">&para;</a></h2>
 <p>Non. Flash-Excel ne lit que la première feuille d'un classeur. Placez la feuille voulue en première position dans Excel, enregistrez et relancez.</p>
 <h2 id="can-i-process-several-files-at-once">Puis-je traiter plusieurs fichiers à la fois ?<a class="headerlink" href="#can-i-process-several-files-at-once" title="Anchor link to this section">&para;</a></h2>
-<p>Oui. Sélectionnez ou déposez plusieurs fichiers sur la page <strong>Traitement</strong> : ils sont traités l'un après l'autre avec le même préréglage, chacun vers son propre fichier de sortie. Consultez <a href="../tasks/run/run-a-preset/">Lancer un préréglage</a>.</p>
+<p>Oui. Sélectionnez ou déposez plusieurs fichiers sur la page <strong>Traitement</strong> : ils sont traités l'un après l'autre avec le même préréglage, chacun vers son propre fichier de sortie. Consultez <a data-preview="" href="../tasks/run/run-a-preset/">Lancer un préréglage</a>.</p>
 <h2 id="is-there-a-size-limit-for-files">Y a-t-il une taille limite pour les fichiers ?<a class="headerlink" href="#is-there-a-size-limit-for-files" title="Anchor link to this section">&para;</a></h2>
 <p>Il n'y a pas de limite fixe. Chaque fichier est lu entièrement en mémoire : les très gros fichiers demandent donc assez de mémoire libre sur votre PC.</p>
 <h2 id="can-i-try-a-preset-without-writing-a-file">Puis-je essayer un préréglage sans écrire de fichier ?<a class="headerlink" href="#can-i-try-a-preset-without-writing-a-file" title="Anchor link to this section">&para;</a></h2>
-<p>Oui. <strong>Aperçu</strong> sur la page <strong>Traitement</strong> affiche le résultat sur les 100 premières lignes, sans rien écrire. Consultez <a href="../tasks/run/preview-a-transformation/">Prévisualiser une transformation</a>.</p>
+<p>Oui. <strong>Aperçu</strong> sur la page <strong>Traitement</strong> affiche le résultat sur les 100 premières lignes, sans rien écrire. Consultez <a data-preview="" href="../tasks/run/preview-a-transformation/">Prévisualiser une transformation</a>.</p>
 <h2 id="can-i-change-the-order-of-the-steps">Puis-je changer l'ordre des étapes ?<a class="headerlink" href="#can-i-change-the-order-of-the-steps" title="Anchor link to this section">&para;</a></h2>
-<p>Pas dans l'éditeur : il exécute les étapes configurées dans un ordre fixe, conçu pour que chaque étape trouve les colonnes dont elle a besoin. Un fichier de préréglage écrit à la main exécute ses étapes dans l'ordre du fichier. Consultez <a href="../concepts/steps-and-order/">Étapes et ordre</a>.</p>
+<p>Pas dans l'éditeur : il exécute les étapes configurées dans un ordre fixe, conçu pour que chaque étape trouve les colonnes dont elle a besoin. Un fichier de préréglage écrit à la main exécute ses étapes dans l'ordre du fichier. Consultez <a data-preview="" href="../concepts/steps-and-order/">Étapes et ordre</a>.</p>
 <h2 id="why-are-the-computed-column-functions-in-french">Dans quelle langue sont les fonctions des colonnes calculées ?<a class="headerlink" href="#why-are-the-computed-column-functions-in-french" title="Anchor link to this section">&para;</a></h2>
-<p>Les deux, comme Excel : l'éditeur affiche <code>SI</code>, <code>CONCATENER</code>, <code>ARRONDI</code>… en français et <code>IF</code>, <code>CONCAT</code>, <code>ROUND</code>… en anglais, et accepte les uns comme les autres. Les préréglages enregistrent les noms français, pour fonctionner chez tout le monde quelle que soit la langue de l'interface. Consultez <a href="../reference/computed-functions/">Fonctions des colonnes calculées</a>.</p>
+<p>Les deux, comme Excel : l'éditeur affiche <code>SI</code>, <code>CONCATENER</code>, <code>ARRONDI</code>… en français et <code>IF</code>, <code>CONCAT</code>, <code>ROUND</code>… en anglais, et accepte les uns comme les autres. Les préréglages enregistrent les noms français, pour fonctionner chez tout le monde quelle que soit la langue de l'interface. Consultez <a data-preview="" href="../reference/computed-functions/">Fonctions des colonnes calculées</a>.</p>
 <h2 id="how-do-i-share-presets-with-colleagues">Comment partager des préréglages avec des collègues ?<a class="headerlink" href="#how-do-i-share-presets-with-colleagues" title="Anchor link to this section">&para;</a></h2>
-<p>Envoyez le fichier de préréglage avec <strong>Exporter</strong>, ou placez les préréglages dans un dossier partagé que chacun ajoute sous <strong>Paramètres</strong> › <strong>Sources de préréglages en lecture seule</strong>. Consultez <a href="../tasks/presets/export-a-preset/">Exporter un préréglage</a> et <a href="../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</p>
+<p>Envoyez le fichier de préréglage avec <strong>Exporter</strong>, ou placez les préréglages dans un dossier partagé que chacun ajoute sous <strong>Paramètres</strong> › <strong>Sources de préréglages en lecture seule</strong>. Consultez <a data-preview="" href="../tasks/presets/export-a-preset/">Exporter un préréglage</a> et <a data-preview="" href="../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</p>
 <h2 id="can-i-keep-presets-under-version-control">Puis-je versionner mes préréglages ?<a class="headerlink" href="#can-i-keep-presets-under-version-control" title="Anchor link to this section">&para;</a></h2>
-<p>Oui. Un préréglage est un fichier texte <code>.toml</code> : il peut être stocké dans Git ou dans n'importe quel dossier versionné et comparé ligne à ligne. Consultez <a href="../reference/preset-file/">Fichier de préréglage</a>.</p>
+<p>Oui. Un préréglage est un fichier texte <code>.toml</code> : il peut être stocké dans Git ou dans n'importe quel dossier versionné et comparé ligne à ligne. Consultez <a data-preview="" href="../reference/preset-file/">Fichier de préréglage</a>.</p>
 <h2 id="can-a-preset-run-automatically-every-day">Un préréglage peut-il s'exécuter automatiquement chaque jour ?<a class="headerlink" href="#can-a-preset-run-automatically-every-day" title="Anchor link to this section">&para;</a></h2>
-<p>Oui. <strong>Planifier ou créer un lanceur</strong> sur la page <strong>Traitement</strong> crée une tâche planifiée Windows, ou un lanceur <code>.cmd</code> à ouvrir d'un double-clic. Flash-Excel n'a pas besoin d'être ouvert, mais votre session Windows, si. Consultez <a href="../tasks/automate/schedule-a-preset/">Planifier un préréglage</a>.</p>
+<p>Oui. <strong>Planifier ou créer un lanceur</strong> sur la page <strong>Traitement</strong> crée une tâche planifiée Windows, ou un lanceur <code>.cmd</code> à ouvrir d'un double-clic. Flash-Excel n'a pas besoin d'être ouvert, mais votre session Windows, si. Consultez <a data-preview="" href="../tasks/automate/schedule-a-preset/">Planifier un préréglage</a>.</p>
 <h2 id="why-doesnt-flash-excel-run-the-schedule-itself">Pourquoi Flash-Excel ne gère-t-il pas lui-même la planification ?<a class="headerlink" href="#why-doesnt-flash-excel-run-the-schedule-itself" title="Anchor link to this section">&para;</a></h2>
-<p>Le Planificateur de tâches Windows le fait mieux : une tâche survit à un redémarrage, s'exécute sans que Flash-Excel soit ouvert et enregistre le résultat de chaque exécution. <strong>Planifier ou créer un lanceur</strong> crée cette tâche pour vous. Consultez <a href="../tasks/automate/schedule-a-preset/">Planifier un préréglage</a>.</p>
+<p>Le Planificateur de tâches Windows le fait mieux : une tâche survit à un redémarrage, s'exécute sans que Flash-Excel soit ouvert et enregistre le résultat de chaque exécution. <strong>Planifier ou créer un lanceur</strong> crée cette tâche pour vous. Consultez <a data-preview="" href="../tasks/automate/schedule-a-preset/">Planifier un préréglage</a>.</p>
 <h2 id="can-i-run-a-preset-from-a-script">Puis-je lancer un préréglage depuis un script ?<a class="headerlink" href="#can-i-run-a-preset-from-a-script" title="Anchor link to this section">&para;</a></h2>
-<p>Oui, avec <code>Flash-Excel.exe --preset … --input …</code>. Consultez <a href="../reference/command-line/">Ligne de commande</a>.</p>
+<p>Oui, avec <code>Flash-Excel.exe --preset … --input …</code>. Consultez <a data-preview="" href="../reference/command-line/">Ligne de commande</a>.</p>
 <h2 id="what-happens-to-my-presets-when-i-update-or-uninstall">Que deviennent mes préréglages quand je mets à jour ou désinstalle ?<a class="headerlink" href="#what-happens-to-my-presets-when-i-update-or-uninstall" title="Anchor link to this section">&para;</a></h2>
-<p>Ils restent. Préréglages, paramètres, sorties et journaux sont stockés hors du dossier d'installation, seule chose que les mises à jour remplacent et que la désinstallation retire. Consultez <a href="../reference/data-locations/#uninstalling">Emplacements des données</a>.</p>
+<p>Ils restent. Préréglages, paramètres, sorties et journaux sont stockés hors du dossier d'installation, seule chose que les mises à jour remplacent et que la désinstallation retire. Consultez <a data-preview="" href="../reference/data-locations/#uninstalling">Emplacements des données</a>.</p>
 <h2 id="which-version-am-i-running">Quelle version est-ce que j'utilise ?<a class="headerlink" href="#which-version-am-i-running" title="Anchor link to this section">&para;</a></h2>
-<p>Le numéro de version est affiché dans le coin inférieur droit de la fenêtre, par exemple <code>v1.5.0</code>. Consultez les <a href="../release-notes/">notes de version</a> pour ce qui a changé.</p>
+<p>Le numéro de version est affiché dans le coin inférieur droit de la fenêtre, par exemple <code>v1.5.0</code>. Consultez les <a data-preview="" href="../release-notes/">notes de version</a> pour ce qui a changé.</p>
 <h2 id="how-do-i-switch-the-interface-to-french">Comment passer l'interface en anglais ?<a class="headerlink" href="#how-do-i-switch-the-interface-to-french" title="Anchor link to this section">&para;</a></h2>
-<p>Sélectionnez <strong>Paramètres</strong> dans la barre latérale, puis <strong>Anglais</strong> sous <strong>Langue</strong>. Consultez <a href="../tasks/settings/change-the-language/">Changer la langue</a>.</p>
+<p>Sélectionnez <strong>Paramètres</strong> dans la barre latérale, puis <strong>English</strong> sous <strong>Langue</strong>. Consultez <a data-preview="" href="../tasks/settings/change-the-language/">Changer la langue</a>.</p>
 <h2 id="is-flash-excel-free">Flash-Excel est-il gratuit ?<a class="headerlink" href="#is-flash-excel-free" title="Anchor link to this section">&para;</a></h2>
 <p>Oui. Flash-Excel est open source, sous licence MIT. Son code source est sur <a href="https://github.com/neuraaak/Flash-Excel">GitHub</a>.</p>
 
@@ -3058,6 +3081,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -3066,10 +3092,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../javascripts/tablesort.js"></script>
+      
+        <script src="../javascripts/app-demo.js"></script>
+      
+        <script src="../javascripts/preset-builder.js"></script>
       
     
   </body>

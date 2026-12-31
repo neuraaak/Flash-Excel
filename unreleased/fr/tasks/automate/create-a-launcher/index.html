@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2676,7 +2699,7 @@
 <p>Enregistrez un fichier <code>.cmd</code> qui lance un préréglage sur les mêmes fichiers d'un double-clic, sans ouvrir Flash-Excel. Utilisez-le pour une exécution que vous répétez à la demande plutôt qu'à heure fixe.</p>
 <h2 id="prerequis">🔧 Prérequis<a class="headerlink" href="#prerequis" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li>Sur la page <strong>Traitement</strong>, les fichiers à traiter sont chargés et le préréglage est sélectionné. Consultez <a href="../../files/load-source-files/">Charger des fichiers sources</a>.</li>
+<li>Sur la page <strong>Traitement</strong>, les fichiers à traiter sont chargés et le préréglage est sélectionné. Consultez <a data-preview="" href="../../files/load-source-files/">Charger des fichiers sources</a>.</li>
 <li>Le préréglage et les fichiers sources restent à leur place : le lanceur utilise leurs chemins actuels.</li>
 </ul>
 <h2 id="etapes">📝 Étapes<a class="headerlink" href="#etapes" title="Anchor link to this section">&para;</a></h2>
@@ -2696,8 +2719,8 @@
 </div>
 <h2 id="etapes-suivantes">➡️ Étapes suivantes<a class="headerlink" href="#etapes-suivantes" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../schedule-a-preset/">Planifier un préréglage</a> pour lancer la même configuration chaque jour.</li>
-<li><a href="../run-from-the-command-line/">Lancer en ligne de commande</a></li>
+<li><a data-preview="" href="../schedule-a-preset/">Planifier un préréglage</a> pour lancer la même configuration chaque jour.</li>
+<li><a data-preview="" href="../run-from-the-command-line/">Lancer en ligne de commande</a></li>
 </ul>
 
 
@@ -2812,6 +2835,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2820,10 +2846,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../../javascripts/tablesort.js"></script>
+      
+        <script src="../../../javascripts/app-demo.js"></script>
+      
+        <script src="../../../javascripts/preset-builder.js"></script>
       
     
   </body>

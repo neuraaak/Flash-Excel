@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2648,13 +2671,13 @@
 <p>Un préréglage est un petit fichier texte au format TOML, d'extension <code>.toml</code>. Il contient deux parties :</p>
 <ul>
 <li><strong>Les métadonnées</strong> — le nom du préréglage, une description facultative et les options de lecture des fichiers CSV (séparateur, encodage, séparateur décimal).</li>
-<li><strong>Les étapes</strong> — la liste ordonnée des transformations : renommer des colonnes, filtrer des lignes, ajouter une colonne calculée, etc. Flash-Excel propose 12 types d'étapes. Consultez <a href="../steps-and-order/">Étapes et ordre</a>.</li>
+<li><strong>Les étapes</strong> — la liste ordonnée des transformations : renommer des colonnes, filtrer des lignes, ajouter une colonne calculée, etc. Flash-Excel propose 12 types d'étapes. Consultez <a data-preview="" href="../steps-and-order/">Étapes et ordre</a>.</li>
 </ul>
 <p>Le préréglage mémorise aussi les colonnes, et leurs types, du fichier chargé sous <strong>Charger le modèle Excel</strong>. C'est pourquoi vous pouvez rouvrir un préréglage et modifier ses étapes sans recharger le fichier : l'éditeur affiche <strong>Fichier modèle · peut ne plus exister sur cette machine</strong> et continue de proposer les colonnes mémorisées.</p>
-<p>Le format complet du fichier est décrit dans <a href="../../reference/preset-file/">Fichier de préréglage</a>.</p>
+<p>Le format complet du fichier est décrit dans <a data-preview="" href="../../reference/preset-file/">Fichier de préréglage</a>.</p>
 <h2 id="ou-sont-stockes-les-prereglages">Où sont stockés les préréglages<a class="headerlink" href="#ou-sont-stockes-les-prereglages" title="Anchor link to this section">&para;</a></h2>
 <p>Les préréglages que vous créez sont enregistrés dans votre dossier <strong>Documents</strong>, sous <code>Documents\flash-excel\presets</code>. Le nom du fichier vient du nom du préréglage : en minuscules, sans ponctuation, espaces remplacées par des tirets bas. <code>Rapport RH mensuel</code> est enregistré sous <code>rapport_rh_mensuel.toml</code>.</p>
-<p>Comme ils se trouvent dans <strong>Documents</strong>, les préréglages survivent aux mises à jour et à la désinstallation, et vous pouvez les sauvegarder, les copier ou les envoyer comme n'importe quel document. Consultez <a href="../../reference/data-locations/">Emplacements des données</a>.</p>
+<p>Comme ils se trouvent dans <strong>Documents</strong>, les préréglages survivent aux mises à jour et à la désinstallation, et vous pouvez les sauvegarder, les copier ou les envoyer comme n'importe quel document. Consultez <a data-preview="" href="../../reference/data-locations/">Emplacements des données</a>.</p>
 <h2 id="prereglages-locaux-et-partages">Préréglages locaux et partagés<a class="headerlink" href="#prereglages-locaux-et-partages" title="Anchor link to this section">&para;</a></h2>
 <p>Flash-Excel liste des préréglages venant de deux types d'emplacements :</p>
 <table>
@@ -2678,19 +2701,19 @@
 </tr>
 </tbody>
 </table>
-<p>Les dossiers partagés permettent à une équipe d'utiliser les mêmes préréglages, par exemple depuis un lecteur réseau. Flash-Excel n'y écrit jamais : <em>Les dossiers partagés sont en lecture seule dans Flash-Excel.</em> Pour modifier un préréglage partagé, éditez le fichier dans le dossier partagé lui-même, ou demandez-le à la personne qui le maintient. Si un dossier partagé est inaccessible, ses préréglages ne sont tout simplement pas listés. Consultez <a href="../../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</p>
+<p>Les dossiers partagés permettent à une équipe d'utiliser les mêmes préréglages, par exemple depuis un lecteur réseau. Flash-Excel n'y écrit jamais : <em>Les dossiers partagés sont en lecture seule dans Flash-Excel.</em> Pour modifier un préréglage partagé, éditez le fichier dans le dossier partagé lui-même, ou demandez-le à la personne qui le maintient. Si un dossier partagé est inaccessible, ses préréglages ne sont tout simplement pas listés. Consultez <a data-preview="" href="../../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</p>
 <h2 id="cest-le-prereglage-enregistre-qui-sexecute">C'est le préréglage enregistré qui s'exécute<a class="headerlink" href="#cest-le-prereglage-enregistre-qui-sexecute" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Lancer le preset</strong> et <strong>Aperçu</strong> lisent le fichier de préréglage tel qu'il est enregistré sur le disque. Les modifications faites dans l'éditeur ne s'appliquent qu'après avoir sélectionné <strong>Enregistrer</strong> sur la page <strong>Préréglages</strong>.</p>
-<p>Un fichier de préréglage que Flash-Excel ne sait pas lire apparaît quand même dans la liste, marqué <strong>illisible</strong>, pour qu'un fichier endommagé ne ressemble pas à un fichier supprimé. Survolez la mention pour voir la raison. Consultez <a href="../../troubleshooting/#a-preset-is-marked-unreadable">Dépannage</a>.</p>
+<p>Un fichier de préréglage que Flash-Excel ne sait pas lire apparaît quand même dans la liste, marqué <strong>illisible</strong>, pour qu'un fichier endommagé ne ressemble pas à un fichier supprimé. Survolez la mention pour voir la raison. Consultez <a data-preview="" href="../../troubleshooting/#a-preset-is-marked-unreadable">Dépannage</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Modifier un fichier de préréglage à la main</p>
-<p>Vous pouvez écrire ou modifier un fichier de préréglage dans un éditeur de texte. Gardez à l'esprit que réenregistrer ce préréglage depuis la page <strong>Préréglages</strong> réécrit ses métadonnées : la description et les options de lecture CSV (<code>csv_separator</code>, <code>csv_encoding</code>, <code>csv_decimal_comma</code>) reviennent à leurs valeurs par défaut. L'éditeur ne garde aussi qu'une étape de chaque type, dans son propre ordre fixe. Consultez <a href="../steps-and-order/#presets-written-by-hand">Étapes et ordre</a>.</p>
+<p>Vous pouvez écrire ou modifier un fichier de préréglage dans un éditeur de texte. Gardez à l'esprit que réenregistrer ce préréglage depuis la page <strong>Préréglages</strong> réécrit ses métadonnées : la description et les options de lecture CSV (<code>csv_separator</code>, <code>csv_encoding</code>, <code>csv_decimal_comma</code>) reviennent à leurs valeurs par défaut. L'éditeur ne garde aussi qu'une étape de chaque type, dans son propre ordre fixe. Consultez <a data-preview="" href="../steps-and-order/#presets-written-by-hand">Étapes et ordre</a>.</p>
 </div>
 <h2 id="etapes-suivantes">➡️ Étapes suivantes<a class="headerlink" href="#etapes-suivantes" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../tasks/presets/create-a-preset/">Créer un préréglage</a></li>
-<li><a href="../../tasks/presets/export-a-preset/">Exporter un préréglage</a></li>
-<li><a href="../../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a></li>
+<li><a data-preview="" href="../../tasks/presets/create-a-preset/">Créer un préréglage</a></li>
+<li><a data-preview="" href="../../tasks/presets/export-a-preset/">Exporter un préréglage</a></li>
+<li><a data-preview="" href="../../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a></li>
 </ul>
 
 
@@ -2805,6 +2828,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2813,10 +2839,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

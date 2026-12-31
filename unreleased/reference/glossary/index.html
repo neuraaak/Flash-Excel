@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    What is new in each version is in the
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/release-notes/">release notes</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Download the latest version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2489,23 +2512,23 @@
 <h1 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Anchor link to this section">&para;</a></h1>
 <dl>
 <dt>Action name</dt>
-<dd>The technical name of a kind of step in a preset file, such as <code>filter_rows</code> for <strong>Filter rows</strong>. See <a href="../steps/">Steps</a>.</dd>
+<dd>The technical name of a kind of step in a preset file, such as <code>filter_rows</code> for <strong>Filter rows</strong>. See <a data-preview="" href="../steps/">Steps</a>.</dd>
 <dt>Batch</dt>
 <dd>Several source files processed in one run with the same preset. Each file is processed and written on its own.</dd>
 <dt>Computed column</dt>
-<dd>A column created by the <strong>Add computed column</strong> step from an expression. See <a href="../computed-functions/">Computed column functions</a>.</dd>
+<dd>A column created by the <strong>Add computed column</strong> step from an expression. See <a data-preview="" href="../computed-functions/">Computed column functions</a>.</dd>
 <dt>Console</dt>
 <dd>The panel at the bottom of the <strong>Processing</strong> page that shows the messages of a run: files loaded, steps applied, warnings and errors.</dd>
 <dt>Destination folder</dt>
 <dd>The folder where a run writes its output files. Default: <code>Documents\flash-excel\output</code>.</dd>
 <dt>Error mode</dt>
-<dd>What a run does when a file or a step fails, set under <strong>On error</strong>: <strong>Skip file</strong>, <strong>Stop all</strong> or <strong>Ignore</strong>. See <a href="../../concepts/error-handling/">Error handling</a>.</dd>
+<dd>What a run does when a file or a step fails, set under <strong>On error</strong>: <strong>Skip file</strong>, <strong>Stop all</strong> or <strong>Ignore</strong>. See <a data-preview="" href="../../concepts/error-handling/">Error handling</a>.</dd>
 <dt>Expression</dt>
 <dd>The formula of a computed column, for example <code>CONCATENER(first_name, " ", last_name)</code>.</dd>
 <dt>Headless run</dt>
-<dd>A run without the window, started from the command line, a launcher or a scheduled task. See <a href="../command-line/">Command line</a>.</dd>
+<dd>A run without the window, started from the command line, a launcher or a scheduled task. See <a data-preview="" href="../command-line/">Command line</a>.</dd>
 <dt>Launcher</dt>
-<dd>A <code>.cmd</code> file created by Flash-Excel that runs a preset on fixed files when you double-click it. See <a href="../../tasks/automate/create-a-launcher/">Create a launcher</a>.</dd>
+<dd>A <code>.cmd</code> file created by Flash-Excel that runs a preset on fixed files when you double-click it. See <a data-preview="" href="../../tasks/automate/create-a-launcher/">Create a launcher</a>.</dd>
 <dt>Local preset</dt>
 <dd>A preset stored in <code>Documents\flash-excel\presets</code>, which you can edit, save, delete and export.</dd>
 <dt>Naming pattern</dt>
@@ -2515,23 +2538,23 @@
 <dt>Palette</dt>
 <dd>A set of interface colours (<strong>Blue Gray</strong>, <strong>GitHub</strong>, <strong>Warm Dark</strong>), each with a dark and a light mode.</dd>
 <dt>Preset</dt>
-<dd>A saved list of steps, stored as a <code>.toml</code> file, that you apply to source files. See <a href="../../concepts/presets/">Presets</a>.</dd>
+<dd>A saved list of steps, stored as a <code>.toml</code> file, that you apply to source files. See <a data-preview="" href="../../concepts/presets/">Presets</a>.</dd>
 <dt>Preview</dt>
-<dd>The result of a preset on the first 100 rows of a file, shown without writing anything. See <a href="../../tasks/run/preview-a-transformation/">Preview a transformation</a>.</dd>
+<dd>The result of a preset on the first 100 rows of a file, shown without writing anything. See <a data-preview="" href="../../tasks/run/preview-a-transformation/">Preview a transformation</a>.</dd>
 <dt>Queue</dt>
 <dd>The list of source files loaded on the <strong>Processing</strong> page, each with its status: <strong>Pending</strong>, <strong>Running</strong>, <strong>Done</strong>, <strong>Error</strong> or <strong>Skipped</strong>.</dd>
 <dt>Read-only preset source</dt>
-<dd>A shared folder added in <strong>Settings</strong> whose presets are listed next to yours but cannot be changed from Flash-Excel. See <a href="../../tasks/presets/use-shared-preset-folders/">Use shared preset folders</a>.</dd>
+<dd>A shared folder added in <strong>Settings</strong> whose presets are listed next to yours but cannot be changed from Flash-Excel. See <a data-preview="" href="../../tasks/presets/use-shared-preset-folders/">Use shared preset folders</a>.</dd>
 <dt>Scheduled task</dt>
-<dd>A Windows Task Scheduler task that runs a preset every day at a set time. See <a href="../../tasks/automate/schedule-a-preset/">Schedule a preset</a>.</dd>
+<dd>A Windows Task Scheduler task that runs a preset every day at a set time. See <a data-preview="" href="../../tasks/automate/schedule-a-preset/">Schedule a preset</a>.</dd>
 <dt>Source file</dt>
 <dd>An Excel or CSV file you apply a preset to.</dd>
 <dt>Step</dt>
-<dd>One transformation in a preset, such as <strong>Rename columns</strong> or <strong>Sort rows</strong>. Flash-Excel offers 12 kinds of step. See <a href="../../concepts/steps-and-order/">Steps and their order</a>.</dd>
+<dd>One transformation in a preset, such as <strong>Rename columns</strong> or <strong>Sort rows</strong>. Flash-Excel offers 12 kinds of step. See <a data-preview="" href="../../concepts/steps-and-order/">Steps and their order</a>.</dd>
 <dt>Template file</dt>
 <dd>The file loaded under <strong>Load the Excel template</strong> on the <strong>Presets</strong> page. It supplies the column names and types the step editors offer. The preset remembers them, so the file is not needed afterwards.</dd>
 <dt>TOML</dt>
-<dd>The plain-text format of preset files. See <a href="../preset-file/">Preset file format</a>.</dd>
+<dd>The plain-text format of preset files. See <a data-preview="" href="../preset-file/">Preset file format</a>.</dd>
 </dl>
 
 
@@ -2646,6 +2669,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2654,10 +2680,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

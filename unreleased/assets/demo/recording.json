@@ -1,0 +1,82 @@
+{
+  "en": [
+    {
+      "image": "start.en.webp",
+      "click": [
+        45.4,
+        13.6
+      ]
+    },
+    {
+      "image": "loaded.en.webp",
+      "click": [
+        87.3,
+        10.0
+      ]
+    },
+    {
+      "image": "preset.en.webp",
+      "click": [
+        77.5,
+        91.8
+      ]
+    },
+    {
+      "image": "preview.en.webp",
+      "click": [
+        89.5,
+        29.4
+      ]
+    },
+    {
+      "image": "preset.en.webp",
+      "click": [
+        87.3,
+        91.8
+      ]
+    },
+    {
+      "image": "done.en.webp"
+    }
+  ],
+  "fr": [
+    {
+      "image": "start.fr.webp",
+      "click": [
+        45.4,
+        13.6
+      ]
+    },
+    {
+      "image": "loaded.fr.webp",
+      "click": [
+        87.3,
+        10.0
+      ]
+    },
+    {
+      "image": "preset.fr.webp",
+      "click": [
+        77.5,
+        91.8
+      ]
+    },
+    {
+      "image": "preview.fr.webp",
+      "click": [
+        89.5,
+        29.4
+      ]
+    },
+    {
+      "image": "preset.fr.webp",
+      "click": [
+        87.3,
+        91.8
+      ]
+    },
+    {
+      "image": "done.fr.webp"
+    }
+  ]
+}

@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    What is new in each version is in the
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/release-notes/">release notes</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Download the latest version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2626,7 +2649,7 @@
 <li><strong>Added columns exist only for later steps.</strong> A column created by <strong>Add computed column</strong> can be filtered, sorted or reordered, because those steps come after it.</li>
 </ul>
 <p>The editor follows this chain for you. The column lists offered by each step show the columns as they are <em>at that point</em>, not as they are in the source file. When you rename a column, the steps after it are updated to use the new name. When a newly loaded template file no longer contains some columns, the <strong>Column layout changed</strong> dialog offers <strong>Load &amp; clean up references</strong> to remove them from your steps.</p>
-<p>If a step still refers to a column that no longer exists when the preset runs, that step fails and the file is handled according to the <strong>On error</strong> choice. See <a href="../error-handling/">Error handling</a>.</p>
+<p>If a step still refers to a column that no longer exists when the preset runs, that step fails and the file is handled according to the <strong>On error</strong> choice. See <a data-preview="" href="../error-handling/">Error handling</a>.</p>
 <h2 id="the-order-used-by-the-editor">The order used by the editor<a class="headerlink" href="#the-order-used-by-the-editor" title="Anchor link to this section">&para;</a></h2>
 <p>On the <strong>Presets</strong> page, the <strong>Action configuration</strong> list shows the 12 kinds of step in a fixed order. You configure each kind at most once, and the preset runs the configured ones in this order:</p>
 <table>
@@ -2702,7 +2725,7 @@
 </table>
 <p>A step you leave empty is not saved and does not run; if it was only partly filled in, <strong>Save</strong> tells you it was refused (<strong>Preset saved, but these steps were refused and are not in the file</strong>). The steps cannot be dragged into another order in the editor: the order above is designed so that each step finds the columns and types it needs.</p>
 <p>Three kinds of step hold several rules: <strong>Replace values</strong> (one rule per column), <strong>Clean text</strong> (one clean action per group of columns) and <strong>Add computed column</strong> (one rule per new column). Each rule is saved as its own step, and the rules run from top to bottom.</p>
-<p>For what each step does and accepts, see <a href="../../reference/steps/">Steps reference</a>.</p>
+<p>For what each step does and accepts, see <a data-preview="" href="../../reference/steps/">Steps reference</a>.</p>
 <h2 id="presets-written-by-hand">Presets written by hand<a class="headerlink" href="#presets-written-by-hand" title="Anchor link to this section">&para;</a></h2>
 <p>In a preset file you write yourself, steps run in the order they appear in the file, and the same kind of step may appear several times. That gives you full control, for example to filter rows before cleaning text.</p>
 <div class="admonition warning">
@@ -2711,9 +2734,9 @@
 </div>
 <h2 id="next-steps">➡️ Next steps<a class="headerlink" href="#next-steps" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../tasks/presets/add-steps-to-a-preset/">Add steps to a preset</a></li>
-<li><a href="../../tasks/run/preview-a-transformation/">Preview a transformation</a></li>
-<li><a href="../../reference/preset-file/">Preset file format</a></li>
+<li><a data-preview="" href="../../tasks/presets/add-steps-to-a-preset/">Add steps to a preset</a></li>
+<li><a data-preview="" href="../../tasks/run/preview-a-transformation/">Preview a transformation</a></li>
+<li><a data-preview="" href="../../reference/preset-file/">Preset file format</a></li>
 </ul>
 
 
@@ -2828,6 +2851,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2836,10 +2862,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

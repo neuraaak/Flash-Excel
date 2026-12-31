@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2182,6 +2205,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#build-a-preset-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Composer un fichier de préréglage
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-meta-table" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2541,6 +2575,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#build-a-preset-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Composer un fichier de préréglage
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-meta-table" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2715,7 +2760,7 @@
 
 
 <h1 id="fichier-de-prereglage">Fichier de préréglage<a class="headerlink" href="#fichier-de-prereglage" title="Anchor link to this section">&para;</a></h1>
-<p>Un préréglage est un fichier texte au format <a href="https://toml.io/fr/">TOML</a>, enregistré avec l'extension <code>.toml</code> et encodé en UTF-8. La page <strong>Préréglages</strong> écrit ces fichiers pour vous ; cette page décrit leur format, pour les lire, les partager ou en écrire un à la main. Pour ce qu'est un préréglage, consultez <a href="../../concepts/presets/">Préréglages</a>.</p>
+<p>Un préréglage est un fichier texte au format <a href="https://toml.io/fr/">TOML</a>, enregistré avec l'extension <code>.toml</code> et encodé en UTF-8. La page <strong>Préréglages</strong> écrit ces fichiers pour vous ; cette page décrit leur format, pour les lire, les partager ou en écrire un à la main. Pour ce qu'est un préréglage, consultez <a data-preview="" href="../../concepts/presets/">Préréglages</a>.</p>
 <p>Les clés et les noms d'actions du fichier sont en anglais, quelle que soit la langue de l'interface.</p>
 <h2 id="structure">Structure<a class="headerlink" href="#structure" title="Anchor link to this section">&para;</a></h2>
 <p>Un fichier de préréglage contient une table <code>[meta]</code> suivie d'un nombre quelconque de tables <code>[[steps]]</code> :</p>
@@ -2731,6 +2776,137 @@
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span>
 </span></code></pre></div>
 <p>Les étapes s'exécutent dans l'ordre où elles apparaissent dans le fichier. Un préréglage sans étape est valide : il recopie les données sans changement dans le format de sortie.</p>
+<h2 id="build-a-preset-file">Composer un fichier de préréglage<a class="headerlink" href="#build-a-preset-file" title="Anchor link to this section">&para;</a></h2>
+<p>Partez d'un exemple, choisissez les étapes et répondez à leurs options. Les noms de colonnes sont des exemples : remplacez-les par ceux de votre fichier.</p>
+<!-- Generated by `uv run poe docs-widgets`. Do not edit. -->
+
+<div class="ez-generator">
+<script type="application/json">{"labels":{"presetName":"Mon préréglage","useCase":"Partir de","steps":"Étapes","file":"Nom du préréglage et fichiers sources CSV","name":"Nom du préréglage","add":"Ajouter une règle","remove":"Retirer cette règle","download":"Télécharger le fichier","incomplete":"À compléter, il manque une réponse :","numericFill":"La valeur de remplacement est écrite comme du texte. Pour une colonne de nombres, retirez ses guillemets dans le fichier."},"useCases":[{"id":"report","label":"Rapport mensuel","detail":"Nettoyer, filtrer et trier un export RH","values":{"name":"Rapport RH mensuel","steps":["clean_text","fill_nulls","filter_rows","deduplicate_rows","sort_rows"],"clean_text.columns":"Nom, Prénom","clean_text.ops":["trim","collapse"],"clean_text.case":"title","fill_nulls.columns":"Service","fill_nulls.value":"Inconnu","filter_rows.conditions":[["Statut","eq","A"]],"sort_rows.by":[["Service","false"],["Salaire","true"]]}},{"id":"sales","label":"Ventes avec totaux","detail":"Convertir les types et calculer un montant","values":{"name":"Ventes avec totaux","steps":["cast_types","add_computed_column","sort_rows"],"cast_types.casts":[["Date","date"],["Quantité","int"],["Prix unitaire","float"]],"add_computed_column.expression":[["Total","ARRONDI([Quantité] * [Prix unitaire], 2)"],["Taille","SI(Total > 1000, \"Grande\", \"Petite\")"]],"sort_rows.by":[["Total","true"]]}},{"id":"contacts","label":"Liste de contacts","detail":"Renommer, nettoyer et dédoublonner","values":{"name":"Liste de contacts","steps":["rename_columns","select_columns","replace_values","clean_text","deduplicate_rows"],"rename_columns.mapping":[["Adresse e-mail","Email"]],"select_columns.columns":"Nom, Email, Pays","replace_values.mapping":[["Pays","FR","France"],["Pays","BE","Belgique"]],"clean_text.columns":"Email","clean_text.ops":["trim"],"clean_text.case":"lower","deduplicate_rows.subset":"Email"}},{"id":"blank","label":"Préréglage vierge","detail":"Choisir vous-même les étapes","values":{"steps":[]}}],"steps":[{"action":"rename_columns","label":"Renommer les colonnes","fields":[{"name":"rename_columns.mapping","option":"mapping","kind":"rows","label":"Mapping des colonnes","required":true,"write":"table","value":[],"columns":[{"option":"source","label":"Colonne source"},{"option":"target","label":"Nouveau nom"}]}]},{"action":"select_columns","label":"Sélectionner les colonnes","fields":[{"name":"select_columns.columns","option":"columns","kind":"list","label":"Colonnes à conserver","required":true,"value":"","hint":"Nom, Service"}]},{"action":"drop_columns","label":"Supprimer des colonnes","fields":[{"name":"drop_columns.columns","option":"columns","kind":"list","label":"Colonnes à supprimer","required":true,"value":"","hint":"Nom, Service"}]},{"action":"cast_types","label":"Convertir les types","fields":[{"name":"cast_types.casts","option":"casts","kind":"rows","label":"Conversion de types","required":true,"write":"table","value":[],"columns":[{"option":"column","label":"Colonne"},{"option":"type","label":"Type","choices":[{"value":"string","label":"Texte"},{"value":"int","label":"Nombre entier"},{"value":"float","label":"Nombre décimal"},{"value":"bool","label":"Booléen (Vrai/Faux)"},{"value":"date","label":"Date"},{"value":"datetime","label":"Date et heure"}]}]}]},{"action":"replace_values","label":"Remplacer les valeurs","fields":[{"name":"replace_values.mapping","option":"mapping","kind":"rows","label":"Remplacements","required":true,"write":"grouped","value":[],"columns":[{"option":"column","label":"Colonne"},{"option":"find","label":"Rechercher"},{"option":"replacement","label":"Remplacer par"}]}]},{"action":"clean_text","label":"Nettoyer le texte","fields":[{"name":"clean_text.columns","option":"columns","kind":"list","label":"Colonnes cibles","required":true,"value":"","hint":"Nom, Service"},{"name":"clean_text.ops","option":"ops","kind":"flags","label":"Opérations","required":false,"choices":[{"value":"trim","label":"Supprimer les espaces"},{"value":"collapse","label":"Réduire les espaces multiples"},{"value":"accents","label":"Supprimer les accents"},{"value":"special","label":"Supprimer les caractères spéciaux"}],"value":[]},{"name":"clean_text.case","option":"case","kind":"choice","label":"Casse","required":false,"choices":[{"value":"none","label":"Aucune"},{"value":"lower","label":"minuscules"},{"value":"upper","label":"MAJUSCULES"},{"value":"title","label":"Titre"}],"value":"none","default":"none"}]},{"action":"fill_nulls","label":"Remplir les cellules vides","fields":[{"name":"fill_nulls.columns","option":"columns","kind":"list","label":"Colonnes à traiter","required":true,"value":"","hint":"Nom, Service"},{"name":"fill_nulls.strategy","option":"strategy","kind":"choice","label":"Remplir les cellules vides avec","required":false,"choices":[{"value":"value","label":"Une valeur"},{"value":"forward","label":"Valeur au-dessus"},{"value":"backward","label":"Valeur en dessous"}],"value":"value","default":"value"},{"name":"fill_nulls.value","option":"value","kind":"text","label":"Valeur de remplacement","required":true,"when":{"fill_nulls.strategy":"value"},"value":""}]},{"action":"add_computed_column","label":"Ajouter une colonne calculée","fields":[{"name":"add_computed_column.expression","option":"expression","kind":"rows","label":"Colonnes calculées","required":true,"write":"steps","value":[],"columns":[{"option":"target","label":"Nom de la nouvelle colonne"},{"option":"expression","label":"Expression"}]}]},{"action":"filter_rows","label":"Filtrer les lignes","fields":[{"name":"filter_rows.combine","option":"combine","kind":"choice","label":"Conserver les lignes correspondant à","required":false,"choices":[{"value":"AND","label":"Toutes les conditions"},{"value":"OR","label":"N'importe quelle condition"}],"value":"AND","default":"AND"},{"name":"filter_rows.conditions","option":"conditions","kind":"rows","label":"Conditions de filtrage","required":true,"write":"tables","value":[],"columns":[{"option":"column","label":"Colonne"},{"option":"operator","label":"Opérateur","choices":[{"value":"eq","label":"="},{"value":"neq","label":"≠"},{"value":"gt","label":">"},{"value":"gte","label":"≥"},{"value":"lt","label":"\u003c"},{"value":"lte","label":"≤"},{"value":"contains","label":"contient"},{"value":"startswith","label":"commence par"},{"value":"endswith","label":"se termine par"}]},{"option":"value","label":"Valeur"}]}]},{"action":"deduplicate_rows","label":"Dédupliquer les lignes","fields":[{"name":"deduplicate_rows.subset","option":"subset","kind":"list","label":"Clés de déduplication","required":false,"value":"","hint":"Nom, Service"},{"name":"deduplicate_rows.keep","option":"keep","kind":"choice","label":"En cas de doublon, conserver","required":false,"choices":[{"value":"first","label":"La première ligne"},{"value":"last","label":"La dernière ligne"},{"value":"none","label":"Aucune"}],"value":"first","default":"first"}]},{"action":"sort_rows","label":"Trier les lignes","fields":[{"name":"sort_rows.by","option":"by","kind":"rows","label":"Clés de tri","required":true,"write":"sort","value":[],"columns":[{"option":"by","label":"Colonne"},{"option":"descending","label":"Direction","choices":[{"value":"false","label":"Croissant"},{"value":"true","label":"Décroissant"}]}]}]},{"action":"reorder_columns","label":"Réordonner les colonnes","fields":[{"name":"reorder_columns.columns","option":"columns","kind":"list","label":"Ordre des colonnes","required":true,"value":"","hint":"Nom, Service"}]}],"meta":[{"name":"csv_separator","default":"","option":"csv_separator","kind":"choice","label":"Séparateur de colonnes","choices":[{"value":"","label":"Détecter"},{"value":";","label":"Point-virgule"},{"value":",","label":"Virgule"},{"value":"\t","label":"Tabulation"},{"value":"|","label":"Barre"}],"value":""},{"name":"csv_encoding","default":"utf8-lossy","option":"csv_encoding","kind":"choice","label":"Encodage","choices":[{"value":"utf8-lossy","label":"UTF-8 (tolérant)"},{"value":"utf8","label":"UTF-8 (strict)"},{"value":"cp1252","label":"Windows-1252"},{"value":"latin-1","label":"Latin-1"}],"value":"utf8-lossy"},{"name":"csv_decimal_comma","default":false,"option":"csv_decimal_comma","kind":"switch","label":"La virgule est la marque décimale","value":false}]}</script>
+<div class="ez-generator__static">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Rapport mensuel</label><label for="__tabbed_1_2">Ventes avec totaux</label><label for="__tabbed_1_3">Liste de contacts</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Nettoyer, filtrer et trier un export RH.</p>
+<div class="language-toml highlight"><span class="filename">rapport_rh_mensuel.toml</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[meta]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Rapport RH mensuel"</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">[[steps]]</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"clean_text"</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Prénom"</span><span class="p">]</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">ops</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"trim"</span><span class="p">,</span><span class="w"> </span><span class="s2">"collapse"</span><span class="p">]</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">case</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"title"</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">[[steps]]</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"fill_nulls"</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Service"</span><span class="p">]</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Inconnu"</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="k">[[steps]]</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filter_rows"</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="n">conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Statut"</span><span class="p">,</span><span class="w"> </span><span class="n">operator</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"eq"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"A"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="p">]</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="k">[[steps]]</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"deduplicate_rows"</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="k">[[steps]]</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sort_rows"</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Salaire"</span><span class="p">]</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="n">descending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">]</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Convertir les types et calculer un montant.</p>
+<div class="language-toml highlight"><span class="filename">ventes_avec_totaux.toml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[meta]</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Ventes avec totaux"</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">[[steps]]</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cast_types"</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">casts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"date"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Quantité"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"int"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Prix unitaire"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"float"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">[[steps]]</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"add_computed_column"</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Total"</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">expression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ARRONDI([Quantité] * [Prix unitaire], 2)"</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">[[steps]]</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"add_computed_column"</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Taille"</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">expression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'SI(Total &gt; 1000, "Grande", "Petite")'</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">[[steps]]</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sort_rows"</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Total"</span><span class="p">]</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="n">descending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kc">true</span><span class="p">]</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Renommer, nettoyer et dédoublonner.</p>
+<div class="language-toml highlight"><span class="filename">liste_de_contacts.toml</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[meta]</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Liste de contacts"</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">[[steps]]</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rename_columns"</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Adresse e-mail"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Email"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">[[steps]]</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"select_columns"</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Email"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Pays"</span><span class="p">]</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">[[steps]]</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"replace_values"</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Pays"</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="n">mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FR</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"France"</span><span class="p">,</span><span class="w"> </span><span class="n">BE</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Belgique"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="k">[[steps]]</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"clean_text"</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Email"</span><span class="p">]</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="n">ops</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"trim"</span><span class="p">]</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="n">case</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lower"</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="k">[[steps]]</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"deduplicate_rows"</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="n">subset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Email"</span><span class="p">]</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="ez-generator__result" hidden="hidden">
+<div class="ez-window">
+<div class="language-toml highlight"><span class="filename">rapport_rh_mensuel.toml</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[meta]</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Rapport RH mensuel"</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">[[steps]]</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"clean_text"</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Prénom"</span><span class="p">]</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">ops</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"trim"</span><span class="p">,</span><span class="w"> </span><span class="s2">"collapse"</span><span class="p">]</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">case</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"title"</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">[[steps]]</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"fill_nulls"</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Service"</span><span class="p">]</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Inconnu"</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">[[steps]]</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filter_rows"</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="n">conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Statut"</span><span class="p">,</span><span class="w"> </span><span class="n">operator</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"eq"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"A"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="p">]</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="k">[[steps]]</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"deduplicate_rows"</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="k">[[steps]]</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sort_rows"</span>
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Salaire"</span><span class="p">]</span>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="n">descending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">]</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Enregistrez le fichier sous le nom affiché au-dessus dans <code>Documents\flash-excel\presets</code>, puis redémarrez Flash-Excel : le préréglage est dans la liste. Le formulaire garde les étapes dans l'ordre de la page <strong>Préréglages</strong>. Pour les exécuter dans un autre ordre, déplacez les tables <code>[[steps]]</code> dans le fichier.</p>
 <h2 id="the-meta-table">La table <code>[meta]</code><a class="headerlink" href="#the-meta-table" title="Anchor link to this section">&para;</a></h2>
 <table>
 <thead>
@@ -2801,7 +2977,7 @@
 </tr>
 </tbody>
 </table>
-<p>Les trois clés <code>csv_*</code> ne concernent que la lecture des fichiers <strong>sources</strong> CSV. Elles n'ont aucun effet sur les fichiers Excel, ni sur l'écriture des fichiers de sortie : le format des CSV produits vient des <a href="../settings/#csv-output">Paramètres</a>.</p>
+<p>Les trois clés <code>csv_*</code> ne concernent que la lecture des fichiers <strong>sources</strong> CSV. Elles n'ont aucun effet sur les fichiers Excel, ni sur l'écriture des fichiers de sortie : le format des CSV produits vient des <a data-preview="" href="../settings/#csv-output">Paramètres</a>.</p>
 <p>Les trois clés <code>source_*</code> permettent à l'éditeur d'afficher les colonnes sans recharger le fichier modèle. Laissez-les telles que l'application les a écrites, ou omettez-les.</p>
 <h3 id="csv_encoding-values">Valeurs de <code>csv_encoding</code><a class="headerlink" href="#csv_encoding-values" title="Anchor link to this section">&para;</a></h3>
 <table>
@@ -2899,15 +3075,15 @@
 </tr>
 </tbody>
 </table>
-<p>Chaque option, ses valeurs autorisées et sa valeur par défaut sont listées dans <a href="../steps/">Étapes</a>.</p>
+<p>Chaque option, ses valeurs autorisées et sa valeur par défaut sont listées dans <a data-preview="" href="../steps/">Étapes</a>.</p>
 <p>Les conditions de <code>filter_rows</code> s'écrivent sous forme de tables <code>[[steps.conditions]]</code> juste après leur étape, ou sous forme de liste en ligne :</p>
-<div class="language-toml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[[steps]]</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filter_rows"</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">combine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"OR"</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"pays"</span><span class="p">,</span><span class="w"> </span><span class="n">operator</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"eq"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"France"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"pays"</span><span class="p">,</span><span class="w"> </span><span class="n">operator</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"eq"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Belgique"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">]</span>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">[[steps]]</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filter_rows"</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">combine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"OR"</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"pays"</span><span class="p">,</span><span class="w"> </span><span class="n">operator</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"eq"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"France"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"pays"</span><span class="p">,</span><span class="w"> </span><span class="n">operator</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"eq"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Belgique"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">]</span>
 </span></code></pre></div>
 <h3 id="writing-values">Écrire les valeurs<a class="headerlink" href="#writing-values" title="Anchor link to this section">&para;</a></h3>
 <ul>
@@ -2918,77 +3094,77 @@
 </ul>
 <h2 id="complete-example">Exemple complet<a class="headerlink" href="#complete-example" title="Anchor link to this section">&para;</a></h2>
 <p>Ce préréglage lit un export RH, le nettoie et garde les salariés actifs gagnant au moins 30 000. Il est valide tel quel : il se charge sans erreur et s'exécute sur un fichier correspondant.</p>
-<div class="language-toml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[meta]</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Rapport RH mensuel"</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Nettoyer l'export RH mensuel"</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">csv_encoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"utf8-lossy"</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">csv_decimal_comma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rename_columns"</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Nom"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Prénom"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"prenom"</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"drop_columns"</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ID interne"</span><span class="p">]</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cast_types"</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">casts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">salaire</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"float"</span><span class="p">,</span><span class="w"> </span><span class="n">date_embauche</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"date"</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"replace_values"</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"statut"</span>
-</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"A"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Actif"</span><span class="p">,</span><span class="w"> </span><span class="s2">"I"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Inactif"</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"clean_text"</span>
-</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"prenom"</span><span class="p">]</span>
-</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="n">ops</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"trim"</span><span class="p">,</span><span class="w"> </span><span class="s2">"collapse"</span><span class="p">]</span>
-</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="n">case</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"title"</span>
-</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
-</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"fill_nulls"</span>
-</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">]</span>
-</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="n">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"value"</span>
-</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Inconnu"</span>
-</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
-</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"add_computed_column"</span>
-</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"nom_complet"</span>
-</span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">expression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'CONCATENER(prenom, " ", MAJUSCULE(nom))'</span>
-</span><span id="__span-2-40"><a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>
-</span><span id="__span-2-41"><a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-42"><a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filter_rows"</span>
-</span><span id="__span-2-43"><a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="n">combine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AND"</span>
-</span><span id="__span-2-44"><a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>
-</span><span id="__span-2-45"><a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a><span class="k">[[steps.conditions]]</span>
-</span><span id="__span-2-46"><a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"statut"</span>
-</span><span id="__span-2-47"><a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a><span class="n">operator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"eq"</span>
-</span><span id="__span-2-48"><a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Actif"</span>
-</span><span id="__span-2-49"><a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>
-</span><span id="__span-2-50"><a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a><span class="k">[[steps.conditions]]</span>
-</span><span id="__span-2-51"><a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"salaire"</span>
-</span><span id="__span-2-52"><a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a><span class="n">operator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"gte"</span>
-</span><span id="__span-2-53"><a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30000</span>
-</span><span id="__span-2-54"><a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>
-</span><span id="__span-2-55"><a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-56"><a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"deduplicate_rows"</span>
-</span><span id="__span-2-57"><a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a><span class="n">subset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"nom_complet"</span><span class="p">]</span>
-</span><span id="__span-2-58"><a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a><span class="n">keep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"first"</span>
-</span><span id="__span-2-59"><a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a>
-</span><span id="__span-2-60"><a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-61"><a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sort_rows"</span>
-</span><span id="__span-2-62"><a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"salaire"</span><span class="p">]</span>
-</span><span id="__span-2-63"><a id="__codelineno-2-63" name="__codelineno-2-63" href="#__codelineno-2-63"></a><span class="n">descending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">]</span>
-</span><span id="__span-2-64"><a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a>
-</span><span id="__span-2-65"><a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-66"><a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"select_columns"</span>
-</span><span id="__span-2-67"><a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"nom_complet"</span><span class="p">,</span><span class="w"> </span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"salaire"</span><span class="p">,</span><span class="w"> </span><span class="s2">"date_embauche"</span><span class="p">]</span>
-</span><span id="__span-2-68"><a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a>
-</span><span id="__span-2-69"><a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a><span class="k">[[steps]]</span>
-</span><span id="__span-2-70"><a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"reorder_columns"</span>
-</span><span id="__span-2-71"><a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"nom_complet"</span><span class="p">]</span>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[meta]</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Rapport RH mensuel"</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Nettoyer l'export RH mensuel"</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">csv_encoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"utf8-lossy"</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">csv_decimal_comma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rename_columns"</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Nom"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Prénom"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"prenom"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"drop_columns"</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ID interne"</span><span class="p">]</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cast_types"</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="n">casts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">salaire</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"float"</span><span class="p">,</span><span class="w"> </span><span class="n">date_embauche</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"date"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"replace_values"</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"statut"</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="n">mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"A"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Actif"</span><span class="p">,</span><span class="w"> </span><span class="s2">"I"</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Inactif"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"clean_text"</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"nom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"prenom"</span><span class="p">]</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="n">ops</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"trim"</span><span class="p">,</span><span class="w"> </span><span class="s2">"collapse"</span><span class="p">]</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="n">case</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"title"</span>
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"fill_nulls"</span>
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">]</span>
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="n">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"value"</span>
+</span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Inconnu"</span>
+</span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>
+</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"add_computed_column"</span>
+</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"nom_complet"</span>
+</span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="n">expression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'CONCATENER(prenom, " ", MAJUSCULE(nom))'</span>
+</span><span id="__span-6-40"><a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>
+</span><span id="__span-6-41"><a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-42"><a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filter_rows"</span>
+</span><span id="__span-6-43"><a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a><span class="n">combine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AND"</span>
+</span><span id="__span-6-44"><a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>
+</span><span id="__span-6-45"><a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a><span class="k">[[steps.conditions]]</span>
+</span><span id="__span-6-46"><a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"statut"</span>
+</span><span id="__span-6-47"><a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a><span class="n">operator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"eq"</span>
+</span><span id="__span-6-48"><a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Actif"</span>
+</span><span id="__span-6-49"><a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a>
+</span><span id="__span-6-50"><a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a><span class="k">[[steps.conditions]]</span>
+</span><span id="__span-6-51"><a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"salaire"</span>
+</span><span id="__span-6-52"><a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a><span class="n">operator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"gte"</span>
+</span><span id="__span-6-53"><a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30000</span>
+</span><span id="__span-6-54"><a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>
+</span><span id="__span-6-55"><a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-56"><a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"deduplicate_rows"</span>
+</span><span id="__span-6-57"><a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a><span class="n">subset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"nom_complet"</span><span class="p">]</span>
+</span><span id="__span-6-58"><a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a><span class="n">keep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"first"</span>
+</span><span id="__span-6-59"><a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a>
+</span><span id="__span-6-60"><a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-61"><a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sort_rows"</span>
+</span><span id="__span-6-62"><a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"salaire"</span><span class="p">]</span>
+</span><span id="__span-6-63"><a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a><span class="n">descending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">]</span>
+</span><span id="__span-6-64"><a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a>
+</span><span id="__span-6-65"><a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-66"><a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"select_columns"</span>
+</span><span id="__span-6-67"><a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"nom_complet"</span><span class="p">,</span><span class="w"> </span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"salaire"</span><span class="p">,</span><span class="w"> </span><span class="s2">"date_embauche"</span><span class="p">]</span>
+</span><span id="__span-6-68"><a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a>
+</span><span id="__span-6-69"><a id="__codelineno-6-69" name="__codelineno-6-69" href="#__codelineno-6-69"></a><span class="k">[[steps]]</span>
+</span><span id="__span-6-70"><a id="__codelineno-6-70" name="__codelineno-6-70" href="#__codelineno-6-70"></a><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"reorder_columns"</span>
+</span><span id="__span-6-71"><a id="__codelineno-6-71" name="__codelineno-6-71" href="#__codelineno-6-71"></a><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="s2">"nom_complet"</span><span class="p">]</span>
 </span></code></pre></div>
 <h2 id="validation-errors">Erreurs de validation<a class="headerlink" href="#validation-errors" title="Anchor link to this section">&para;</a></h2>
 <p>Flash-Excel vérifie un fichier de préréglage quand il le liste ou l'exécute. Un fichier qui ne respecte pas ce format n'est pas exécuté :</p>
@@ -3018,7 +3194,7 @@
 </tr>
 </tbody>
 </table>
-<p>Consultez <a href="../../troubleshooting/#a-preset-is-marked-unreadable">Dépannage</a>.</p>
+<p>Consultez <a data-preview="" href="../../troubleshooting/#a-preset-is-marked-unreadable">Dépannage</a>.</p>
 
 
 
@@ -3132,6 +3308,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -3140,10 +3319,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

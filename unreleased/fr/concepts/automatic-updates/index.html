@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2665,35 +2688,30 @@
 <h2 id="comment-une-nouvelle-version-est-detectee">Comment une nouvelle version est détectée<a class="headerlink" href="#comment-une-nouvelle-version-est-detectee" title="Anchor link to this section">&para;</a></h2>
 <p>À chaque démarrage, Flash-Excel demande au serveur de mise à jour s'il existe une version plus récente. La vérification se fait en arrière-plan et ne ralentit pas votre travail.</p>
 <p>Quand une version plus récente est disponible, le coin inférieur droit de la fenêtre affiche <strong>Mettre à jour vers v<em>X.Y.Z</em></strong> à côté du numéro de version actuel. Rien n'est installé tant que vous ne le sélectionnez pas. Quand aucune mise à jour n'est disponible, seul le numéro de version est affiché.</p>
-<p>En même temps, Flash-Excel consulte la dernière version publiée sur <a href="https://github.com/neuraaak/Flash-Excel/releases">GitHub</a> et compare son numéro au vôtre. Cette seconde vérification couvre le cas où le serveur de mise à jour est injoignable :</p>
+<p>Quand le serveur de mise à jour est injoignable (pas de connexion internet, proxy ou pare-feu) ou ne répond pas en 20 secondes, le coin inférieur droit affiche <strong>Serveur de mise à jour injoignable</strong>. Survolez-le pour voir l'erreur. Flash-Excel consulte alors la dernière version publiée sur <a href="https://github.com/neuraaak/Flash-Excel/releases">GitHub</a> et compare son numéro au vôtre :</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Serveur de mise à jour</th>
 <th style="text-align: left;">GitHub</th>
-<th style="text-align: left;">Le coin inférieur droit affiche</th>
+<th style="text-align: left;">Le pied de page affiche</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">A une version plus récente</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;"><strong>Mettre à jour vers v<em>X.Y.Z</em></strong> : l'installe</td>
+<td style="text-align: left;">Joignable</td>
+<td style="text-align: left;">Non consulté</td>
+<td style="text-align: left;"><strong>Mettre à jour vers v<em>X.Y.Z</em></strong> à côté de la version, ou seulement la version si vous êtes à jour</td>
 </tr>
 <tr>
 <td style="text-align: left;">Injoignable</td>
 <td style="text-align: left;">Version plus récente</td>
-<td style="text-align: left;"><strong>v<em>X.Y.Z</em> disponible</strong> : ouvre la page de la version, pour télécharger l'installateur vous-même</td>
+<td style="text-align: left;"><strong>Serveur de mise à jour injoignable</strong>, et <strong>Télécharger l'installateur v<em>X.Y.Z</em></strong> à côté du lien <strong>Dépôt</strong>. Il ouvre la page de la version</td>
 </tr>
 <tr>
 <td style="text-align: left;">Injoignable</td>
-<td style="text-align: left;">Même version que la vôtre</td>
-<td style="text-align: left;">Seulement le numéro de version : vous êtes à jour</td>
-</tr>
-<tr>
-<td style="text-align: left;">Injoignable</td>
-<td style="text-align: left;">Injoignable aussi</td>
-<td style="text-align: left;"><strong>Serveur de mise à jour injoignable</strong>. Survolez-le pour voir l'erreur</td>
+<td style="text-align: left;">Même version que la vôtre, ou injoignable aussi</td>
+<td style="text-align: left;"><strong>Serveur de mise à jour injoignable</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2708,13 +2726,13 @@
 <h2 id="mises-a-jour-signees">Mises à jour signées<a class="headerlink" href="#mises-a-jour-signees" title="Anchor link to this section">&para;</a></h2>
 <p>Chaque version est signée par l'éditeur, et les métadonnées de mise à jour le sont aussi (Flash-Excel utilise <a href="https://theupdateframework.io/">The Update Framework</a>, un standard pour des mises à jour logicielles sûres). Avant d'installer quoi que ce soit, Flash-Excel vérifie ces signatures à l'aide des clés de confiance livrées avec l'application. Un téléchargement altéré, ou qui ne vient pas de l'éditeur, est refusé et rien n'est installé.</p>
 <h2 id="ce-quune-mise-a-jour-conserve">Ce qu'une mise à jour conserve<a class="headerlink" href="#ce-quune-mise-a-jour-conserve" title="Anchor link to this section">&para;</a></h2>
-<p>Une mise à jour ne remplace que le dossier d'installation. Vos paramètres, préréglages, fichiers de sortie et journaux sont stockés ailleurs et restent intacts. Consultez <a href="../../reference/data-locations/">Emplacements des données</a>.</p>
+<p>Une mise à jour ne remplace que le dossier d'installation. Vos paramètres, préréglages, fichiers de sortie et journaux sont stockés ailleurs et restent intacts. Consultez <a data-preview="" href="../../reference/data-locations/">Emplacements des données</a>.</p>
 <h2 id="quand-les-mises-a-jour-automatiques-ne-sappliquent-pas">Quand les mises à jour automatiques ne s'appliquent pas<a class="headerlink" href="#quand-les-mises-a-jour-automatiques-ne-sappliquent-pas" title="Anchor link to this section">&para;</a></h2>
-<p>Les mises à jour ne fonctionnent que dans l'application installée. Si une mise à jour échoue, la raison est écrite dans le journal de l'application, et vous pouvez toujours installer la dernière version à la main depuis la <a href="https://github.com/neuraaak/Flash-Excel/releases">page des versions GitHub</a>. Consultez <a href="../../troubleshooting/#the-update-link-never-appears-or-the-update-fails">Dépannage</a>.</p>
+<p>Les mises à jour ne fonctionnent que dans l'application installée. Si une mise à jour échoue, le pied de page affiche <strong>Échec de la mise à jour</strong> et le même lien vers l'installateur, et la raison est écrite dans le journal de l'application. Vous pouvez toujours installer la dernière version à la main depuis la <a href="https://github.com/neuraaak/Flash-Excel/releases">page des versions GitHub</a>. Consultez <a data-preview="" href="../../troubleshooting/#the-update-link-never-appears-or-the-update-fails">Dépannage</a>.</p>
 <h2 id="etapes-suivantes">➡️ Étapes suivantes<a class="headerlink" href="#etapes-suivantes" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../tasks/update/update-flash-excel/">Mettre à jour Flash-Excel</a></li>
-<li><a href="../../release-notes/">Notes de version</a></li>
+<li><a data-preview="" href="../../tasks/update/update-flash-excel/">Mettre à jour Flash-Excel</a></li>
+<li><a data-preview="" href="../../release-notes/">Notes de version</a></li>
 </ul>
 
 
@@ -2829,6 +2847,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2837,10 +2858,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

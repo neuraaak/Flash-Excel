@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2626,7 +2649,7 @@
 <li><strong>Les colonnes ajoutées n'existent que pour les étapes suivantes.</strong> Une colonne créée par <strong>Ajouter une colonne calculée</strong> peut être filtrée, triée ou réordonnée, car ces étapes viennent après elle.</li>
 </ul>
 <p>L'éditeur suit cette chaîne pour vous. Les listes de colonnes proposées par chaque étape montrent les colonnes telles qu'elles sont <em>à ce stade</em>, et non telles qu'elles sont dans le fichier source. Quand vous renommez une colonne, les étapes suivantes sont mises à jour avec le nouveau nom. Quand un fichier modèle nouvellement chargé ne contient plus certaines colonnes, la fenêtre <strong>Structure de colonnes modifiée</strong> propose <strong>Charger et nettoyer les références</strong> pour les retirer de vos étapes.</p>
-<p>Si une étape fait encore référence à une colonne qui n'existe plus au moment de l'exécution, cette étape échoue et le fichier est traité selon le choix <strong>En cas d'erreur</strong>. Consultez <a href="../error-handling/">Gestion des erreurs</a>.</p>
+<p>Si une étape fait encore référence à une colonne qui n'existe plus au moment de l'exécution, cette étape échoue et le fichier est traité selon le choix <strong>En cas d'erreur</strong>. Consultez <a data-preview="" href="../error-handling/">Gestion des erreurs</a>.</p>
 <h2 id="lordre-utilise-par-lediteur">L'ordre utilisé par l'éditeur<a class="headerlink" href="#lordre-utilise-par-lediteur" title="Anchor link to this section">&para;</a></h2>
 <p>Sur la page <strong>Préréglages</strong>, la liste <strong>Configuration des actions</strong> présente les 12 types d'étapes dans un ordre fixe. Vous configurez chaque type au plus une fois, et le préréglage exécute ceux qui sont configurés dans cet ordre :</p>
 <table>
@@ -2702,7 +2725,7 @@
 </table>
 <p>Une étape laissée vide n'est pas enregistrée et ne s'exécute pas ; si elle n'était qu'en partie remplie, <strong>Enregistrer</strong> vous signale qu'elle a été refusée (<strong>Préréglage enregistré, mais ces étapes ont été refusées et sont absentes du fichier</strong>). Les étapes ne peuvent pas être glissées dans un autre ordre dans l'éditeur : l'ordre ci-dessus est conçu pour que chaque étape trouve les colonnes et les types dont elle a besoin.</p>
 <p>Trois types d'étapes contiennent plusieurs règles : <strong>Remplacer les valeurs</strong> (une règle par colonne), <strong>Nettoyer le texte</strong> (une action de nettoyage par groupe de colonnes) et <strong>Ajouter une colonne calculée</strong> (une règle par nouvelle colonne). Chaque règle est enregistrée comme une étape à part, et les règles s'exécutent de haut en bas.</p>
-<p>Pour ce que fait et accepte chaque étape, consultez la <a href="../../reference/steps/">référence des étapes</a>.</p>
+<p>Pour ce que fait et accepte chaque étape, consultez la <a data-preview="" href="../../reference/steps/">référence des étapes</a>.</p>
 <h2 id="presets-written-by-hand">Préréglages écrits à la main<a class="headerlink" href="#presets-written-by-hand" title="Anchor link to this section">&para;</a></h2>
 <p>Dans un fichier de préréglage que vous écrivez vous-même, les étapes s'exécutent dans l'ordre où elles apparaissent dans le fichier, et le même type d'étape peut apparaître plusieurs fois. Cela vous donne un contrôle total, par exemple pour filtrer les lignes avant de nettoyer le texte.</p>
 <div class="admonition warning">
@@ -2711,9 +2734,9 @@
 </div>
 <h2 id="etapes-suivantes">➡️ Étapes suivantes<a class="headerlink" href="#etapes-suivantes" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../tasks/presets/add-steps-to-a-preset/">Ajouter des étapes à un préréglage</a></li>
-<li><a href="../../tasks/run/preview-a-transformation/">Prévisualiser une transformation</a></li>
-<li><a href="../../reference/preset-file/">Fichier de préréglage</a></li>
+<li><a data-preview="" href="../../tasks/presets/add-steps-to-a-preset/">Ajouter des étapes à un préréglage</a></li>
+<li><a data-preview="" href="../../tasks/run/preview-a-transformation/">Prévisualiser une transformation</a></li>
+<li><a data-preview="" href="../../reference/preset-file/">Fichier de préréglage</a></li>
 </ul>
 
 
@@ -2828,6 +2851,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2836,10 +2862,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

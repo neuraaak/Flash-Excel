@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css">
+      <link rel="stylesheet" href="../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../stylesheets/theme.css">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -3173,7 +3196,7 @@
 <p>Les messages de l'interface sont traduits ; les messages d'erreur du moteur de transformation, de la ligne de commande et du journal restent en anglais. Chaque entrée les cite tels qu'ils s'affichent.</p>
 <div class="admonition tip">
 <p class="admonition-title">Où trouver plus de détails</p>
-<p>Chaque exécution, erreur et vérification de mise à jour est enregistrée dans le fichier journal <code>%LOCALAPPDATA%\flash-excel\logs\flash-excel.log</code>. Collez ce chemin dans la barre d'adresse de l'Explorateur de fichiers pour l'ouvrir. Consultez <a href="../reference/data-locations/#logs">Emplacements des données</a>.</p>
+<p>Chaque exécution, erreur et vérification de mise à jour est enregistrée dans le fichier journal <code>%LOCALAPPDATA%\flash-excel\logs\flash-excel.log</code>. Collez ce chemin dans la barre d'adresse de l'Explorateur de fichiers pour l'ouvrir. Consultez <a data-preview="" href="../reference/data-locations/#logs">Emplacements des données</a>.</p>
 </div>
 <h2 id="unsupported-format-xls">Unsupported format: 'xls'<a class="headerlink" href="#unsupported-format-xls" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Une exécution sur un fichier <code>.xls</code> ou <code>.xlsm</code> échoue avec <em>Unsupported format: 'xls'. Expected 'xlsx', 'csv', or 'parquet'.</em> (ou <code>'xlsm'</code>), une fois les étapes exécutées.</p>
@@ -3183,7 +3206,7 @@
 <li>Sur la page <strong>Traitement</strong>, sous <strong>Sortie</strong>, réglez <strong>Format</strong> sur <strong>.xlsx (Excel)</strong>.</li>
 <li>Sélectionnez de nouveau <strong>Lancer le preset</strong>.</li>
 </ol>
-<p>En ligne de commande, ajoutez <code>--format xlsx</code>. Consultez <a href="../reference/file-formats/">Formats de fichier</a>.</p>
+<p>En ligne de commande, ajoutez <code>--format xlsx</code>. Consultez <a data-preview="" href="../reference/file-formats/">Formats de fichier</a>.</p>
 <h2 id="unsupported-file-format">Format de fichier non pris en charge<a class="headerlink" href="#unsupported-file-format" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Charger un fichier affiche <em>Erreur de fichier :</em> suivi de <em>Unsupported file format. Allowed: .xlsx, .xls, .xlsm, .csv</em>, ou un fichier déposé n'est pas ajouté à la file.</p>
 <p><strong>Cause</strong> — Le fichier a une autre extension, par exemple <code>.txt</code>, <code>.ods</code> ou <code>.xlsb</code>.</p>
@@ -3201,15 +3224,15 @@
 <li>Dans <code>[meta]</code>, supprimez la ligne <code>csv_separator</code> pour laisser Flash-Excel détecter le séparateur, ou réglez-la sur le séparateur du fichier, par exemple <code>csv_separator = ","</code>.</li>
 <li>Enregistrez le fichier et relancez.</li>
 </ol>
-<p>Consultez <a href="../reference/preset-file/#the-meta-table">Fichier de préréglage</a>.</p>
+<p>Consultez <a data-preview="" href="../reference/preset-file/#the-meta-table">Fichier de préréglage</a>.</p>
 <h2 id="accented-letters-in-csv-source">Les lettres accentuées s'affichent en � dans une source CSV<a class="headerlink" href="#accented-letters-in-csv-source" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Après le chargement ou le traitement d'un fichier CSV, des lettres comme <code>é</code> ou <code>ç</code> s'affichent en <code>�</code>.</p>
 <p><strong>Cause</strong> — Le fichier n'est pas encodé en UTF-8. Les formats <em>CSV (séparateur : point-virgule)</em> et <em>CSV (délimité par des virgules)</em> d'Excel enregistrent dans l'encodage Windows (Windows-1252 sur les systèmes d'Europe occidentale), alors que Flash-Excel lit l'UTF-8 par défaut.</p>
-<p><strong>Solution</strong> — Dans le fichier de préréglage, ajoutez <code>csv_encoding = "cp1252"</code> à <code>[meta]</code>, puis relancez. Vous pouvez aussi enregistrer le fichier depuis Excel en <em>CSV UTF-8 (délimité par des virgules)</em>. Consultez <a href="../reference/preset-file/#csv_encoding-values">Fichier de préréglage</a>.</p>
+<p><strong>Solution</strong> — Dans le fichier de préréglage, ajoutez <code>csv_encoding = "cp1252"</code> à <code>[meta]</code>, puis relancez. Vous pouvez aussi enregistrer le fichier depuis Excel en <em>CSV UTF-8 (délimité par des virgules)</em>. Consultez <a data-preview="" href="../reference/preset-file/#csv_encoding-values">Fichier de préréglage</a>.</p>
 <h2 id="decimal-numbers-stay-text">Les nombres décimaux restent du texte dans une source CSV<a class="headerlink" href="#decimal-numbers-stay-text" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Une colonne de nombres comme <code>1,5</code> est traitée comme du texte : le tri est alphabétique, et <strong>Convertir les types</strong> vers <strong>Nombre décimal</strong> échoue avec <em>conversion from <code>str</code> to <code>f64</code> failed</em>.</p>
 <p><strong>Cause</strong> — Le fichier utilise une virgule comme séparateur décimal. Flash-Excel lit le point comme séparateur décimal, sauf indication contraire.</p>
-<p><strong>Solution</strong> — Dans le fichier de préréglage, ajoutez <code>csv_decimal_comma = true</code> à <code>[meta]</code>. Consultez <a href="../reference/preset-file/#the-meta-table">Fichier de préréglage</a>.</p>
+<p><strong>Solution</strong> — Dans le fichier de préréglage, ajoutez <code>csv_decimal_comma = true</code> à <code>[meta]</code>. Consultez <a data-preview="" href="../reference/preset-file/#the-meta-table">Fichier de préréglage</a>.</p>
 <h2 id="output-csv-single-column">Un CSV produit s'ouvre en une seule colonne dans Excel<a class="headerlink" href="#output-csv-single-column" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Un double-clic sur un fichier <code>.csv</code> produit ouvre Excel avec toutes les valeurs dans la colonne A.</p>
 <p><strong>Cause</strong> — Le séparateur ou le séparateur décimal du fichier ne correspond pas aux paramètres régionaux du PC qui l'ouvre. Cela arrive quand <strong>Sortie CSV</strong> est forcé sur une valeur, ou quand le fichier est ouvert sur un PC aux paramètres régionaux différents de celui qui l'a écrit.</p>
@@ -3219,7 +3242,7 @@
 <li>Sous <strong>Sortie CSV</strong>, réglez <strong>Séparateur de colonnes</strong> et <strong>Séparateur décimal</strong> sur <strong>Auto</strong> pour correspondre à ce PC, ou sur les valeurs attendues par le PC destinataire.</li>
 <li>Relancez le préréglage.</li>
 </ol>
-<p>Pour ouvrir un fichier existant sans relancer, utilisez <strong>Données</strong> › <strong>À partir d'un fichier texte/CSV</strong> dans Excel et choisissez le séparateur. Consultez <a href="../tasks/settings/set-the-csv-output-format/">Régler le format de sortie CSV</a>.</p>
+<p>Pour ouvrir un fichier existant sans relancer, utilisez <strong>Données</strong> › <strong>À partir d'un fichier texte/CSV</strong> dans Excel et choisissez le séparateur. Consultez <a data-preview="" href="../tasks/settings/set-the-csv-output-format/">Régler le format de sortie CSV</a>.</p>
 <h2 id="accented-letters-in-output-csv">Les lettres accentuées sont incorrectes dans un CSV produit ouvert dans Excel<a class="headerlink" href="#accented-letters-in-output-csv" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Un <code>.csv</code> produit, ouvert par double-clic dans Excel, affiche <code>Ã©</code> au lieu de <code>é</code>.</p>
 <p><strong>Cause</strong> — Les fichiers CSV produits sont écrits en UTF-8. Au double-clic, Excel peut les lire avec l'encodage Windows à la place.</p>
@@ -3237,15 +3260,15 @@
 <li>Sur la page <strong>Préréglages</strong>, chargez le fichier actuel sous <strong>Charger le modèle Excel</strong>. Si la fenêtre <strong>Structure de colonnes modifiée</strong> s'ouvre, sélectionnez <strong>Charger et nettoyer les références</strong> pour retirer les colonnes absentes des étapes, puis corrigez les étapes qui en ont besoin.</li>
 <li>Sélectionnez <strong>Enregistrer</strong>, puis relancez.</li>
 </ol>
-<p>Consultez <a href="../concepts/steps-and-order/">Étapes et ordre</a>.</p>
+<p>Consultez <a data-preview="" href="../concepts/steps-and-order/">Étapes et ordre</a>.</p>
 <h2 id="is-not-available-use-column-names-or-catalog-functions">Une colonne calculée indique qu'un nom n'est pas disponible<a class="headerlink" href="#is-not-available-use-column-names-or-catalog-functions" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — L'étape <strong>Ajouter une colonne calculée</strong> échoue avec <em>Expression not allowed: '…' is not available. Use column names or catalog functions.</em></p>
 <p><strong>Cause</strong> — L'expression contient un nom qui n'est ni une colonne à cette étape ni une fonction. Raisons courantes : une faute de frappe, une fonction écrite en minuscules (<code>si</code> au lieu de <code>SI</code>), ou une colonne renommée ou retirée par une étape précédente.</p>
-<p><strong>Solution</strong> — Écrivez les noms de fonctions en majuscules, mettez entre crochets les noms de colonnes qui contiennent des espaces ou des symboles (<code>[Prix unitaire]</code>), et utilisez le nom de la colonne tel qu'il est à cette étape. Sélectionner la colonne sous <strong>Colonnes</strong> dans l'éditeur insère la bonne forme. Consultez <a href="../reference/computed-functions/">Fonctions des colonnes calculées</a>.</p>
+<p><strong>Solution</strong> — Écrivez les noms de fonctions en majuscules, mettez entre crochets les noms de colonnes qui contiennent des espaces ou des symboles (<code>[Prix unitaire]</code>), et utilisez le nom de la colonne tel qu'il est à cette étape. Sélectionner la colonne sous <strong>Colonnes</strong> dans l'éditeur insère la bonne forme. Consultez <a data-preview="" href="../reference/computed-functions/">Fonctions des colonnes calculées</a>.</p>
 <h2 id="invalid-syntax">Syntaxe invalide dans une colonne calculée<a class="headerlink" href="#invalid-syntax" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — L'étape <strong>Ajouter une colonne calculée</strong> échoue avec <em>Invalid syntax:</em> suivi de détails.</p>
 <p><strong>Cause</strong> — Une parenthèse ou un guillemet n'est pas fermé, une virgule manque entre les arguments, <code>=</code> est utilisé au lieu de <code>==</code>, ou un nom entre crochets comme <code>[Prix unitaire]</code> ne correspond à aucune colonne.</p>
-<p><strong>Solution</strong> — Vérifiez la ponctuation de l'expression et l'orthographe exacte des noms de colonnes entre crochets. Consultez <a href="../reference/computed-functions/#operators">Fonctions des colonnes calculées</a>.</p>
+<p><strong>Solution</strong> — Vérifiez la ponctuation de l'expression et l'orthographe exacte des noms de colonnes entre crochets. Consultez <a data-preview="" href="../reference/computed-functions/#operators">Fonctions des colonnes calculées</a>.</p>
 <h2 id="truth-value-ambiguous">The truth value of an Expr is ambiguous<a class="headerlink" href="#truth-value-ambiguous" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — L'étape <strong>Ajouter une colonne calculée</strong> échoue avec <em>Evaluation error: the truth value of an Expr is ambiguous</em>.</p>
 <p><strong>Cause</strong> — L'expression combine des conditions avec <code>and</code>, <code>or</code>, <code>not</code> ou <code>in</code>.</p>
@@ -3257,7 +3280,7 @@
 <h2 id="conversion-failed">Conversion from str to … failed<a class="headerlink" href="#conversion-failed" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — <strong>Convertir les types</strong> échoue avec <em>conversion from <code>str</code> to <code>i64</code> failed in column 'montant' for 3 out of 1250 values: [...]</em>. Le type peut aussi être <code>f64</code>, <code>date</code> ou <code>datetime[μs]</code>.</p>
 <p><strong>Cause</strong> — Certaines valeurs ne peuvent pas être converties : du texte dans une colonne de nombres, une virgule comme séparateur décimal, un nombre décimal converti en <strong>Nombre entier</strong>, ou une date qui n'est pas au format <code>AAAA-MM-JJ</code>. Le message liste les valeurs en échec.</p>
-<p><strong>Solution</strong> — Nettoyez ces valeurs dans les étapes avant <strong>Convertir les types</strong>, par exemple avec <strong>Remplacer les valeurs</strong> ou <strong>Nettoyer le texte</strong>, ou convertissez vers un autre type. Consultez <a href="../reference/steps/#cast-types">Étapes › Convertir les types</a>.</p>
+<p><strong>Solution</strong> — Nettoyez ces valeurs dans les étapes avant <strong>Convertir les types</strong>, par exemple avec <strong>Remplacer les valeurs</strong> ou <strong>Nettoyer le texte</strong>, ou convertissez vers un autre type. Consultez <a data-preview="" href="../reference/steps/#cast-types">Étapes › Convertir les types</a>.</p>
 <h2 id="expected-string">Expected String dans Nettoyer le texte ou une fonction texte<a class="headerlink" href="#expected-string" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — <strong>Nettoyer le texte</strong>, ou une fonction texte comme <code>MAJUSCULE</code>, échoue avec <em>invalid series dtype: expected <code>String</code>, got <code>i64</code></em>.</p>
 <p><strong>Cause</strong> — La colonne contient des nombres ou des dates, pas du texte.</p>
@@ -3275,7 +3298,7 @@
 <li>Corrigez la ligne nommée dans la raison. Dans le message, les étapes sont numérotées à partir de 0.</li>
 <li>Enregistrez le fichier. Le préréglage redevient lisible au prochain chargement de la liste.</li>
 </ol>
-<p>Consultez <a href="../reference/preset-file/#validation-errors">Fichier de préréglage</a>.</p>
+<p>Consultez <a data-preview="" href="../reference/preset-file/#validation-errors">Fichier de préréglage</a>.</p>
 <h2 id="steps-refused">Préréglage enregistré, mais des étapes ont été refusées<a class="headerlink" href="#steps-refused" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — <strong>Enregistrer</strong> affiche <em>Préréglage enregistré, mais ces étapes ont été refusées et sont absentes du fichier :</em> suivi de noms d'étapes.</p>
 <p><strong>Cause</strong> — Ces étapes étaient incomplètes ou avaient des valeurs qu'un préréglage n'accepte pas, par exemple une étape sans colonne sélectionnée. Le préréglage a été enregistré sans elles.</p>
@@ -3295,11 +3318,11 @@
 <h2 id="shared-presets">Des préréglages partagés manquent, ou ne peuvent être ni enregistrés ni exportés<a class="headerlink" href="#shared-presets" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Les préréglages d'un dossier partagé n'apparaissent pas dans la liste ; ou, pour un préréglage partagé, <strong>Enregistrer</strong> et <strong>Supprimer</strong> sont désactivés et <strong>Exporter</strong> échoue avec <em>Preset file is outside the presets directory</em>.</p>
 <p><strong>Cause</strong> — Un dossier partagé inaccessible (lecteur réseau déconnecté, dossier déplacé) est ignoré ; le journal enregistre <em>preset source unavailable</em>. Les préréglages partagés sont en lecture seule par conception et ne peuvent pas être exportés depuis Flash-Excel.</p>
-<p><strong>Solution</strong> — Vérifiez que le dossier s'ouvre dans l'Explorateur de fichiers, et corrigez son <strong>Chemin du dossier</strong> sous <strong>Paramètres</strong> › <strong>Sources de préréglages en lecture seule</strong> si besoin. Pour obtenir votre propre copie modifiable d'un préréglage partagé, copiez son fichier <code>.toml</code> dans <code>Documents\flash-excel\presets</code> avec l'Explorateur de fichiers. Consultez <a href="../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</p>
+<p><strong>Solution</strong> — Vérifiez que le dossier s'ouvre dans l'Explorateur de fichiers, et corrigez son <strong>Chemin du dossier</strong> sous <strong>Paramètres</strong> › <strong>Sources de préréglages en lecture seule</strong> si besoin. Pour obtenir votre propre copie modifiable d'un préréglage partagé, copiez son fichier <code>.toml</code> dans <code>Documents\flash-excel\presets</code> avec l'Explorateur de fichiers. Consultez <a data-preview="" href="../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</p>
 <h2 id="run-in-progress">Une exécution est déjà en cours<a class="headerlink" href="#run-in-progress" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Lancer une exécution affiche <em>A run is already in progress</em>.</p>
 <p><strong>Cause</strong> — Une exécution précédente n'est pas encore terminée.</p>
-<p><strong>Solution</strong> — Attendez sa fin, ou arrêtez-la avec le bouton carré à côté de <strong>Lancer le preset</strong>. Consultez <a href="../tasks/run/stop-a-run/">Arrêter une exécution</a>.</p>
+<p><strong>Solution</strong> — Attendez sa fin, ou arrêtez-la avec le bouton carré à côté de <strong>Lancer le preset</strong>. Consultez <a data-preview="" href="../tasks/run/stop-a-run/">Arrêter une exécution</a>.</p>
 <h2 id="scheduled-task-did-not-run">La tâche planifiée ne s'est pas exécutée<a class="headerlink" href="#scheduled-task-did-not-run" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Aucun fichier de sortie n'a été écrit à l'heure prévue.</p>
 <p><strong>Cause</strong> — Causes possibles :</p>
@@ -3314,7 +3337,7 @@
 <li>Ouvrez le fichier journal et cherchez à cette heure les lignes qui se terminent par <em>FAILED</em>.</li>
 <li>Si des chemins ont changé, recréez la tâche depuis <strong>Planifier ou créer un lanceur</strong> sur la page <strong>Traitement</strong>.</li>
 </ol>
-<p>Consultez <a href="../tasks/automate/schedule-a-preset/">Planifier un préréglage</a>.</p>
+<p>Consultez <a data-preview="" href="../tasks/automate/schedule-a-preset/">Planifier un préréglage</a>.</p>
 <h2 id="command-too-long">La commande de planification est trop longue<a class="headerlink" href="#command-too-long" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — <strong>Avancé : copier la commande de planification</strong> avertit que <em>Windows ne peut pas créer cette tâche avec une commande /tr collée car elle dépasse 261 caractères</em>.</p>
 <p><strong>Cause</strong> — Avec beaucoup de fichiers ou des chemins longs, la commande dépasse la longueur que Windows accepte pour une commande <code>schtasks</code> collée.</p>
@@ -3333,16 +3356,16 @@
 <h2 id="no-console-output">Aucune sortie dans l'invite de commandes<a class="headerlink" href="#no-console-output" title="Anchor link to this section">&para;</a></h2>
 <p><strong>Symptôme</strong> — Une exécution en ligne de commande n'affiche rien, ou l'invite rend la main avant la fin de l'exécution.</p>
 <p><strong>Cause</strong> — Flash-Excel est un programme fenêtré : il n'écrit dans une console que s'il a été lancé depuis l'une d'elles, et une invite interactive peut ne pas l'attendre.</p>
-<p><strong>Solution</strong> — Lancez la commande depuis un fichier batch <code>.cmd</code>, qui l'attend et peut lire <code>%ERRORLEVEL%</code>, et consultez le fichier journal pour le résultat de chaque fichier. Consultez <a href="../reference/command-line/#console">Ligne de commande</a>.</p>
+<p><strong>Solution</strong> — Lancez la commande depuis un fichier batch <code>.cmd</code>, qui l'attend et peut lire <code>%ERRORLEVEL%</code>, et consultez le fichier journal pour le résultat de chaque fichier. Consultez <a data-preview="" href="../reference/command-line/#console">Ligne de commande</a>.</p>
 <h2 id="the-update-link-never-appears-or-the-update-fails">Le lien de mise à jour n'apparaît jamais, ou la mise à jour échoue<a class="headerlink" href="#the-update-link-never-appears-or-the-update-fails" title="Anchor link to this section">&para;</a></h2>
-<p><strong>Symptôme</strong> — Aucun lien <strong>Mettre à jour vers v…</strong> n'apparaît alors qu'une version plus récente existe, ou le sélectionner affiche <strong>Mise à jour…</strong> puis rien ne change.</p>
+<p><strong>Symptôme</strong> — Le pied de page affiche <strong>Serveur de mise à jour injoignable</strong> au lieu du lien <strong>Mettre à jour vers v…</strong>, ou <strong>Échec de la mise à jour</strong> après la sélection de ce lien.</p>
 <p><strong>Cause</strong> — Le serveur de mise à jour n'a pas pu être joint (pas de connexion internet, proxy ou pare-feu), ou la mise à jour téléchargée n'a pas passé la vérification de signature. Le journal enregistre <em>update check FAILED</em> ou <em>update apply FAILED</em> avec la raison.</p>
 <p><strong>Solution</strong></p>
 <ol>
 <li>Vérifiez votre connexion internet et redémarrez Flash-Excel : la vérification a lieu à chaque démarrage.</li>
-<li>Si l'échec persiste, téléchargez le dernier <code>Flash-Excel-&lt;version&gt;-setup.exe</code> depuis la <a href="https://github.com/neuraaak/Flash-Excel/releases">page des versions GitHub</a> et lancez-le. Vos préréglages et paramètres sont conservés.</li>
+<li>Si l'échec persiste, sélectionnez <strong>Télécharger l'installateur v…</strong> à côté de <strong>Dépôt</strong> dans le pied de page, ou téléchargez le dernier <code>Flash-Excel-&lt;version&gt;-setup.exe</code> depuis la <a href="https://github.com/neuraaak/Flash-Excel/releases">page des versions GitHub</a> et lancez-le. Vos préréglages et paramètres sont conservés.</li>
 </ol>
-<p>Consultez <a href="../concepts/automatic-updates/">Mises à jour automatiques</a> et <a href="../tasks/update/update-flash-excel/">Mettre à jour Flash-Excel</a>.</p>
+<p>Consultez <a data-preview="" href="../concepts/automatic-updates/">Mises à jour automatiques</a> et <a data-preview="" href="../tasks/update/update-flash-excel/">Mettre à jour Flash-Excel</a>.</p>
 <h2 id="still-stuck">Toujours bloqué ?<a class="headerlink" href="#still-stuck" title="Anchor link to this section">&para;</a></h2>
 <p>Ouvrez une issue sur <a href="https://github.com/neuraaak/Flash-Excel/issues">GitHub</a> avec le message d'erreur, ce que vous faisiez, et les lignes correspondantes du fichier journal. Retirez-en d'abord toute donnée confidentielle.</p>
 
@@ -3458,6 +3481,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -3466,10 +3492,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../javascripts/tablesort.js"></script>
+      
+        <script src="../javascripts/app-demo.js"></script>
+      
+        <script src="../javascripts/preset-builder.js"></script>
       
     
   </body>

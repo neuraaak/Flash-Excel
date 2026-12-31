@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css">
+      <link rel="stylesheet" href="../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../stylesheets/theme.css">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2487,35 +2510,35 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="steps/">Étapes</a></td>
+<td style="text-align: left;"><a data-preview="" href="steps/">Étapes</a></td>
 <td style="text-align: left;">Les 12 types d'étapes, leurs options, valeurs autorisées et valeurs par défaut.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="computed-functions/">Fonctions des colonnes calculées</a></td>
+<td style="text-align: left;"><a data-preview="" href="computed-functions/">Fonctions des colonnes calculées</a></td>
 <td style="text-align: left;">Les 16 fonctions, références de colonnes, opérateurs et erreurs de <strong>Ajouter une colonne calculée</strong>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="preset-file/">Fichier de préréglage</a></td>
+<td style="text-align: left;"><a data-preview="" href="preset-file/">Fichier de préréglage</a></td>
 <td style="text-align: left;">La structure d'un fichier de préréglage <code>.toml</code>, avec un exemple complet.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="command-line/">Ligne de commande</a></td>
+<td style="text-align: left;"><a data-preview="" href="command-line/">Ligne de commande</a></td>
 <td style="text-align: left;">Options, valeurs par défaut, codes de sortie et exemples d'exécution sans fenêtre.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="settings/">Paramètres</a></td>
+<td style="text-align: left;"><a data-preview="" href="settings/">Paramètres</a></td>
 <td style="text-align: left;">Chaque réglage de la fenêtre <strong>Paramètres</strong> et de <code>app.config.yaml</code>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="file-formats/">Formats de fichier</a></td>
+<td style="text-align: left;"><a data-preview="" href="file-formats/">Formats de fichier</a></td>
 <td style="text-align: left;">Les formats lus et écrits par Flash-Excel, feuilles, séparateurs CSV et encodages.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="data-locations/">Emplacements des données</a></td>
+<td style="text-align: left;"><a data-preview="" href="data-locations/">Emplacements des données</a></td>
 <td style="text-align: left;">Où sont stockés paramètres, préréglages, sorties et journaux, et ce que garde la désinstallation.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="glossary/">Glossaire</a></td>
+<td style="text-align: left;"><a data-preview="" href="glossary/">Glossaire</a></td>
 <td style="text-align: left;">Les termes employés dans l'application et dans cette documentation.</td>
 </tr>
 </tbody>
@@ -2633,6 +2656,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2641,10 +2667,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../javascripts/tablesort.js"></script>
+      
+        <script src="../javascripts/app-demo.js"></script>
+      
+        <script src="../javascripts/preset-builder.js"></script>
       
     
   </body>

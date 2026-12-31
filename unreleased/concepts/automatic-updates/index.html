@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    What is new in each version is in the
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/release-notes/">release notes</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Download the latest version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2665,35 +2688,30 @@
 <h2 id="how-a-new-version-is-found">How a new version is found<a class="headerlink" href="#how-a-new-version-is-found" title="Anchor link to this section">&para;</a></h2>
 <p>Each time Flash-Excel starts, it asks the update server whether a newer version exists. The check runs in the background and does not slow down your work.</p>
 <p>When a newer version is available, the bottom-right corner of the window shows <strong>Update to v<em>X.Y.Z</em></strong> next to the current version number. Nothing is installed until you select it. When no update is available, only the version number is shown.</p>
-<p>At the same time, Flash-Excel looks up the latest release published on <a href="https://github.com/neuraaak/Flash-Excel/releases">GitHub</a> and compares its number with yours. This second check covers the case where the update server cannot be reached:</p>
+<p>When the update server cannot be reached (no internet connection, proxy or firewall) or does not answer within 20 seconds, the bottom-right corner shows <strong>Update server unreachable</strong>. Hover it to see the error. Flash-Excel then looks up the latest release published on <a href="https://github.com/neuraaak/Flash-Excel/releases">GitHub</a> and compares its number with yours:</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Update server</th>
 <th style="text-align: left;">GitHub</th>
-<th style="text-align: left;">Bottom-right corner shows</th>
+<th style="text-align: left;">The footer shows</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Has a newer version</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;"><strong>Update to v<em>X.Y.Z</em></strong>: installs it</td>
+<td style="text-align: left;">Reachable</td>
+<td style="text-align: left;">Not consulted</td>
+<td style="text-align: left;"><strong>Update to v<em>X.Y.Z</em></strong> next to the version, or only the version when you are up to date</td>
 </tr>
 <tr>
 <td style="text-align: left;">Unreachable</td>
 <td style="text-align: left;">Newer release</td>
-<td style="text-align: left;"><strong>v<em>X.Y.Z</em> available</strong>: opens the release page, to download the installer yourself</td>
+<td style="text-align: left;"><strong>Update server unreachable</strong>, and <strong>Download the v<em>X.Y.Z</em> installer</strong> next to the <strong>Repository</strong> link. It opens the release page</td>
 </tr>
 <tr>
 <td style="text-align: left;">Unreachable</td>
-<td style="text-align: left;">Same version as yours</td>
-<td style="text-align: left;">Only the version number: you are up to date</td>
-</tr>
-<tr>
-<td style="text-align: left;">Unreachable</td>
-<td style="text-align: left;">Unreachable too</td>
-<td style="text-align: left;"><strong>Update server unreachable</strong>. Hover it to see the error</td>
+<td style="text-align: left;">Same version as yours, or unreachable too</td>
+<td style="text-align: left;"><strong>Update server unreachable</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2708,13 +2726,13 @@
 <h2 id="signed-updates">Signed updates<a class="headerlink" href="#signed-updates" title="Anchor link to this section">&para;</a></h2>
 <p>Every release is signed by the publisher, and the update metadata is signed too (Flash-Excel uses <a href="https://theupdateframework.io/">The Update Framework</a>, a standard for secure software updates). Before installing anything, Flash-Excel checks those signatures against the trusted keys shipped with the application. A download that was altered, or that does not come from the publisher, is refused and nothing is installed.</p>
 <h2 id="what-an-update-keeps">What an update keeps<a class="headerlink" href="#what-an-update-keeps" title="Anchor link to this section">&para;</a></h2>
-<p>An update replaces only the installation folder. Your settings, presets, output files and logs are stored elsewhere and are left untouched. See <a href="../../reference/data-locations/">Data locations</a>.</p>
+<p>An update replaces only the installation folder. Your settings, presets, output files and logs are stored elsewhere and are left untouched. See <a data-preview="" href="../../reference/data-locations/">Data locations</a>.</p>
 <h2 id="when-automatic-updates-do-not-apply">When automatic updates do not apply<a class="headerlink" href="#when-automatic-updates-do-not-apply" title="Anchor link to this section">&para;</a></h2>
-<p>Updates only work in the installed application. If an update fails, the reason is written to the application log, and you can always install the latest version by hand from the <a href="https://github.com/neuraaak/Flash-Excel/releases">GitHub releases page</a>. See <a href="../../troubleshooting/#the-update-link-never-appears-or-the-update-fails">Troubleshooting</a>.</p>
+<p>Updates only work in the installed application. If an update fails, the footer shows <strong>Update failed</strong> and the same link to the installer, and the reason is written to the application log. You can always install the latest version by hand from the <a href="https://github.com/neuraaak/Flash-Excel/releases">GitHub releases page</a>. See <a data-preview="" href="../../troubleshooting/#the-update-link-never-appears-or-the-update-fails">Troubleshooting</a>.</p>
 <h2 id="next-steps">➡️ Next steps<a class="headerlink" href="#next-steps" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../tasks/update/update-flash-excel/">Update Flash-Excel</a></li>
-<li><a href="../../release-notes/">Release notes</a></li>
+<li><a data-preview="" href="../../tasks/update/update-flash-excel/">Update Flash-Excel</a></li>
+<li><a data-preview="" href="../../release-notes/">Release notes</a></li>
 </ul>
 
 
@@ -2829,6 +2847,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2837,10 +2858,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2670,7 +2693,7 @@
 
 <h1 id="parametres">Paramètres<a class="headerlink" href="#parametres" title="Anchor link to this section">&para;</a></h1>
 <p>Ouvrez les paramètres avec <strong>Paramètres</strong> dans la barre latérale. Les changements de thème, de langue et de sortie CSV s'appliquent et sont enregistrés dès que vous les sélectionnez. Une source de préréglages en lecture seule n'est enregistrée qu'après avoir sélectionné <strong>Enregistrer</strong> dans sa fenêtre. Fermez la fenêtre avec <strong>×</strong> ou <strong>Échap</strong>.</p>
-<p>Les paramètres sont stockés dans <code>app.config.yaml</code>, dans <code>%APPDATA%\flash-excel</code>. Vous pouvez aussi modifier ce fichier à la main : les changements sont lus au démarrage suivant. Consultez <a href="../data-locations/">Emplacements des données</a>.</p>
+<p>Les paramètres sont stockés dans <code>app.config.yaml</code>, dans <code>%APPDATA%\flash-excel</code>. Vous pouvez aussi modifier ce fichier à la main : les changements sont lus au démarrage suivant. Consultez <a data-preview="" href="../data-locations/">Emplacements des données</a>.</p>
 <h2 id="appearance">Apparence<a class="headerlink" href="#appearance" title="Anchor link to this section">&para;</a></h2>
 <table>
 <thead>
@@ -2715,7 +2738,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Langue</strong></td>
-<td style="text-align: left;"><strong>Anglais</strong>, <strong>Français</strong></td>
+<td style="text-align: left;"><strong>English</strong>, <strong>Français</strong></td>
 <td style="text-align: left;">La langue choisie dans l'installateur ; sinon l'anglais</td>
 <td style="text-align: left;"><code>locale</code></td>
 <td style="text-align: left;"><code>en</code>, <code>fr</code></td>
@@ -2723,9 +2746,9 @@
 </tbody>
 </table>
 <p>La langue s'applique à toute l'interface. Elle détermine aussi les libellés vrai/faux écrits dans les fichiers Excel produits : <code>True</code>/<code>False</code> en anglais, <code>VRAI</code>/<code>FAUX</code> en français.</p>
-<p>Les noms de fonctions des colonnes calculées restent en français quelle que soit la langue. Consultez <a href="../computed-functions/">Fonctions des colonnes calculées</a>.</p>
+<p>Les noms de fonctions des colonnes calculées restent en français quelle que soit la langue. Consultez <a data-preview="" href="../computed-functions/">Fonctions des colonnes calculées</a>.</p>
 <h2 id="csv-output">Sortie CSV<a class="headerlink" href="#csv-output" title="Anchor link to this section">&para;</a></h2>
-<p>Ces réglages s'appliquent aux fichiers CSV que Flash-Excel <strong>écrit</strong>, depuis la fenêtre, les lanceurs, les tâches planifiées et la ligne de commande. Ils ne changent pas la lecture des fichiers sources CSV : celle-ci se règle par préréglage (consultez <a href="../preset-file/">Fichier de préréglage</a>).</p>
+<p>Ces réglages s'appliquent aux fichiers CSV que Flash-Excel <strong>écrit</strong>, depuis la fenêtre, les lanceurs, les tâches planifiées et la ligne de commande. Ils ne changent pas la lecture des fichiers sources CSV : celle-ci se règle par préréglage (consultez <a data-preview="" href="../preset-file/">Fichier de préréglage</a>).</p>
 <table>
 <thead>
 <tr>
@@ -2758,9 +2781,9 @@
 <li>Une virgule ne peut pas être à la fois le séparateur et le séparateur décimal. Quand le séparateur vaut une virgule, les décimales sont toujours écrites avec un point.</li>
 <li>Dans <code>app.config.yaml</code>, une valeur inconnue est traitée comme <code>auto</code>.</li>
 </ul>
-<p>Consultez <a href="../../tasks/settings/set-the-csv-output-format/">Régler le format de sortie CSV</a>.</p>
+<p>Consultez <a data-preview="" href="../../tasks/settings/set-the-csv-output-format/">Régler le format de sortie CSV</a>.</p>
 <h2 id="read-only-preset-sources">Sources de préréglages en lecture seule<a class="headerlink" href="#read-only-preset-sources" title="Anchor link to this section">&para;</a></h2>
-<p>Des dossiers partagés dont les préréglages apparaissent à côté des vôtres. Flash-Excel ne fait que les lire. Consultez <a href="../../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</p>
+<p>Des dossiers partagés dont les préréglages apparaissent à côté des vôtres. Flash-Excel ne fait que les lire. Consultez <a data-preview="" href="../../tasks/presets/use-shared-preset-folders/">Utiliser des dossiers de préréglages partagés</a>.</p>
 <table>
 <thead>
 <tr>
@@ -2800,7 +2823,7 @@
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\\serveur\partage\flash-excel\presets</span>
 </span></code></pre></div>
 <h2 id="settings-that-are-not-in-this-window">Réglages absents de cette fenêtre<a class="headerlink" href="#settings-that-are-not-in-this-window" title="Anchor link to this section">&para;</a></h2>
-<p>Le format de sortie, le dossier de destination, le modèle de nom et le choix en cas d'erreur se règlent à chaque exécution sur la page <strong>Traitement</strong>, sous <strong>Sortie</strong> et <strong>En cas d'erreur</strong>. Ils ne sont pas conservés d'une session à l'autre. Consultez <a href="../../tasks/run/run-a-preset/">Lancer un préréglage</a>.</p>
+<p>Le format de sortie, le dossier de destination, le modèle de nom et le choix en cas d'erreur se règlent à chaque exécution sur la page <strong>Traitement</strong>, sous <strong>Sortie</strong> et <strong>En cas d'erreur</strong>. Ils ne sont pas conservés d'une session à l'autre. Consultez <a data-preview="" href="../../tasks/run/run-a-preset/">Lancer un préréglage</a>.</p>
 
 
 
@@ -2914,6 +2937,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2922,10 +2948,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>

@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    What is new in each version is in the
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/release-notes/">release notes</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Download the latest version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2670,7 +2693,7 @@
 <p>Load the Excel or CSV files you want to transform on the <strong>Processing</strong> page. You can load one file or a whole batch that a preset processes one after the other.</p>
 <h2 id="prerequisites">🔧 Prerequisites<a class="headerlink" href="#prerequisites" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li>Files in a supported format: <code>.xlsx</code>, <code>.xls</code>, <code>.xlsm</code> or <code>.csv</code>. See <a href="../../../reference/file-formats/">File formats</a>.</li>
+<li>Files in a supported format: <code>.xlsx</code>, <code>.xls</code>, <code>.xlsm</code> or <code>.csv</code>. See <a data-preview="" href="../../../reference/file-formats/">File formats</a>.</li>
 <li>For a batch, files with the same column layout: the step lists are built from the first file only.</li>
 </ul>
 <h2 id="steps">📝 Steps<a class="headerlink" href="#steps" title="Anchor link to this section">&para;</a></h2>
@@ -2698,13 +2721,13 @@
 <p>Under <strong>Input file</strong>, each file appears as a row with its name, size and the status <strong>Pending</strong>. The header shows the number of files, for example <strong>3 file(s)</strong>, and the first row also shows its number of columns.</p>
 <div class="admonition note">
 <p class="admonition-title">How Flash-Excel reads the files</p>
-<p>Only the first sheet of an Excel workbook is read. For a CSV file, the column separator is detected automatically, unless the preset file sets one (see <a href="../../../reference/preset-file/">Preset file</a>).</p>
+<p>Only the first sheet of an Excel workbook is read. For a CSV file, the column separator is detected automatically, unless the preset file sets one (see <a data-preview="" href="../../../reference/preset-file/">Preset file</a>).</p>
 </div>
 <h2 id="next-steps">➡️ Next steps<a class="headerlink" href="#next-steps" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../run/preview-a-transformation/">Preview a transformation</a></li>
-<li><a href="../../run/run-a-preset/">Run a preset</a></li>
-<li>If a file is refused, see <a href="../../../troubleshooting/#unsupported-file-format">Unsupported file format</a>; if a CSV loads as one column, see <a href="../../../troubleshooting/#csv-source-single-column">A CSV source loads as a single column</a>.</li>
+<li><a data-preview="" href="../../run/preview-a-transformation/">Preview a transformation</a></li>
+<li><a data-preview="" href="../../run/run-a-preset/">Run a preset</a></li>
+<li>If a file is refused, see <a data-preview="" href="../../../troubleshooting/#unsupported-file-format">Unsupported file format</a>; if a CSV loads as one column, see <a data-preview="" href="../../../troubleshooting/#csv-source-single-column">A CSV source loads as a single column</a>.</li>
 </ul>
 
 
@@ -2819,6 +2842,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2827,10 +2853,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../../javascripts/tablesort.js"></script>
+      
+        <script src="../../../javascripts/app-demo.js"></script>
+      
+        <script src="../../../javascripts/preset-builder.js"></script>
       
     
   </body>

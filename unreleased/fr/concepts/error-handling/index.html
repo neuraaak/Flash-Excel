@@ -63,7 +63,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -93,6 +95,27 @@
       </a>
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Ne plus montrer cela">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
       
     </div>
     
@@ -2701,16 +2724,16 @@
 <ul>
 <li>La <strong>Console</strong> en bas de la page <strong>Traitement</strong> affiche chaque message d'erreur, et <strong>Erreurs</strong> les compte. <strong>Avertissements</strong> compte des messages comme <em>Fichier ignoré suite à une erreur dans « … »</em>.</li>
 <li>Chaque fichier de la file affiche son propre statut : <strong>En attente</strong>, <strong>En cours</strong>, <strong>Terminé</strong>, <strong>Erreur</strong> ou <strong>Ignoré</strong>.</li>
-<li>Le journal de l'application garde une trace de chaque exécution. Consultez <a href="../../reference/data-locations/#logs">Emplacements des données</a>.</li>
+<li>Le journal de l'application garde une trace de chaque exécution. Consultez <a data-preview="" href="../../reference/data-locations/#logs">Emplacements des données</a>.</li>
 </ul>
 <h2 id="arreter-soi-meme-une-execution">Arrêter soi-même une exécution<a class="headerlink" href="#arreter-soi-meme-une-execution" title="Anchor link to this section">&para;</a></h2>
-<p>Le bouton d'arrêt (le carré à côté de <strong>Lancer le preset</strong>) demande l'arrêt de l'exécution. Flash-Excel termine l'étape en cours, puis s'arrête : le fichier courant n'est pas écrit, et les fichiers suivants ne sont pas traités. La <strong>Console</strong> affiche <em>Exécution arrêtée par l'utilisateur.</em> Consultez <a href="../../tasks/run/stop-a-run/">Arrêter une exécution</a>.</p>
+<p>Le bouton d'arrêt (le carré à côté de <strong>Lancer le preset</strong>) demande l'arrêt de l'exécution. Flash-Excel termine l'étape en cours, puis s'arrête : le fichier courant n'est pas écrit, et les fichiers suivants ne sont pas traités. La <strong>Console</strong> affiche <em>Exécution arrêtée par l'utilisateur.</em> Consultez <a data-preview="" href="../../tasks/run/stop-a-run/">Arrêter une exécution</a>.</p>
 <h2 id="executions-hors-de-la-fenetre">Exécutions hors de la fenêtre<a class="headerlink" href="#executions-hors-de-la-fenetre" title="Anchor link to this section">&para;</a></h2>
-<p>Les lanceurs, les tâches planifiées et la ligne de commande n'ont pas de choix <strong>En cas d'erreur</strong>. Ils se comportent toujours comme <strong>Passer</strong> : un fichier qui échoue à n'importe quel moment n'a pas de sortie, et les fichiers suivants sont quand même traités. L'exécution se termine alors avec le code de sortie <code>1</code> au lieu de <code>0</code>. Consultez <a href="../../reference/command-line/#exit-codes">Ligne de commande</a>.</p>
+<p>Les lanceurs, les tâches planifiées et la ligne de commande n'ont pas de choix <strong>En cas d'erreur</strong>. Ils se comportent toujours comme <strong>Passer</strong> : un fichier qui échoue à n'importe quel moment n'a pas de sortie, et les fichiers suivants sont quand même traités. L'exécution se termine alors avec le code de sortie <code>1</code> au lieu de <code>0</code>. Consultez <a data-preview="" href="../../reference/command-line/#exit-codes">Ligne de commande</a>.</p>
 <h2 id="etapes-suivantes">➡️ Étapes suivantes<a class="headerlink" href="#etapes-suivantes" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../tasks/run/run-a-preset/">Lancer un préréglage</a></li>
-<li><a href="../../troubleshooting/">Dépannage</a></li>
+<li><a data-preview="" href="../../tasks/run/run-a-preset/">Lancer un préréglage</a></li>
+<li><a data-preview="" href="../../troubleshooting/">Dépannage</a></li>
 </ul>
 
 
@@ -2825,6 +2848,9 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
@@ -2833,10 +2859,20 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.annotate","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","navigation.tracking","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":{"provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/app-demo.js"></script>
+      
+        <script src="../../javascripts/preset-builder.js"></script>
       
     
   </body>
