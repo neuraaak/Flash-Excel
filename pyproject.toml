@@ -306,6 +306,7 @@ exclude-module = "webview.platforms.android" # No Android module on Windows
 [tool.ezcompiler.nuitka]
 standalone = true # Folder mode, like onefile = false above
 include-package-data = ["flash_excel"] # web/ and the config templates
+include-package = ["fastexcel"] # Imported by Polars, by name
 # Build tools found next to the application in the dev environment: Polars and
 # Bottle import them when present, for features Flash-Excel does not use.
 # botocore also crashes the code generation of Nuitka 4.5.
