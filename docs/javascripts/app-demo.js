@@ -14,8 +14,8 @@ function createDemoControls({ labels, chapters, duration }) {
   button.className = "md-button";
   const progress = document.createElement("input");
   progress.type = "range";
-  progress.max = duration;
-  progress.step = 100;
+  progress.max = String(duration);
+  progress.step = "100";
   progress.setAttribute("aria-label", labels.progress);
   const list = document.createElement("div");
   list.className = "ez-demo__chapters";
@@ -24,7 +24,7 @@ function createDemoControls({ labels, chapters, duration }) {
     chapter.type = "button";
     chapter.textContent = label;
     // Space the chapters like their screens on the slider above them.
-    chapter.style.flexGrow = end - start;
+    chapter.style.flexGrow = String(end - start);
     return chapter;
   });
   list.append(...chapterButtons);

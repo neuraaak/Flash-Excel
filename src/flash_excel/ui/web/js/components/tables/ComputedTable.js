@@ -1,3 +1,4 @@
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 // Presets store the French function names; the editor shows and accepts them
 // in the interface language (see formula-i18n.js). Their description and
 // example live in the locale files, keyed by the French name.
@@ -9,7 +10,7 @@ const FN_CATS = ["text", "math", "date", "logic"];
 
 const SEPARATORS = ['_', '-', '/', '.', ' '];
 
-export default {
+export default defineComponent({
   name: 'ComputedTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
@@ -78,7 +79,7 @@ export default {
     },
     focusExpr() {
       this.$nextTick(() => {
-        const el = this.$refs.exprInput;
+        const el = /** @type {HTMLInputElement} */ (this.$refs.exprInput);
         if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
       });
     },
@@ -255,4 +256,4 @@ export default {
 
     </div>
   `,
-};
+});

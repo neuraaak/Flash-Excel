@@ -10,7 +10,18 @@ updates:
     schedule:
       interval: weekly
 
-  - package-ecosystem: github-actions
+  # pnpm (package.json, pnpm-lock.yaml): the JavaScript tools, and the vendored
+  # Vue and vue-i18n. For these two, the tests of the pull request fail until
+  # the new file is copied to js/vendor (tests/unit/ui/vendor.test.mjs).
+  - package-ecosystem: npm
     directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    # The composite actions are not searched by default.
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: weekly

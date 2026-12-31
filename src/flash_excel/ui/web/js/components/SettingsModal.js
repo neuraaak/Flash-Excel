@@ -1,3 +1,4 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api }      from '../api.js';
 import { setLocale } from '../i18n/index.js';
 import { DEFAULT_LOCALE, LANGUAGES, matchLocale } from '../i18n/languages.js';
@@ -11,7 +12,7 @@ const THEME_TOKENS = [
   'semantic_success', 'semantic_warning', 'semantic_error', 'semantic_info',
 ];
 
-export default {
+export default defineComponent({
   name: 'SettingsModal',
   components: { LucideIcon },
   emits: ['close'],
@@ -371,4 +372,4 @@ export default {
       </div>
     </teleport>
   `,
-};
+});

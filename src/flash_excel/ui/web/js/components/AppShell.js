@@ -1,10 +1,11 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import SettingsModal from "./SettingsModal.js";
 import LucideIcon from "./LucideIcon.js";
 import { api } from "../api.js";
 import { createRunStatus, runStatusLabel } from "../run-status.js";
 import { updateNotice } from "../update-notice.js";
 
-export default {
+export default defineComponent({
   name: "AppShell",
   components: { SettingsModal, LucideIcon },
   props: {
@@ -20,7 +21,7 @@ export default {
       sidebarExpanded: false,
       _windowWide: false,
       version: "",
-      update: { available: false, version: null, error: null },
+      update: { available: false, version: null, error: null, failed: false },
       release: null,
       updating: false,
       now: Date.now(),
@@ -102,7 +103,7 @@ export default {
 
     _updateFailed(error) {
       console.debug("update failed", error);
-      this.update = { available: false, version: null, error: String(error?.message || error) };
+      this.update = { available: false, version: null, error: String(error?.message || error), failed: false };
     },
 
     // Without the update server, GitHub says whether there is a new installer
@@ -229,4 +230,4 @@ export default {
 
     </div>
   `,
-};
+});

@@ -1,4 +1,5 @@
-export default {
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
+export default defineComponent({
   name: 'DropTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
@@ -40,4 +41,4 @@ export default {
       <div class="panel-hint">{{ $t('table.drop_hint') }}</div>
     </div>
   `,
-};
+});

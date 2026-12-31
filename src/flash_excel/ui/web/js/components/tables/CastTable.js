@@ -1,6 +1,7 @@
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 const CAST_TYPES = ['string', 'int', 'float', 'bool', 'date', 'datetime'];
 
-export default {
+export default defineComponent({
   name: 'CastTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
@@ -66,4 +67,4 @@ export default {
       </button>
     </div>
   `,
-};
+});

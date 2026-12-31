@@ -1,4 +1,5 @@
-export default {
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
+export default defineComponent({
   name: 'RenameTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
@@ -80,4 +81,4 @@ export default {
       </button>
     </div>
   `,
-};
+});

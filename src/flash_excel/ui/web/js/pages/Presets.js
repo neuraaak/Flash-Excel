@@ -1,3 +1,4 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api } from '../api.js';
 import { onFlashEvent } from '../flash-events.js';
 import FileLoader from '../components/FileLoader.js';
@@ -117,7 +118,7 @@ function renameColumnDownstream(payloads, fromAction, oldName, newName) {
   return p;
 }
 
-export default {
+export default defineComponent({
   name: 'PresetsPage',
   components: { FileLoader, ActionSteps },
   inject: ['showToast'],
@@ -468,4 +469,4 @@ export default {
 
     </div>
   `,
-};
+});

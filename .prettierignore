@@ -1,0 +1,9 @@
+# JavaScript only: everything else (Markdown, YAML, CSS, HTML, JSON) is
+# formatted by hand or generated.
+*
+!*/
+!**/*.js
+!**/*.mjs
+!types/**/*.ts
+# Third-party bundles, kept byte for byte.
+vendor/

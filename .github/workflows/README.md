@@ -6,7 +6,7 @@ order. The number sorts them in the file tree and documents the cascade.
 ```text
 00-install-deps  ← primes the uv cache (keyed on uv.lock)
 01-ci            ← quality + type-check + security in parallel → test
-                   (quality covers both toolchains: ruff and ESLint)
+                   (each job runs Python and JavaScript side by side)
 02-tag-sync      ← orchestrator: CI gate → tag_action (create|skip|preview)
                    └─→ 04-docs (via uses:)
 04-docs          ← PR: zensical-i18n build --strict │ cascade: mike deploy to gh-pages
@@ -18,6 +18,21 @@ published package. Distribution (Nuitka build, TUF signing, upload to R2)
 runs **locally** via `build.py` at the repo root — never in CI, because the
 TUF signing keys are never uploaded as CI secrets. See
 `[tool.ezcompiler]` in `pyproject.toml`.
+
+## Python and JavaScript, side by side (`01`)
+
+Each job covers one aspect in both languages. Its `parallel:` group runs the
+tools at the same time, each with its own log:
+
+| Job                    | Python              | JavaScript                         |
+| ---------------------- | ------------------- | ---------------------------------- |
+| Lint & format          | Ruff                | ESLint, Prettier                   |
+| Type check & contracts | ty, import-linter   | TypeScript (`tsc`, no compilation) |
+| Security scan          | Bandit, pip-audit   | ESLint security rules, pnpm audit  |
+| Tests (Ubuntu, Windows)| pytest              | `node --test`                      |
+
+The branch protection requires these job names, so a failure in either language
+blocks the merge. `.github/actions/setup` installs both toolchains.
 
 ## Tagging: `main` vs preview
 
@@ -92,7 +107,7 @@ Every CI step is a Poe task, so the local gate and CI cannot drift:
 
 ```bash
 uv run poe check        # format-check → lint → typecheck → security → imports → test-ci
-uv run poe lint-js      # front-end lint, kept out of `check` (needs pnpm install)
+uv run poe check-js     # the same for the JavaScript (needs pnpm install)
 uv run poe docs-build   # what 04-docs runs on a pull request
 uv run poe docs         # serve the documentation site locally
 

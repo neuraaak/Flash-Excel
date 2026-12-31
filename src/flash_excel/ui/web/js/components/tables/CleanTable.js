@@ -1,4 +1,4 @@
-import { toRaw } from '../../vendor/vue.esm-browser.prod.js';
+import { defineComponent, toRaw } from '../../vendor/vue.esm-browser.prod.js';
 
 const ALL_OPS = ['trim', 'collapse', 'accents', 'special'];
 
@@ -8,7 +8,7 @@ const STRING_TYPES = new Set([
   'string',
 ]);
 
-export default {
+export default defineComponent({
   name: 'CleanTable',
   props: {
     columns: { type: Array, default: () => [] },
@@ -217,4 +217,4 @@ export default {
 
     </div>
   `,
-};
+});

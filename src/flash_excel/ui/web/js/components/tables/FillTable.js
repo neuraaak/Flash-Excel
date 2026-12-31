@@ -1,6 +1,7 @@
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 const STRATEGIES = ['value', 'forward', 'backward'];
 
-export default {
+export default defineComponent({
   name: 'FillTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
@@ -72,4 +73,4 @@ export default {
       <div class="panel-hint">{{ $t('table.fill_hint') }}</div>
     </div>
   `,
-};
+});

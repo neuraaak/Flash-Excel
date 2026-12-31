@@ -1,6 +1,7 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api } from '../api.js';
 
-export default {
+export default defineComponent({
   name: 'FileLoader',
   props: {
     fileInfo:     { type: Object, default: null },
@@ -69,4 +70,4 @@ export default {
       <span>{{ $t('file.load') }}</span>
     </div>
   `,
-};
+});

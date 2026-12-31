@@ -4,14 +4,25 @@
   "description": "Front-end tooling for the flash-excel web UI (src/flash_excel/ui/web)",
   "packageManager": "pnpm@12.31.0",
   "scripts": {
-    "lint": "eslint src/flash_excel/ui/web/js",
-    "lint:fix": "eslint --fix src/flash_excel/ui/web/js",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc",
+    "security": "eslint --config eslint.security.config.js src/flash_excel/ui/web/js docs/javascripts && pnpm audit",
     "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "vue": "3.4.21",
+    "vue-i18n": "11.7.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.4.0",
-    "globals": "^17.6.0"
+    "eslint": "^10.17.0",
+    "eslint-plugin-no-unsanitized": "^4.1.5",
+    "globals": "^17.6.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": "26.x",

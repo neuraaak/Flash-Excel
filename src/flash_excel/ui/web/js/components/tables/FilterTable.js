@@ -1,4 +1,4 @@
-import { toRaw } from '../../vendor/vue.esm-browser.prod.js';
+import { defineComponent, toRaw } from '../../vendor/vue.esm-browser.prod.js';
 
 const OPS_BASE = [
   { value: 'eq', label: '=' }, { value: 'neq', label: '≠' },
@@ -9,7 +9,7 @@ const OPS_BASE = [
   { value: 'endswith', labelKey: 'table.op_endswith' },
 ];
 
-export default {
+export default defineComponent({
   name: 'FilterTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
@@ -78,4 +78,4 @@ export default {
       </button>
     </div>
   `,
-};
+});

@@ -1,6 +1,7 @@
+import { defineComponent } from '../../vendor/vue.esm-browser.prod.js';
 import { completeColumnOrder } from '../../column-order.js';
 
-export default {
+export default defineComponent({
   name: 'ReorderTable',
   props: { columns: { type: Array, default: () => [] }, payload: { type: Object, default: () => ({}) } },
   emits: ['update:payload'],
@@ -68,4 +69,4 @@ export default {
       </div>
     </div>
   `,
-};
+});

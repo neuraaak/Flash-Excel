@@ -1,3 +1,4 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api } from '../api.js';
 import { stepLabel } from '../steps-registry.js';
 import ExecutionModal from '../components/ExecutionModal.js';
@@ -8,7 +9,7 @@ import { outputName } from '../output-name.js';
 
 const LEVEL_LABEL = { info: 'INFO', ok: 'OK', step: 'STEP', warn: 'WARN', err: 'ERROR' };
 
-export default {
+export default defineComponent({
   name: 'ProcessingPage',
   components: { ExecutionModal },
   inject: {
@@ -169,7 +170,7 @@ export default {
       this.previewError = '';
       this.previewOpen = true;
       this.previewLoading = true;
-      this.$nextTick(() => this.$refs.previewClose?.focus());
+      this.$nextTick(() => /** @type {HTMLElement} */ (this.$refs.previewClose)?.focus());
       try {
         this.previewData = await api.previewPreset(this.selectedPresetPath, file.path);
       } catch (e) {
@@ -381,7 +382,7 @@ export default {
       this.logs.push({ level, message, time });
       if (this.autoScroll) {
         this.$nextTick(() => {
-          const el = this.$refs.conBody;
+          const el = /** @type {HTMLElement} */ (this.$refs.conBody);
           if (el) el.scrollTop = el.scrollHeight;
         });
       }
@@ -680,4 +681,4 @@ export default {
 </teleport>
 </div>
   `,
-};
+});

@@ -1,3 +1,4 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { STEP_ACTIONS, stepLabel, stepDesc } from '../steps-registry.js';
 import { completeColumnOrder } from '../column-order.js';
 import RenameTable from './tables/RenameTable.js';
@@ -122,7 +123,7 @@ function countPayload(p) {
   return 0;
 }
 
-export default {
+export default defineComponent({
   name: 'ActionSteps',
   components: { ...EDITOR_MAP },
   props: {
@@ -241,4 +242,4 @@ export default {
 
     </div>
   `,
-};
+});

@@ -17,7 +17,7 @@ function dispatch(type, data) {
 
 /**
  * Receive every event pushed by Python.
- * @param {(type: string, data: object) => void} listener
+ * @param {(type: string, data: any) => void} listener
  * @returns {() => void} Call it to stop receiving events.
  */
 export function onFlashEvent(listener) {

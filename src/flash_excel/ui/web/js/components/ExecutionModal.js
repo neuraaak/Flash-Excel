@@ -1,6 +1,7 @@
+import { defineComponent } from '../vendor/vue.esm-browser.prod.js';
 import { api } from '../api.js';
 
-export default {
+export default defineComponent({
   name: 'ExecutionModal',
   props: { execution: { type: Object, required: true } },
   emits: ['close'],
@@ -27,7 +28,7 @@ export default {
   },
 
   async mounted() {
-    this.$refs.closeButton?.focus();
+    /** @type {HTMLElement} */ (this.$refs.closeButton)?.focus();
     try {
       this.runtime = await api.getScheduleCommand(this.execution.presetPath, this.filePaths, this.output);
       this.name = this.runtime.task_name;
@@ -48,12 +49,12 @@ export default {
       if (!this.canSchedule) return;
       this.error = '';
       this.pendingTask = { name: this.name.trim(), time: this.time, output: { ...this.output } };
-      this.$nextTick(() => this.$refs.confirmCancel?.focus());
+      this.$nextTick(() => /** @type {HTMLElement} */ (this.$refs.confirmCancel)?.focus());
     },
     cancelTask() {
       if (this.busy) return;
       this.pendingTask = null;
-      this.$nextTick(() => this.$refs.closeButton?.focus());
+      this.$nextTick(() => /** @type {HTMLElement} */ (this.$refs.closeButton)?.focus());
     },
     async confirmTask() {
       if (this.busy || !this.pendingTask) return;
@@ -66,7 +67,7 @@ export default {
         );
         this.createdTask = result.task_name;
         this.pendingTask = null;
-        this.$nextTick(() => this.$refs.closeButton?.focus());
+        this.$nextTick(() => /** @type {HTMLElement} */ (this.$refs.closeButton)?.focus());
         this.showToast(this.$t('execution.task_created', { name: result.task_name }), 'success');
       } catch (e) { this.error = e.message; }
       finally { this.busy = false; }
@@ -182,4 +183,4 @@ export default {
       </div>
     </div>
   </teleport>`,
-};
+});
