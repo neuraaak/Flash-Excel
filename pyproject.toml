@@ -189,6 +189,21 @@ cmd = "zensical-i18n serve"
 help = "Build the documentation site, failing on any warning"
 cmd = "zensical-i18n build --clean --strict"
 
+# Interactive widgets of the docs. Both tasks write files that are committed,
+# so building the site needs neither Node nor a browser. `docs-widgets` runs
+# the page's own script in Node to write the presets shown without JavaScript.
+[tool.poe.tasks.docs-widgets]
+help = "Generate the interactive docs widgets (needs Node)"
+cmd = "python .scripts/dev/generate_docs_widgets.py"
+
+# `uv run --with`, and not a dependency group: a browser driver only for the
+# rare day the app's look changes. `playwright install chromium` once, or
+# CHROMIUM=<path of an installed Chrome or Edge>. Run docs-widgets afterwards.
+[tool.poe.tasks.docs-demo]
+help = "Record the screenshots of the docs walkthrough (needs Chromium)"
+cmd = "uv run --no-sync --with playwright --with pillow python .scripts/dev/record_docs_demo.py"
+executor = { type = "simple" }
+
 # Front-end linting. Requires `pnpm install` once per clone (node_modules is
 # gitignored); deliberately out of the `check` sequence, so a clone without
 # Node still passes the Python gate.

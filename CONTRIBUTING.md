@@ -61,7 +61,12 @@ The user documentation is a Zensical site in `docs/`, configured by
 ```bash
 uv run poe docs         # serve the site locally with live reload (--lang fr for French)
 uv run poe docs-build   # strict build: any broken link or nav entry fails
+uv run poe docs-widgets # regenerate the interactive widgets (needs Node)
+uv run poe docs-demo    # record the app walkthrough again (needs Chromium)
 ```
+
+Run `docs-widgets` after changing a step, its options or its labels, and commit
+the files it writes in `includes/`: a test fails when they are out of date.
 
 A pull request that touches the docs runs `docs-build` in CI. The site itself
 is deployed by the `04-docs` workflow after a push to `main`; see

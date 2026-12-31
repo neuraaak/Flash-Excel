@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{#- Dismissible announcement bar (theme feature announce.dismiss): once closed,
+    it stays hidden until this text changes. Each language is built on its own,
+    with its own theme language. -#}
+{% block announce %}
+  {% if config.theme.language == "fr" %}
+    Les nouveautés de chaque version sont dans les
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/fr/release-notes/">notes de version</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Télécharger la dernière version</a>.
+  {% else %}
+    What is new in each version is in the
+    <a href="https://neuraaak.github.io/Flash-Excel/latest/release-notes/">release notes</a>.
+    <a href="https://github.com/neuraaak/Flash-Excel/releases/latest">Download the latest version</a>.
+  {% endif %}
+{% endblock %}

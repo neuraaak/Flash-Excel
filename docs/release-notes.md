@@ -2,6 +2,21 @@
 
 What changed for you in each version of Flash-Excel, newest first. Installers for every version are on the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases). To install the latest one, see [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
+## Unreleased
+
+### New
+
+- The documentation has an animated tour of the application, a [form that writes a preset file](reference/preset-file.md#build-a-preset-file) for you, and reference tables you can sort.
+
+### Improved
+
+- The update window follows the language of Windows instead of always being in French.
+
+### Fixed
+
+- Presets from versions before 1.3.0 are now moved out of the installation folder, so a preset you delete no longer comes back at the next start. See [Data locations](reference/data-locations.md#presets-from-versions-before-130).
+- **Type casting** converts text to **Date** and **Date & time** again.
+
 ## 1.7.0 — 2026-12-17
 
 ### New

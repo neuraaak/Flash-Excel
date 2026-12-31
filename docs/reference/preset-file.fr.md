@@ -23,6 +23,14 @@ by = ["date"]
 
 Les étapes s'exécutent dans l'ordre où elles apparaissent dans le fichier. Un préréglage sans étape est valide : il recopie les données sans changement dans le format de sortie.
 
+## Composer un fichier de préréglage {#build-a-preset-file}
+
+Partez d'un exemple, choisissez les étapes et répondez à leurs options. Les noms de colonnes sont des exemples : remplacez-les par ceux de votre fichier.
+
+--8<-- "includes/preset-builder.fr.md"
+
+Enregistrez le fichier sous le nom affiché au-dessus dans `Documents\flash-excel\presets`, puis redémarrez Flash-Excel : le préréglage est dans la liste. Le formulaire garde les étapes dans l'ordre de la page **Préréglages**. Pour les exécuter dans un autre ordre, déplacez les tables `[[steps]]` dans le fichier.
+
 ## La table `[meta]` {#the-meta-table}
 
 | Clé                 | Type             | Obligatoire | Par défaut     | Description                                                                                                                                                                           |

@@ -2,6 +2,8 @@
 
 At the end of this page, you have installed Flash-Excel, built a preset with one step, checked it on a preview and written your first transformed file.
 
+--8<-- "includes/app-demo.md"
+
 ## 🔧 Prerequisites
 
 - A Windows PC. No administrator rights are needed: Flash-Excel installs for your Windows user only.
