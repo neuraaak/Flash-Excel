@@ -2,6 +2,12 @@
 
 What changed for you in each version of Flash-Excel, newest first. Installers for every version are on the [GitHub releases page](https://github.com/neuraaak/Flash-Excel/releases). To install the latest one, see [Update Flash-Excel](tasks/update/update-flash-excel.md).
 
+## 1.8.1 — 2027-01-01
+
+### Improved
+
+- Flash-Excel has a new logo: the same bolt, redrawn in 3D. The icon stays sharp at every size in Windows.
+
 ## 1.8.0 — 2026-12-31
 
 ### New
