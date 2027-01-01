@@ -26,18 +26,29 @@ theme:
   custom_dir: overrides
   language: en
   palette:
-    - scheme: default
+    - &palette_system
+      media: "(prefers-color-scheme)"
       primary: indigo
       accent: indigo
-      toggle:
+      toggle: &toggle_auto
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - &palette_light
+      media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle: &toggle_7
         icon: material/brightness-7
         name: Switch to dark mode
-    - scheme: slate
+    - &palette_dark
+      media: "(prefers-color-scheme: dark)"
+      scheme: slate
       primary: indigo
       accent: indigo
-      toggle:
+      toggle: &toggle_4
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Switch to system preference
   features:
     - announce.dismiss
     - navigation.instant
@@ -65,8 +76,8 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-  logo: assets/logo.svg
-  favicon: assets/favicon.ico
+  logo: assets/branding/logo.svg
+  favicon: assets/branding/favicon.ico
 
 # ///////////////////////////////////////////////////////////////
 # NAVIGATION
@@ -146,6 +157,20 @@ plugins:
         - locale: fr
           name: Français
           build: true
+          theme:
+            palette:
+              - <<: *palette_system
+                toggle:
+                  <<: *toggle_auto
+                  name: Passer au thème clair
+              - <<: *palette_light
+                toggle:
+                  <<: *toggle_7
+                  name: Passer au thème sombre
+              - <<: *palette_dark
+                toggle:
+                  <<: *toggle_4
+                  name: Suivre le thème du système
           nav_translations:
             Home: Accueil
             Get started: Prise en main

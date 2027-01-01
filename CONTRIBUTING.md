@@ -70,6 +70,15 @@ uv run poe docs-widgets # regenerate the interactive widgets (needs Node)
 uv run poe docs-demo    # record the app walkthrough again (needs Chromium)
 ```
 
+Edit the originals in `assets/branding/`. Both `uv run poe docs` and
+`uv run poe docs-build` stage them before Zensical starts. Restart the
+preview after changing the originals.
+
+The desktop window, Windows executable, installer and docs share
+`assets/branding/favicon.ico`. The update dialog uses
+`assets/branding/flash-blue-dark@2x.png`. Keep file-type icons under
+`bin/assets/images/file-types/`.
+
 Run `docs-widgets` after changing a step, its options or its labels, and commit
 the files it writes in `includes/`: a test fails when they are out of date.
 
