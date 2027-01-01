@@ -46,9 +46,9 @@
   to { mask-position: 0 0, 0 0, 0 0; }
 }
 
-/* The logo has its own dark background. */
-.ez-hero__logo {
-  border-radius: 1rem;
+/* The SVG has no size of its own, and the theme resets the height of images. */
+.md-typeset .ez-hero__logo {
+  height: 7rem;
 }
 
 /* ---- Recorded application ---- */
