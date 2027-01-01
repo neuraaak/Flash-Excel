@@ -15,7 +15,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "Flash-Excel"
-version = "1.8.1"
+version = "1.8.2"
 description = "Desktop utility that transforms Excel/CSV files through declarative presets."
 readme = "README.md"
 license = "MIT"
@@ -150,6 +150,7 @@ type = "uv"
 no-sync = true
 
 [tool.poe.tasks]
+docs-assets = '''python -c "import shutil; shutil.copytree('assets/branding', 'docs/assets/branding', dirs_exist_ok=True)"'''
 lint = { cmd = "ruff check .", help = "Lint the Python code (Ruff)" }
 lint-fix = { cmd = "ruff check --fix .", help = "Lint the Python code and apply the safe fixes" }
 format = { cmd = "ruff format .", help = "Format the Python code (Ruff)" }
@@ -182,10 +183,12 @@ test-fast = { cmd = "pytest -n auto -m 'not slow'", help = "Run the tests in par
 # pull request: --strict turns a dead nav entry or a broken link into a
 # failure. `docs` serves one language at a time (`poe docs --lang fr`).
 [tool.poe.tasks.docs]
+deps = ["docs-assets"]
 help = "Serve the documentation site locally with live reload"
 cmd = "zensical-i18n serve"
 
 [tool.poe.tasks.docs-build]
+deps = ["docs-assets"]
 help = "Build the documentation site, failing on any warning"
 cmd = "zensical-i18n build --clean --strict"
 
@@ -286,7 +289,7 @@ default_item_type = "ref"
 [tool.ezcompiler]
 main_file = "main.py"
 output_folder = "dist/Flash-Excel"
-icon = "bin/assets/images/flash-blue-dark.ico"
+icon = "assets/branding/favicon.ico"
 # bin/config dropped: the config templates live in the package
 # (src/flash_excel/assets/config), are picked up by collect-data, and are
 # materialised into %APPDATA% on first start.
@@ -296,7 +299,7 @@ icon = "bin/assets/images/flash-blue-dark.ico"
 # (update.py reads sys._MEIPASS/root.json); the metadata/targets cache lives
 # in %LOCALAPPDATA% (settings.py CACHE_DIR). Nothing read that folder, and its
 # absence made PyInstaller fail.
-include_files = { files = [], folders = ["bin/assets"] }
+include_files = { files = [], folders = ["bin/assets", "assets/branding"] }
 packages = []
 includes = []
 excludes = ["tkinter", "unittest", "xmlrpc", "pydoc", "doctest"]
@@ -361,7 +364,7 @@ tuf_updater_gui = true
 tuf_updater_gui_theme = "system"
 tuf_updater_gui_language = "system"
 tuf_updater_gui_accent = "#96CD32"
-tuf_updater_gui_icon = "bin/assets/images/flash-blue-dark@2x.png"
+tuf_updater_gui_icon = "assets/branding/flash-blue-dark@2x.png"
 tuf_updater_gui_layout = "compact"
 tuf_updater_gui_buttons = "square"
 tuf_updater_gui_background = "orbits"

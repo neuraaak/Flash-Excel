@@ -1,3 +1,4 @@
+import tomllib
 from types import SimpleNamespace
 
 import pytest
@@ -11,10 +12,17 @@ def test_ui_app_module_imports_without_error():
     assert hasattr(app_module, "run")
 
 
-def test_ui_app_uses_the_flash_blue_dark_icon():
+def test_ui_app_uses_the_shared_icon():
     import flash_excel.ui.app as app_module
 
-    assert app_module._ICON.name == "flash-blue-dark.ico"
+    assert app_module._ICON == app_module.PROJECT_ROOT / "assets/branding/favicon.ico"
+    assert app_module._ICON.is_file()
+    root = app_module.PROJECT_ROOT
+    with (root / "pyproject.toml").open("rb") as stream:
+        compiler = tomllib.load(stream)["tool"]["ezcompiler"]
+    assert root / compiler["icon"] == app_module._ICON
+    assert "assets/branding" in compiler["include_files"]["folders"]
+    assert (root / compiler["release"]["tuf_updater_gui_icon"]).is_file()
 
 
 def test_ui_app_persists_webview_storage(monkeypatch, tmp_path):

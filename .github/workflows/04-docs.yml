@@ -29,6 +29,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "assets/branding/**"
       - "includes/**"
       - "overrides/**"
       - "mkdocs.yml"
@@ -107,6 +108,9 @@ jobs:
           enable-cache: true
 
       - run: uv sync --frozen --group docs
+
+      - name: Stage branding for Mike
+        run: uv run --no-sync poe docs-assets
 
       - name: Resolve docs version
         id: docs_version

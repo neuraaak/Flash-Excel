@@ -8,7 +8,7 @@
 [![type checker](https://img.shields.io/badge/type%20checker-ty-261230?style=flat&logo=astral&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ty)
 [![test runner](https://img.shields.io/badge/test%20runner-pytest-0A9EDC?style=flat&logo=pytest&logoColor=white&cacheSeconds=900)](https://pytest.org)
 
-<img src="docs/assets/logo.svg" alt="Flash-Excel logo" width="96">
+<img src="assets/branding/logo.svg" alt="Flash-Excel logo" width="96">
 
 **Flash-Excel** is a Windows desktop app that cleans and reshapes Excel and CSV files with reusable presets, so a repeated spreadsheet chore becomes one click.
 

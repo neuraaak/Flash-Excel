@@ -295,6 +295,7 @@ docs/superpowers
 
 # Docs build output (Zensical) and zensical-i18n staging area
 site/
+/docs/assets/branding/
 .zensical-i18n/
 
 # Local senior review reports
