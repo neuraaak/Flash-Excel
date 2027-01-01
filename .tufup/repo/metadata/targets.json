@@ -2,12 +2,12 @@
  "signatures": [
   {
    "keyid": "1ad86f04aeab27b0fa72ac0e9744efc449cd2cca56841e7bd531c5a992204eea",
-   "sig": "fbb417b2c617ac00d0d0709d3c02fe2eb9776d38592379161b0fbcc99d59816ddbb2c8b589bfd9dca0c24ba38d5a8cb11afc763e609c9b13d48be111bfdbc50f"
+   "sig": "0a51e95070e3cd481453109585b3f37b20c2dc067c3e57960f77fd51a28ffd53a8093e5e38a3270661379a40e04b1e3be9f0204c6c6bd28f20e7e108b8ec2702"
   }
  ],
  "signed": {
   "_type": "targets",
-  "expires": "2027-12-31T03:17:52Z",
+  "expires": "2028-01-01T15:17:59Z",
   "spec_version": "1.0.31",
   "targets": {
    "Flash-Excel-1.5.0.patch": {
@@ -218,6 +218,32 @@
     },
     "length": 121984992
    },
+   "Flash-Excel-1.8.1.patch": {
+    "custom": {
+     "tufup": {
+      "tar_hash": "ea35ce70b9fbfe2ef56ea9cfb39ca4e814d5532102da03ee58166cd82c7aa942",
+      "tar_hash_algorithm": "sha256",
+      "tar_size": 356864000
+     },
+     "user": null
+    },
+    "hashes": {
+     "sha256": "f323809434096c7aa7bad1205e0b540370ed13193f3a595f87a010a9b99f4453"
+    },
+    "length": 254642
+   },
+   "Flash-Excel-1.8.1.tar.gz": {
+    "custom": {
+     "tufup": {
+      "required": false
+     },
+     "user": null
+    },
+    "hashes": {
+     "sha256": "e4c361621432a1bd31d7db44defa96bc331f3292d6cab36e8f90804c97f52d9d"
+    },
+    "length": 122168476
+   },
    "flash-excel-1.2.0.tar.gz": {
     "custom": {
      "tufup": {
@@ -387,6 +413,6 @@
     "length": 96953466
    }
   },
-  "version": 18
+  "version": 19
  }
 }
