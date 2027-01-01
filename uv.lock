@@ -625,7 +625,7 @@ wheels = [
 
 [[package]]
 name = "eztuf"
-version = "1.2.0"
+version = "1.2.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bsdiff4" },
@@ -634,9 +634,9 @@ dependencies = [
     { name = "tuf" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/80/ce83abac53cd540d2b354949faa32c8c3f97562a4eb7a3016a4293e2e62c/eztuf-1.2.0.tar.gz", hash = "sha256:e97761e8664e55b55fb3a1ac0e9a20dbaa1c1b84da63a4c9aaa9e3491936f24a", size = 7918677, upload-time = "2026-12-30T23:33:25.149Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3b/4b/9fa88733cc771c087138e670c373e8f943ddcce7e2229a925a1a4818889e/eztuf-1.2.3.tar.gz", hash = "sha256:33d295e1d1bab3e9115b2f643b3ac9a4dffa7cb9258ccfa01a7a75fa55e406ac", size = 7919073, upload-time = "2027-01-01T23:13:12.36Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/25/b5/482fa2eecd656ce462c4e64ba804f7961ba54ab33edd170e08a150fe4462/eztuf-1.2.0-py3-none-any.whl", hash = "sha256:c94177787e6bf60b7ef70739abe81915a188dc11c493ac108cf15d3e3b7991de", size = 7604346, upload-time = "2026-12-30T23:33:23.051Z" },
+    { url = "https://files.pythonhosted.org/packages/95/73/63a5c080e03295b946bbe71059d00a84fc640326bfe97b147ddf04322821/eztuf-1.2.3-py3-none-any.whl", hash = "sha256:09882f2fc6170304069a7291b4a0065b72eb73e71c46bdd21f4ceaa81a5f8587", size = 7604424, upload-time = "2027-01-01T23:13:10.215Z" },
 ]
 
 [[package]]
@@ -736,7 +736,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "ezplog", specifier = ">=2.5.0,<3" },
-    { name = "eztuf", specifier = ">=1.2.0,<2" },
+    { name = "eztuf", specifier = ">=1.2.3,<2" },
     { name = "fastexcel", specifier = ">=0.21,<0.23" },
     { name = "polars", specifier = ">=2.0,<3" },
     { name = "pydantic", specifier = ">=2.12,<3" },
