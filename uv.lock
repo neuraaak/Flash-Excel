@@ -680,7 +680,7 @@ wheels = [
 
 [[package]]
 name = "flash-excel"
-version = "1.8.0"
+version = "1.8.1"
 source = { editable = "." }
 dependencies = [
     { name = "ezplog" },
@@ -743,7 +743,7 @@ requires-dist = [
     { name = "pywebview", specifier = ">=6.2,<7" },
     { name = "pyyaml", specifier = ">=6.0.2,<7" },
     { name = "tomli-w", specifier = ">=1.2,<2" },
-    { name = "typer", specifier = ">=0.29.3,<0.30" },
+    { name = "typer", specifier = ">=0.29.3,<0.31" },
     { name = "xlsxwriter", specifier = ">=3.3,<4" },
 ]
 

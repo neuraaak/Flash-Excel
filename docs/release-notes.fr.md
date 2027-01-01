@@ -2,13 +2,19 @@
 
 Ce qui a changé pour vous dans chaque version de Flash-Excel, de la plus récente à la plus ancienne. Les installateurs de chaque version sont sur la [page des versions GitHub](https://github.com/neuraaak/Flash-Excel/releases). Pour installer la dernière, consultez [Mettre à jour Flash-Excel](tasks/update/update-flash-excel.md).
 
+## 1.8.1 — 2027-01-01 {#181-2027-01-01}
+
+### Améliorations {#improved}
+
+- Flash-Excel a un nouveau logo : le même éclair, redessiné en 3D. L'icône reste nette à toutes les tailles dans Windows.
+
 ## 1.8.0 — 2026-12-31 {#180-2026-12-31}
 
 ### Nouveautés {#new}
 
 - La documentation propose une visite animée de l'application, un [formulaire qui écrit un fichier de préréglage](reference/preset-file.md#build-a-preset-file) pour vous, et des tableaux de référence que vous pouvez trier.
 
-### Améliorations {#improved}
+### Améliorations {#improved_1}
 
 - La fenêtre de mise à jour a une nouvelle présentation compacte, avec l'icône et les couleurs de Flash-Excel. Elle suit la langue et le thème clair ou sombre de Windows.
 - L'interface accorde les singuliers et les pluriels (`1 fichier`, `2 fichiers`), et les **Paramètres** affichent chaque langue sous son propre nom.
